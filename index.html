@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Purva Kadav — UI/UX Design Student portfolio" />
+  <title>Purva Kadav — UI/UX Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Geist:wght@300;400;500;600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-outer" id="cursor-outer"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <!-- Onboarding Architectural Grid Preloader Overlay -->
+  <div class="onboarding-overlay" id="onboardingOverlay">
+    <div class="onboarding-grid-bg"></div>
+
+    <div class="onboarding-content">
+      <div class="onboarding-text-wrap">
+        <div class="onboarding-line line-welcome">
+          <span>welcome</span>
+        </div>
+        <div class="onboarding-line line-tomy">
+          <span>to my</span>
+        </div>
+        <div class="onboarding-line line-portfolio">
+          <span class="p-letter">p</span>
+          <!-- 1st O: White Mouse Cursor Arrow -->
+          <span class="o-letter icon-cursor" title="cursor">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+              <path d="M4.5 3.5L18.5 10.5L12 13L16 21L12.5 22.5L8.5 14.5L3.5 17.5V3.5Z" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="r-letter">r</span>
+          <span class="t-letter">t</span>
+          <span class="f-letter">f</span>
+          <!-- 2nd O: White Pencil Tool (Angled Top-Right) -->
+          <span class="o-letter icon-pencil" title="pencil">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3l5 5L8 21H3v-5L16 3z" fill="none" stroke="#ffffff" stroke-width="2" />
+              <path d="M13 6l5 5" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M6 18l3 3" stroke="#ffffff" stroke-width="1.5" />
+              <line x1="8.5" y1="10.5" x2="13.5" y2="15.5" stroke="#ffffff" stroke-width="1.2" />
+            </svg>
+          </span>
+          <span class="l-letter">l</span>
+          <span class="i-letter">i</span>
+          <!-- 3rd O: White Paintbrush Tool (Angled Top-Right/Top-Left) -->
+          <span class="o-letter icon-brush" title="brush">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <!-- Brush tip flame -->
+              <path
+                d="M7 4C5.2 6.5 5 9.2 7.2 11.2C8.5 12.3 10.2 12.1 11.2 10.8C12.3 9.5 11.8 7.8 10.5 6.2C9.2 4.6 7.6 3.5 7 4Z"
+                fill="#ffffff" />
+              <!-- Handle -->
+              <path d="M10 11.5L18.5 20C19.1 20.6 20.1 20.6 20.7 20C21.3 19.4 21.3 18.4 20.7 17.8L12.2 9.3"
+                stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="onboarding-signature">
+        <span class="sig-by">BY</span>
+        <span class="sig-name">Purva Kadav</span>
+      </div>
+    </div>
+
+    <!-- Skip / Fast Enter Action -->
+    <button class="onboarding-skip-btn" id="skipOnboarding">ENTER PORTFOLIO ↗</button>
+  </div>
+
+  <div class="noise"></div>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Purva Kadav home">
+      <img src="assets/logo.png" alt="Purva Kadav Logo" class="nav-logo" />
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="about.html" class="nav-item" data-text="About">About</a>
+      <a href="work.html" class="nav-item" data-text="Work">Work</a>
+      <a href="Purva_Kadav_Resume.pdf" class="nav-item" data-text="Resume" target="_blank" rel="noopener">Resume</a>
+      <div class="nav-eyes">
+        <div class="eye">
+          <div class="pupil"></div>
+        </div>
+        <div class="eye">
+          <div class="pupil"></div>
+        </div>
+      </div>
+      <a href="#contact" class="nav-item nav-item--cta" data-text="Contact">Contact <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">Latest turn <span aria-hidden="true">→</span></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="hello"><span class="hover-text-line">Hello, I'm</span></p>
+          <h1>
+            <span class="hover-text-line">Purva</span><br />
+            <em class="hover-text-line">Kadav</em>
+          </h1>
+          <div class="hero-bottom">
+            <p class="hero-description">Third-year UI/UX student designing thoughtful digital products through research,
+              systems thinking and interaction design.</p>
+            <div class="hero-actions">
+              <a href="Purva_Kadav_Resume.pdf" target="_blank" rel="noopener" class="hero-resume-btn">DOWNLOAD RESUME
+                ↗</a>
+              <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="editorial-quote">
+          Turning curiosity into thoughtful digital experiences.
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="assets/purva-photo.jpg" alt="Purva Kadav" class="hero-photo" />
+          <div class="photo-badge"><span>UI/UX DESIGN STUDENT</span><span>MIT-WPU · PUNE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-projects" id="projects">
+      <div class="featured-head">
+        <div>
+          <h2>Selected work with a little <em>heart.</em></h2>
+        </div>
+        <p>Research-led projects, visual systems, and product experiments designed to make everyday moments feel easier.
+        </p>
+      </div>
+
+      <div class="featured-grid">
+        <!-- Project 01: PlantBud -->
+        <article class="featured-card">
+          <a href="https://www.behance.net/gallery/252331817/PlantBud-A-Thoughtful-Plant-Care-Companion" target="_blank"
+            rel="noopener" class="featured-card-link">
+            <div class="featured-art">
+              <img src="assets/plantbud_cover.png" alt="PlantBud mobile plant-care app" loading="lazy" />
+              <div class="art-hover-overlay">
+                <div class="art-hover-circle">
+                  <span>VIEW<br>CASE STUDY</span>
+                  <span class="art-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-card-body">
+              <div class="featured-num-row">
+                <span class="featured-big-num">01</span>
+                <span class="featured-tag">UX CASE STUDY · 2025</span>
+              </div>
+              <h3 class="featured-topic">PlantBud</h3>
+              <p class="featured-desc">A people-first plant-care app rooted in learning, guidance, and community.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 02: Nivaara -->
+        <article class="featured-card">
+          <a href="https://www.behance.net/gallery/243197947/Nivaara-Designing-Anemia-Care-For-Women" target="_blank"
+            rel="noopener" class="featured-card-link">
+            <div class="featured-art">
+              <img src="assets/nivaara_cover.png" alt="Nivaara - Designing Anemia Care For Women" loading="lazy" />
+              <div class="art-hover-overlay">
+                <div class="art-hover-circle">
+                  <span>VIEW<br>CASE STUDY</span>
+                  <span class="art-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-card-body">
+              <div class="featured-num-row">
+                <span class="featured-big-num">02</span>
+                <span class="featured-tag">HEALTHCARE UX · 2026</span>
+              </div>
+              <h3 class="featured-topic">Nivaara</h3>
+              <p class="featured-desc">Designing anemia care for women through preventive health tracking and insights.
+              </p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 03: FleetLens -->
+        <article class="featured-card">
+          <a href="https://www.behance.net/gallery/255315781/FleetLens-From-Fleet-Data-to-Trusted-Decisions"
+            target="_blank" rel="noopener" class="featured-card-link">
+            <div class="featured-art">
+              <img src="assets/fleetlens.png" alt="FleetLens - From Fleet Data to Trusted Decisions" loading="lazy" />
+              <div class="art-hover-overlay">
+                <div class="art-hover-circle">
+                  <span>VIEW<br>CASE STUDY</span>
+                  <span class="art-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-card-body">
+              <div class="featured-num-row">
+                <span class="featured-big-num">03</span>
+                <span class="featured-tag">B2B INDUSTRIAL UX · 2026</span>
+              </div>
+              <h3 class="featured-topic">FleetLens</h3>
+              <p class="featured-desc">Empowering fleet operators with real-time video telematics and risk insights.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 04: Tambat Ali -->
+        <article class="featured-card">
+          <a href="https://www.behance.net/gallery/250634023/Tambat-Ali-Bridging-Tradition-and-Trade" target="_blank"
+            rel="noopener" class="featured-card-link">
+            <div class="featured-art">
+              <img src="assets/tambat_ali_cover.png" alt="Tambat Ali Ethnographic Research" loading="lazy" />
+              <div class="art-hover-overlay">
+                <div class="art-hover-circle">
+                  <span>VIEW<br>PROJECT</span>
+                  <span class="art-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+            <div class="featured-card-body">
+              <div class="featured-num-row">
+                <span class="featured-big-num">04</span>
+                <span class="featured-tag">ETHNOGRAPHY · 2026</span>
+              </div>
+              <h3 class="featured-topic">Tambat Ali</h3>
+              <p class="featured-desc">Bridging Pune's traditional copper craft heritage with modern trade.</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Designing with care, curiosity, and a <em>good playlist.</em></h2>
+      <div class="about-grid">
+
+        <!-- 6 Flipping Cards in the Middle -->
+        <div class="process-container">
+          <div class="flip-card" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front ipod-card">
+                <div class="ipod-screen">
+                  <h4 class="screen-body">DISCOVER</h4>
+                  <span class="screen-footer">Research ↗</span>
+                </div>
+                <div class="ipod-controls">
+                  <div class="ipod-track-info">
+                    <span>1:12</span>
+                    <div class="ipod-slider">
+                      <div class="ipod-progress" style="width: 32%"></div>
+                    </div>
+                    <span>-2:33</span>
+                  </div>
+                  <div class="ipod-buttons">
+                    <span class="ipod-btn">◀◀</span>
+                    <span class="ipod-btn play-btn">||</span>
+                    <span class="ipod-btn">▶▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card-back plain-black-card">
+                <h4 class="back-heading">DISCOVER</h4>
+                <p class="process-desc">User research, interviews & competitor benchmarks.</p>
+                <span class="back-meta">Research ↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front ipod-card">
+                <div class="ipod-screen">
+                  <h4 class="screen-body">DEFINE</h4>
+                  <span class="screen-footer">Align ↗</span>
+                </div>
+                <div class="ipod-controls">
+                  <div class="ipod-track-info">
+                    <span>0:45</span>
+                    <div class="ipod-slider">
+                      <div class="ipod-progress" style="width: 40%"></div>
+                    </div>
+                    <span>-1:30</span>
+                  </div>
+                  <div class="ipod-buttons">
+                    <span class="ipod-btn">◀◀</span>
+                    <span class="ipod-btn play-btn">||</span>
+                    <span class="ipod-btn">▶▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card-back plain-black-card">
+                <h4 class="back-heading">DEFINE</h4>
+                <p class="process-desc">Personas, journey mapping & problem framing.</p>
+                <span class="back-meta">Align ↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front ipod-card">
+                <div class="ipod-screen">
+                  <h4 class="screen-body">IDEATE</h4>
+                  <span class="screen-footer">Brainstorm ↗</span>
+                </div>
+                <div class="ipod-controls">
+                  <div class="ipod-track-info">
+                    <span>2:15</span>
+                    <div class="ipod-slider">
+                      <div class="ipod-progress" style="width: 50%"></div>
+                    </div>
+                    <span>-2:15</span>
+                  </div>
+                  <div class="ipod-buttons">
+                    <span class="ipod-btn">◀◀</span>
+                    <span class="ipod-btn play-btn">||</span>
+                    <span class="ipod-btn">▶▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card-back plain-black-card">
+                <h4 class="back-heading">IDEATE</h4>
+                <p class="process-desc">Brainstorming, sketches & intuitive user flows.</p>
+                <span class="back-meta">Brainstorm ↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front ipod-card">
+                <div class="ipod-screen">
+                  <h4 class="screen-body">PROTOTYPE</h4>
+                  <span class="screen-footer">Build ↗</span>
+                </div>
+                <div class="ipod-controls">
+                  <div class="ipod-track-info">
+                    <span>3:40</span>
+                    <div class="ipod-slider">
+                      <div class="ipod-progress" style="width: 58%"></div>
+                    </div>
+                    <span>-2:40</span>
+                  </div>
+                  <div class="ipod-buttons">
+                    <span class="ipod-btn">◀◀</span>
+                    <span class="ipod-btn play-btn">||</span>
+                    <span class="ipod-btn">▶▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card-back plain-black-card">
+                <h4 class="back-heading">PROTOTYPE</h4>
+                <p class="process-desc">Wireframes, UI systems & Figma interactive prototypes.</p>
+                <span class="back-meta">Build ↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front ipod-card">
+                <div class="ipod-screen">
+                  <h4 class="screen-body">TEST</h4>
+                  <span class="screen-footer">Validate ↗</span>
+                </div>
+                <div class="ipod-controls">
+                  <div class="ipod-track-info">
+                    <span>1:50</span>
+                    <div class="ipod-slider">
+                      <div class="ipod-progress" style="width: 60%"></div>
+                    </div>
+                    <span>-1:20</span>
+                  </div>
+                  <div class="ipod-buttons">
+                    <span class="ipod-btn">◀◀</span>
+                    <span class="ipod-btn play-btn">||</span>
+                    <span class="ipod-btn">▶▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card-back plain-black-card">
+                <h4 class="back-heading">TEST</h4>
+                <p class="process-desc">Usability testing, feedback loops & validation.</p>
+                <span class="back-meta">Validate ↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front ipod-card">
+                <div class="ipod-screen">
+                  <h4 class="screen-body">ITERATE</h4>
+                  <span class="screen-footer">Refine ↗</span>
+                </div>
+                <div class="ipod-controls">
+                  <div class="ipod-track-info">
+                    <span>2:10</span>
+                    <div class="ipod-slider">
+                      <div class="ipod-progress" style="width: 78%"></div>
+                    </div>
+                    <span>-0:35</span>
+                  </div>
+                  <div class="ipod-buttons">
+                    <span class="ipod-btn">◀◀</span>
+                    <span class="ipod-btn play-btn">||</span>
+                    <span class="ipod-btn">▶▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card-back plain-black-card">
+                <h4 class="back-heading">ITERATE</h4>
+                <p class="process-desc">Visual polish, edge cases & developer handoff.</p>
+                <span class="back-meta">Refine ↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standalone Rotating CD on the Right -->
+        <div class="cd-container">
+          <div class="vinyl-wrap-standalone">
+            <img src="assets/vinyl_mix.png" alt="Vinyl Record" class="vinyl-record-standalone" />
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact-item"><strong>03</strong><span>Years studying<br />design</span></div>
+        <div class="fact-item"><strong>∞</strong><span>Curiosity is part of<br />the process</span></div>
+        <div class="fact-item"><strong>01</strong><span>Big goal: build things<br />people remember</span></div>
+      </div>
+    </section>
+
+    <section class="principles" id="work">
+      <div class="work-heading">
+        <div>
+          <h2>Ideas made <em>tangible.</em></h2>
+        </div>
+        <p>Small experiments, collaborative projects, and product concepts—each one shaped through research, iteration,
+          and a lot of curiosity.</p>
+      </div>
+
+      <!-- Vertical Columns Accordion Layout (Matching Reference Image) -->
+      <div class="vertical-accordion-container">
+
+        <!-- ─── Panel 01: Belan ─── -->
+        <a href="https://www.behance.net/gallery/254406957/Belan-Rethinking-the-Everyday-Roti" target="_blank"
+          rel="noopener noreferrer" class="vertical-project-strip active" tabindex="0">
+          <img src="assets/strip_01_belan.png" alt="Belan" class="strip-full-img" loading="lazy" />
+          <div class="strip-overlay"></div>
+          <div class="strip-top-bar">
+            <span class="strip-dash"></span>
+            <span class="strip-num">01</span>
+          </div>
+          <div class="strip-hover-content">
+            <span class="strip-tag">MULTICHANNEL DESIGN · 2026</span>
+            <h3 class="strip-title">Belan</h3>
+            <p class="strip-desc">Freshness, rolled daily — rethinking everyday rotis via a mobile app &amp; smart
+              vending machine.</p>
+            <div class="strip-cta">
+              <span>VIEW PROJECT</span>
+              <span class="cta-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- ─── Panel 02: Nivaara ─── -->
+        <a href="https://www.behance.net/gallery/243197947/Nivaara-Designing-Anemia-Care-For-Women" target="_blank"
+          rel="noopener noreferrer" class="vertical-project-strip" tabindex="0">
+          <img src="assets/nivaara.png" alt="Nivaara" class="strip-full-img" loading="lazy" />
+          <div class="strip-overlay"></div>
+          <div class="strip-top-bar">
+            <span class="strip-dash"></span>
+            <span class="strip-num">02</span>
+          </div>
+          <div class="strip-hover-content">
+            <span class="strip-tag">HEALTHCARE UX · ANEMIA CARE</span>
+            <h3 class="strip-title">Nivaara</h3>
+            <p class="strip-desc">Designing anemia care for women — empowering preventive health management through
+              intuitive tracking.</p>
+            <div class="strip-cta">
+              <span>VIEW PROJECT</span>
+              <span class="cta-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- ─── Panel 03: Reframing Public Service Access ─── -->
+        <a href="https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India" target="_blank"
+          rel="noopener noreferrer" class="vertical-project-strip" tabindex="0">
+          <img src="assets/strip_03_public_service.png" alt="Reframing Public Service Access" class="strip-full-img"
+            loading="lazy" />
+          <div class="strip-overlay"></div>
+          <div class="strip-top-bar">
+            <span class="strip-dash"></span>
+            <span class="strip-num">03</span>
+          </div>
+          <div class="strip-hover-content">
+            <span class="strip-tag">SERVICE DESIGN · ACCESSIBILITY</span>
+            <h3 class="strip-title">Reframing Public Service Access</h3>
+            <p class="strip-desc">Exploring a clearer, faster, and inclusive public service kiosk &amp; system
+              experience.</p>
+            <div class="strip-cta">
+              <span>VIEW PROJECT</span>
+              <span class="cta-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- ─── Panel 04: Beyond ID Cards ─── -->
+        <a href="https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access" target="_blank"
+          rel="noopener noreferrer" class="vertical-project-strip" tabindex="0">
+          <img src="assets/strip_04_compliance.png" alt="Beyond ID Cards" class="strip-full-img" loading="lazy" />
+          <div class="strip-overlay"></div>
+          <div class="strip-top-bar">
+            <span class="strip-dash"></span>
+            <span class="strip-num">04</span>
+          </div>
+          <div class="strip-hover-content">
+            <span class="strip-tag">UX DESIGN · CAMPUS IDENTITY</span>
+            <h3 class="strip-title">Beyond ID Cards</h3>
+            <p class="strip-desc">A behavioral approach to campus identity, security compliance, and frictionless
+              access.</p>
+            <div class="strip-cta">
+              <span>VIEW PROJECT</span>
+              <span class="cta-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- ─── Panel 05: Moovit ─── -->
+        <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
+          class="vertical-project-strip" tabindex="0">
+          <img src="assets/strip_05_moovit.jpg" alt="Moovit" class="strip-full-img" loading="lazy" />
+          <div class="strip-overlay"></div>
+          <div class="strip-top-bar">
+            <span class="strip-dash"></span>
+            <span class="strip-num">05</span>
+          </div>
+          <div class="strip-hover-content">
+            <span class="strip-tag">UX/UI · MOBILITY · PMPML</span>
+            <h3 class="strip-title">Moovit</h3>
+            <p class="strip-desc">Making daily bus travel simpler, clearer, and stress-free for everyday commuters.</p>
+            <div class="strip-cta">
+              <span>VIEW PROJECT</span>
+              <span class="cta-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="current" id="now">
+      <div class="current-image-wrap camera-dispenser-wrap">
+        <div class="digital-camera-device">
+          <!-- Vertical SONY Branding on right bezel -->
+          <div class="camera-brand-vertical">SONY</div>
+
+          <!-- Side Controls (Power & Zoom) -->
+          <div class="camera-side-controls">
+            <button class="camera-btn power-toggle" aria-label="Power Button">
+              <span class="btn-icon">▲</span>
+              <span class="btn-text">POWER</span>
+            </button>
+            <div class="camera-zoom-rocker">
+              <button class="camera-btn zoom-btn zoom-in" aria-label="Zoom In">W</button>
+              <button class="camera-btn zoom-btn zoom-out" aria-label="Zoom Out">T</button>
+            </div>
+          </div>
+
+          <!-- Camera Screen Bezel & LCD Display with Purva's Photo -->
+          <div class="camera-screen-bezel">
+            <div class="camera-screen-inner">
+              <div class="camera-lcd-header">
+                <span class="lcd-tag"><span class="rec-dot">●</span> REC</span>
+                <span class="lcd-meta">ISO 100</span>
+                <span class="lcd-battery">⚡ 92%</span>
+              </div>
+
+              <!-- Target Photo Inside Camera Screen -->
+              <div class="camera-photo-frame">
+                <img src="assets/purva-about.jpg" alt="Purva Kadav" class="camera-photo" />
+
+                <!-- Viewfinder corner brackets -->
+                <div class="viewfinder-bracket top-left"></div>
+                <div class="viewfinder-bracket top-right"></div>
+                <div class="viewfinder-bracket bottom-left"></div>
+                <div class="viewfinder-bracket bottom-right"></div>
+              </div>
+
+              <div class="camera-lcd-footer">
+                <span class="lcd-counter">04 / 04</span>
+                <span class="lcd-title">PURVA KADAV</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Control Panel (HOME, D-Pad, MENU) -->
+          <div class="camera-bottom-panel">
+            <button class="camera-btn camera-action-btn home-btn">
+              <span class="btn-dot">●</span>
+              <span class="btn-label">HOME</span>
+            </button>
+
+            <div class="camera-dpad">
+              <button class="camera-btn dpad-center-btn" aria-label="Select / Flash">
+                <span class="dpad-dot"></span>
+              </button>
+              <span class="dpad-disp-text">DISP</span>
+            </div>
+
+            <button class="camera-btn camera-action-btn menu-btn">
+              <span class="btn-dot">●</span>
+              <span class="btn-label">MENU</span>
+            </button>
+          </div>
+
+          <!-- Camera Speaker / Mic Slits -->
+          <div class="camera-speaker">
+            <span></span><span></span><span></span>
+          </div>
+
+          <!-- Attached Sony Camera Wrist Strap -->
+          <div class="camera-wrist-strap">
+            <div class="strap-loop"></div>
+            <div class="strap-grip">SONY</div>
+          </div>
+        </div>
+      </div>
+      <div class="current-copy">
+        <p class="current-kicker reveal-text">THE PERSON BEHIND THE SCREENS</p>
+        <h2 class="reveal-text">Making space for ideas to feel <em>human.</em></h2>
+        <p class="current-intro reveal-text">I’m Purva, a third-year UI/UX student at MIT-WPU, Pune. I enjoy making
+          digital
+          experiences feel clear, kind, and genuinely useful.</p>
+        <div class="current-focus reveal-text">
+          <p class="current-label">Currently</p>
+          <p>Learning through hands-on product projects, strengthening my research practice, and building thoughtful
+            interface systems in Figma.</p>
+        </div>
+        <div class="current-details reveal-text">
+          <span>BASED IN PUNE, INDIA</span>
+          <span>OPEN TO INTERNSHIPS</span>
+        </div>
+        <a class="current-next reveal-text" href="about.html">READ MY PROFILE <span>↗</span></a>
+      </div>
+    </section>
+
+    <!-- ─── WHERE I'VE BEEN DESIGNING (Overlapping Archival Paper Slips Stack) ─── -->
+    <section class="where-designing" id="experience">
+      <div class="where-heading">
+        <h2>Where I’ve been<br /><em>designing.</em></h2>
+      </div>
+
+      <div class="paper-stack-container" id="paperStackContainer">
+
+        <!-- ─── Sheet 01: DESIGN HEAD (IRIS MIT-WPU) ─── -->
+        <article class="paper-slip slip-01" data-index="1" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">JUL 2026 — PRESENT</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">Design Head</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">IRIS MIT WPU</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Leading the design team for IRIS across visual communication, editorial design, social media, and
+                digital content for tech initiatives.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/iris_logo_circle.png" alt="IRIS MIT WPU" class="slip-right-photo" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Sheet 02: DESIGN TEAM MEMBER (BUZZCAST MIT-WPU) ─── -->
+        <article class="paper-slip slip-02" data-index="2" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">AUG 2026 — PRESENT</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">Design Team Member</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">BUZZCAST MIT WPU</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Designing social media graphics, event visuals, and campus communication for MIT-WPU's official media
+                club.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/buzzcast_logo_circle.png" alt="BUZZCAST MIT WPU" class="slip-right-photo"
+                  loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Sheet 03: DESIGNER (IRIS / INNOVISION) ─── -->
+        <article class="paper-slip slip-03" data-index="3" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">MAY 2026 — JUL 2026</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">Designer</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">IRIS / INNOVISION</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Designed editorial newsletters and LinkedIn carousel posts for INNOVISION, simplifying tech topics into
+                clear visual content.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/iris_logo_circle.png" alt="IRIS / INNOVISION" class="slip-right-photo"
+                  loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ─── 05 / STILL STUDYING. ALWAYS MAKING. (Unified Purple Section) ─── -->
+    <section class="purple-studying-section" id="education">
+      <div class="purple-studying-container">
+        <div class="purple-header">
+          <h2>Still studying.<br /><em>Always making.</em></h2>
+        </div>
+
+        <div class="studying-main-grid">
+          <div class="studying-left-col">
+            <h3 class="degree-title">B.Des, UX &amp; UI Design</h3>
+            <p class="degree-univ">MIT World Peace University</p>
+            <p class="degree-desc">
+              Studying UX/UI design while exploring user research, interaction design, visual systems, prototyping, and
+              product thinking through academic and self-initiated projects.
+            </p>
+
+            <div class="tools-inline-section">
+              <p class="tools-label">TOOLS I USE</p>
+              <div class="tools-pills-list">
+                <span class="tool-pill">Figma</span>
+                <span class="tool-pill">FigJam</span>
+                <span class="tool-pill">Canva</span>
+                <span class="tool-pill">Adobe Photoshop</span>
+                <span class="tool-pill">Miro</span>
+                <span class="tool-pill">Framer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="studying-right-col">
+            <span class="location-tag">PUNE, INDIA</span>
+            <span class="years-tag">2024 — 2028</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer id="contact" class="redesigned-footer">
+    <div class="footer-container">
+      <!-- Section Tag & Availability Indicator -->
+      <div class="footer-header-row">
+        <div class="footer-availability">
+          <span class="status status--green"></span>
+          <span>OPEN TO INTERNSHIPS + COLLABORATIONS</span>
+        </div>
+      </div>
+
+      <!-- Top Question Heading -->
+      <div class="footer-heading-wrap">
+        <h2 class="footer-heading">
+          Have a project, an internship, or just a <em>thought?</em>
+        </h2>
+      </div>
+
+      <!-- Confident CTA -->
+      <div class="footer-cta-wrap">
+        <a class="footer-cta" href="mailto:purva.kadav4@gmail.com">
+          Let's make something meaningful <span class="cta-arrow">↗</span>
+          <span class="cta-line"></span>
+        </a>
+      </div>
+
+      <!-- Large Oversized Animated Typographic Signature (Hero Visual Element) -->
+      <div class="footer-signature-wrap" id="footerSignatureWrap">
+        <!-- Interactive Physics Falling Contact Pills Overlaying Purva Kadav -->
+        <div class="sig-pills-stack">
+          <a href="mailto:purvakadav4@gmail.com" class="sig-pill sig-pill--email" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+            <span>Email</span> ↗
+          </a>
+          <a href="https://www.linkedin.com/in/purva-kadav/" class="sig-pill sig-pill--linkedin sig-pill--pink-hover"
+            target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.67a1.48 1.48 0 0 0-1.5 1.48 1.48 1.48 0 0 0 1.5 1.48 1.48 1.48 0 0 0 1.49-1.48c0-.82-.67-1.48-1.49-1.48z" />
+            </svg>
+            <span>LinkedIn</span> ↗
+          </a>
+          <a href="https://www.behance.net/5c5c5eb4" class="sig-pill sig-pill--behance" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M22 7h-7v1.8h7V7zm-1.7 6.3c0-2.3-1.6-3.7-3.9-3.7-2.6 0-4.3 1.9-4.3 4.4 0 2.6 1.7 4.4 4.5 4.4 2.1 0 3.7-1 4.1-2.6h-2.1c-.2.7-1 1.1-2 1.1-1.3 0-2.2-.8-2.3-2.1h6c0-.5 0-1.1-.0-1.5zm-4-1.6c1.1 0 1.9.6 2 1.5h-4.1c.2-.9 1-1.5 2.1-1.5zM9 11.2V6.2H3.5v11.6H9.4c3.2 0 4.8-1.4 4.8-3.4 0-1.5-.8-2.6-2.2-3.1 1.1-.5 1.7-1.4 1.7-2.6 0-1.8-1.4-2.5-3.3-2.5zm-3 2.1h2.8c1.1 0 1.8.5 1.8 1.3 0 .9-.7 1.4-1.8 1.4H6v-2.7zm0-4.9h2.5c1 0 1.6.4 1.6 1.1 0 .7-.6 1.1-1.6 1.1H6V8.4z" />
+            </svg>
+            <span>Behance</span> ↗
+          </a>
+          <a href="https://github.com/purvakadav" class="sig-pill sig-pill--github" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span> ↗
+          </a>
+          <a href="https://substack.com/@purvakadav" class="sig-pill sig-pill--substack sig-pill--pink-hover"
+            target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+            </svg>
+            <span>Substack</span> ↗
+          </a>
+        </div>
+
+        <div class="footer-signature-inner">
+          <div class="sig-word sig-word--purva">
+            <span class="sig-char" data-char="P">P</span>
+            <span class="sig-char" data-char="u">u</span>
+            <span class="sig-char" data-char="r">r</span>
+            <span class="sig-char" data-char="v">v</span>
+            <span class="sig-char" data-char="a">a</span>
+          </div>
+          <div class="sig-word sig-word--kadav">
+            <span class="sig-char" data-char="K">K</span>
+            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="d">d</span>
+            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="v">v</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Metadata Footer Row -->
+      <div class="footer-bottom-row">
+        <span>© 2026 PURVA KADAV</span>
+        <span>UI/UX DESIGN · MIT-WPU · PUNE</span>
+        <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="case-modal">
+    <button class="close" aria-label="Close case study">×</button>
+    <div class="modal-count">PROJECT <span></span></div>
+    <h2></h2>
+    <p></p>
+    <div class="modal-tags"></div><a href="#contact">Ask for the full case study ↗</a>
+  </dialog>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="All Work — Purva Kadav UI/UX Design Student Portfolio" />
+  <title>Work — Purva Kadav</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-outer" id="cursor-outer"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <div class="noise"></div>
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Purva Kadav home"><img src="assets/logo.png" alt="Purva Kadav Logo"
+        class="nav-logo" /></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="about.html" class="nav-item" data-text="About">About</a>
+      <a href="work.html" class="nav-item active" data-text="Work">Work</a>
+      <a href="Purva_Kadav_Resume.pdf" class="nav-item" data-text="Resume" target="_blank" rel="noopener">Resume</a>
+      <div class="nav-eyes" aria-hidden="true">
+        <div class="eye">
+          <div class="pupil"></div>
+        </div>
+        <div class="eye">
+          <div class="pupil"></div>
+        </div>
+      </div>
+      <a href="index.html#contact" class="nav-item nav-item--cta" data-text="Contact">Contact <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main class="page-main editorial-work-page">
+
+    <!-- Top Canvas Bar -->
+    <div class="work-canvas-top-bar">
+      <div class="top-tag-group">
+        <span class="section-no">ALL WORK</span>
+        <span class="active-counter" id="activeCounter">01 / 16</span>
+      </div>
+      <div class="menu-icon-strip" aria-hidden="true">
+        <span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Split Showcase Interface -->
+    <section class="work-split-container">
+
+      <!-- LEFT COLUMN: Sticky Project Showcase & Large Orb Visual -->
+      <div class="left-showcase-col">
+
+        <div class="left-canvas-inner">
+          <!-- Large Partially Cropped Circle entering from Left Edge -->
+          <div class="orb-container">
+            <div class="orb-visual" id="orbVisual">
+              <div class="orb-core" id="orbCore"></div>
+              <div class="orb-ring ring-1"></div>
+              <div class="orb-ring ring-2"></div>
+              <div class="orb-ring ring-3"></div>
+              <div class="orb-dot-orbit" id="orbDot"></div>
+            </div>
+
+            <!-- Vertical Category Labels Beside the Orb -->
+            <div class="vertical-categories-list" id="vertCategories">
+              <span class="cat-tag" data-cat="UX/UI">UX/UI</span>
+              <span class="cat-tag" data-cat="AI">AI</span>
+              <span class="cat-tag" data-cat="PRODUCT">PRODUCT</span>
+              <span class="cat-tag" data-cat="SERVICE">SERVICE</span>
+              <span class="cat-tag" data-cat="RESEARCH">RESEARCH</span>
+              <span class="cat-tag" data-cat="VISUAL">VISUAL</span>
+            </div>
+          </div>
+
+          <!-- Active Project Info Text Showcase (Spatially Separated to the Right of Orb) -->
+          <div class="showcase-info-block">
+            <span class="showcase-num" id="showcaseNum">01</span>
+            <h1 class="showcase-title" id="showcaseTitle">PlantBud</h1>
+            <p class="showcase-desc" id="showcaseDesc">A thoughtful plant care companion designed around diagnosis,
+              learning, reminders and everyday plant care.</p>
+            <span class="showcase-tags" id="showcaseTags">UX/UI · AI · PRODUCT DESIGN</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Editorial Instruction -->
+        <div class="showcase-bottom-instruction">
+          <span class="scroll-line"></span>
+          <span class="scroll-text">SCROLL TO EXPLORE</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Tight 2-Column Alternating Editorial Project Grid -->
+      <div class="right-editorial-grid">
+        <div class="editorial-grid-container" id="projectRowsList">
+
+          <!-- Row 01: PlantBud (Text Left, Image Right) -->
+          <a href="https://www.behance.net/gallery/252331817/PlantBud-A-Thoughtful-Plant-Care-Companion" target="_blank"
+            rel="noopener noreferrer" class="grid-project-row active" data-index="0" data-num="01" data-title="PlantBud"
+            data-desc="A thoughtful plant care companion designed around diagnosis, learning, reminders and everyday plant care."
+            data-tags="UX/UI · AI · PRODUCT DESIGN" data-cats="UX/UI,AI,PRODUCT,RESEARCH"
+            data-gradient="linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #a8e6cf 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">01</span>
+              <h3 class="cell-title">PlantBud</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/plantbud.png" alt="PlantBud" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 02: Nivaara (Image Left, Text Right) -->
+          <a href="https://www.behance.net/gallery/243197947/Nivaara-Designing-Anemia-Care-For-Women" target="_blank"
+            rel="noopener noreferrer" class="grid-project-row" data-index="1" data-num="02" data-title="Nivaara"
+            data-desc="A women's health experience designed to make anemia care more understandable, supportive and easier to manage."
+            data-tags="UX/UI · HEALTHCARE · SERVICE DESIGN" data-cats="UX/UI,SERVICE,RESEARCH"
+            data-gradient="linear-gradient(135deg, #880e4f 0%, #e91e63 50%, #f8bbd0 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/nivaara.png" alt="Nivaara" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">02</span>
+              <h3 class="cell-title">Nivaara</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 03: FleetLens (Text Left, Image Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="2" data-num="03" data-title="FleetLens"
+            data-desc="A fleet management platform designed to make daily operations simpler, clearer and more efficient."
+            data-tags="UX/UI · B2B · PRODUCT DESIGN" data-cats="UX/UI,PRODUCT,VISUAL"
+            data-gradient="linear-gradient(135deg, #01579b 0%, #0288d1 50%, #b3e5fc 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">03</span>
+              <h3 class="cell-title">FleetLens</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/img_principles.png" alt="FleetLens" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 04: PMPL Bus Navigator (Image Left, Text Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="3" data-num="04" data-title="PMPL Bus Navigator"
+            data-desc="A mobile experience designed to make everyday bus travel clearer, more predictable and easier to navigate."
+            data-tags="UX/UI · MOBILITY · INFORMATION DESIGN" data-cats="UX/UI,SERVICE,PRODUCT"
+            data-gradient="linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #90caf9 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/moovit.png" alt="PMPL Bus Navigator" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">04</span>
+              <h3 class="cell-title">PMPL Bus Navigator</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 05: Tambat Ali (Text Left, Image Right) -->
+          <a href="https://www.behance.net/gallery/250634023/Tambat-Ali-Bridging-Tradition-and-Trade" target="_blank"
+            rel="noopener noreferrer" class="grid-project-row" data-index="4" data-num="05" data-title="Tambat Ali"
+            data-desc="An exploration of traditional craft, people, systems and trade in Pune's Tambat Ali community."
+            data-tags="RESEARCH · SERVICE DESIGN · B2B" data-cats="SERVICE,RESEARCH,VISUAL"
+            data-gradient="linear-gradient(135deg, #bf360c 0%, #d84315 50%, #ffab91 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">05</span>
+              <h3 class="cell-title">Tambat Ali</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/tambat_ali.png" alt="Tambat Ali" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 06: Reframing Public Service Access in India (Image Left, Text Right) -->
+          <a href="https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India" target="_blank"
+            rel="noopener noreferrer" class="grid-project-row" data-index="5" data-num="06"
+            data-title="Reframing Public Service Access in India"
+            data-desc="Rethinking how citizens navigate public service documentation and system touchpoints."
+            data-tags="SERVICE DESIGN · ACCESSIBILITY · SYSTEMS THINKING" data-cats="SERVICE,RESEARCH,PRODUCT"
+            data-gradient="linear-gradient(135deg, #006064 0%, #0097a7 50%, #b2ebf2 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/reframing_public_service.png" alt="Reframing Public Service" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">06</span>
+              <h3 class="cell-title">Reframing Public Service Access in India</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 07: Beyond ID Cards (Text Left, Image Right) -->
+          <a href="https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access" target="_blank"
+            rel="noopener noreferrer" class="grid-project-row" data-index="6" data-num="07" data-title="Beyond ID Cards"
+            data-desc="Frictionless campus access and digital identification for university environments."
+            data-tags="UX DESIGN · CAMPUS EXPERIENCE · SERVICE DESIGN" data-cats="UX/UI,SERVICE,PRODUCT"
+            data-gradient="linear-gradient(135deg, #263238 0%, #455a64 50%, #cfd8dc 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">07</span>
+              <h3 class="cell-title">Beyond ID Cards</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/beyond_id_cards.png" alt="Beyond ID Cards" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 08: FleetLens (Image Left, Text Right) -->
+          <a href="https://www.behance.net/gallery/255315781/FleetLens-From-Fleet-Data-to-Trusted-Decisions"
+            target="_blank" rel="noopener noreferrer" class="grid-project-row" data-index="7" data-num="08"
+            data-title="FleetLens"
+            data-desc="From raw fleet data to trusted decisions — empowering fleet operators with real-time video telematics and intelligent risk insights."
+            data-tags="B2B INDUSTRIAL UX · VIDEO TELEMATICS · MULTICHANNEL" data-cats="UX/UI,PRODUCT,VISUAL"
+            data-gradient="linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/fleetlens.png" alt="FleetLens" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">08</span>
+              <h3 class="cell-title">FleetLens</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 09: Fintech UX Case Study: Website Redesign (Text Left, Image Right) -->
+          <a href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank"
+            rel="noopener noreferrer" class="grid-project-row" data-index="8" data-num="09"
+            data-title="Fintech UX Case Study: Website Redesign"
+            data-desc="Simplifying complex travel insurance journeys through thoughtful, user-centered web design."
+            data-tags="UX/UI · FINTECH · WEBSITE REDESIGN" data-cats="UX/UI,PRODUCT,VISUAL"
+            data-gradient="linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #90caf9 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">09</span>
+              <h3 class="cell-title">Fintech UX Case Study</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/fintech.png" alt="Fintech UX Case Study" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 10: Moovit (Image Left, Text Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="9" data-num="10" data-title="Moovit"
+            data-desc="Rethinking urban mobility and real-time transit navigation for commuters."
+            data-tags="UX/UI · MOBILITY · INFORMATION DESIGN" data-cats="UX/UI,SERVICE,PRODUCT"
+            data-gradient="linear-gradient(135deg, #e65100 0%, #ff6f00 50%, #ffe0b2 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/moovit.png" alt="Moovit" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">10</span>
+              <h3 class="cell-title">Moovit</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 11: Understanding Cyber Fraud (Text Left, Image Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="10" data-num="11" data-title="Understanding Cyber Fraud"
+            data-desc="Mapping vulnerability vectors and system dynamics in digital financial scams."
+            data-tags="SYSTEMS THINKING · RESEARCH · CYBERSECURITY" data-cats="RESEARCH,SERVICE,VISUAL"
+            data-gradient="linear-gradient(135deg, #b71c1c 0%, #c62828 50%, #ef9a9a 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">11</span>
+              <h3 class="cell-title">Understanding Cyber Fraud</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/art_secret_communication.png" alt="Cyber Fraud" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 12: If Notion Was a Person (Image Left, Text Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="11" data-num="12" data-title="If Notion Was a Person"
+            data-desc="An editorial and behavioral audit exploring productivity tools through human traits."
+            data-tags="UX AUDIT · EDITORIAL · BEHAVIORAL RESEARCH" data-cats="RESEARCH,VISUAL,UX/UI"
+            data-gradient="linear-gradient(135deg, #212121 0%, #37474f 50%, #eceff1 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/obsessions.png" alt="Notion Audit" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">12</span>
+              <h3 class="cell-title">If Notion Was a Person</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 13: Nota Speaker (Text Left, Image Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="12" data-num="13" data-title="Nota Speaker"
+            data-desc="A physical acoustic exploration into ambient sound, tactile controls, and home audio."
+            data-tags="PRODUCT DESIGN · INDUSTRIAL DESIGN · AUDIO" data-cats="PRODUCT,VISUAL"
+            data-gradient="linear-gradient(135deg, #3e2723 0%, #5d4037 50%, #d7ccc8 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">13</span>
+              <h3 class="cell-title">Nota Speaker</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/obj_nota_speaker.jpg" alt="Nota Speaker" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 14: Puzzle Furniture (Image Left, Text Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="13" data-num="14" data-title="Puzzle Furniture"
+            data-desc="Modular wooden furniture designed for compact spaces and toolless assembly."
+            data-tags="FURNITURE DESIGN · MODULAR · MATERIAL STUDY" data-cats="PRODUCT,VISUAL"
+            data-gradient="linear-gradient(135deg, #4e342e 0%, #8d6e63 50%, #d7ccc8 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/obj_puzzle_furniture.jpg" alt="Puzzle Furniture" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">14</span>
+              <h3 class="cell-title">Puzzle Furniture</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Row 15: Summy Clock (Text Left, Image Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="14" data-num="15" data-title="Summy Clock"
+            data-desc="An analog-digital hybrid clock exploring gentle time awareness through light gradients."
+            data-tags="INTERACTION · HARDWARE · INDUSTRIAL DESIGN" data-cats="PRODUCT,VISUAL,UX/UI"
+            data-gradient="linear-gradient(135deg, #e65100 0%, #f57c00 50%, #ffe0b2 100%)">
+            <div class="grid-cell cell-text">
+              <span class="cell-num">15</span>
+              <h3 class="cell-title">Summy Clock</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+            <div class="grid-cell cell-img">
+              <img src="assets/obj_summy_clock.jpg" alt="Summy Clock" loading="lazy" />
+            </div>
+          </a>
+
+          <!-- Row 16: Nomadigma City (Image Left, Text Right) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="grid-project-row"
+            data-index="15" data-num="16" data-title="Nomadigma City"
+            data-desc="A speculative urban design study exploring mobile living and adaptive infrastructure."
+            data-tags="SPECULATIVE DESIGN · URBAN PLANNING · FUTURES" data-cats="RESEARCH,SERVICE,VISUAL"
+            data-gradient="linear-gradient(135deg, #006064 0%, #00838f 50%, #80deea 100%)">
+            <div class="grid-cell cell-img">
+              <img src="assets/obj_nomadigma_city.jpg" alt="Nomadigma City" loading="lazy" />
+            </div>
+            <div class="grid-cell cell-text">
+              <span class="cell-num">16</span>
+              <h3 class="cell-title">Nomadigma City</h3>
+              <span class="cell-arrow">→</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer id="contact" class="redesigned-footer">
+    <div class="footer-container">
+      <!-- Section Tag & Availability Indicator -->
+      <div class="footer-header-row">
+        <div class="footer-availability">
+          <span class="status status--green"></span>
+          <span>OPEN TO INTERNSHIPS + COLLABORATIONS</span>
+        </div>
+      </div>
+
+      <!-- Top Question Heading -->
+      <div class="footer-heading-wrap">
+        <h2 class="footer-heading">
+          Have a project, an internship, or just a <em>thought?</em>
+        </h2>
+      </div>
+
+      <!-- Confident CTA -->
+      <div class="footer-cta-wrap">
+        <a class="footer-cta" href="mailto:purva.kadav4@gmail.com">
+          Let's make something meaningful <span class="cta-arrow">↗</span>
+          <span class="cta-line"></span>
+        </a>
+      </div>
+
+      <!-- Large Oversized Animated Typographic Signature (Hero Visual Element) -->
+      <div class="footer-signature-wrap" id="footerSignatureWrap">
+        <!-- Interactive Physics Falling Contact Pills Overlaying Purva Kadav -->
+        <div class="sig-pills-stack">
+          <a href="mailto:purvakadav4@gmail.com" class="sig-pill sig-pill--email" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+            <span>Email</span> ↗
+          </a>
+          <a href="https://www.linkedin.com/in/purva-kadav/" class="sig-pill sig-pill--linkedin sig-pill--pink-hover"
+            target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.67a1.48 1.48 0 0 0-1.5 1.48 1.48 1.48 0 0 0 1.5 1.48 1.48 1.48 0 0 0 1.49-1.48c0-.82-.67-1.48-1.49-1.48z" />
+            </svg>
+            <span>LinkedIn</span> ↗
+          </a>
+          <a href="https://www.behance.net/5c5c5eb4" class="sig-pill sig-pill--behance" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M22 7h-7v1.8h7V7zm-1.7 6.3c0-2.3-1.6-3.7-3.9-3.7-2.6 0-4.3 1.9-4.3 4.4 0 2.6 1.7 4.4 4.5 4.4 2.1 0 3.7-1 4.1-2.6h-2.1c-.2.7-1 1.1-2 1.1-1.3 0-2.2-.8-2.3-2.1h6c0-.5 0-1.1-.0-1.5zm-4-1.6c1.1 0 1.9.6 2 1.5h-4.1c.2-.9 1-1.5 2.1-1.5zM9 11.2V6.2H3.5v11.6H9.4c3.2 0 4.8-1.4 4.8-3.4 0-1.5-.8-2.6-2.2-3.1 1.1-.5 1.7-1.4 1.7-2.6 0-1.8-1.4-2.5-3.3-2.5zm-3 2.1h2.8c1.1 0 1.8.5 1.8 1.3 0 .9-.7 1.4-1.8 1.4H6v-2.7zm0-4.9h2.5c1 0 1.6.4 1.6 1.1 0 .7-.6 1.1-1.6 1.1H6V8.4z" />
+            </svg>
+            <span>Behance</span> ↗
+          </a>
+          <a href="https://github.com/purvakadav" class="sig-pill sig-pill--github" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span> ↗
+          </a>
+          <a href="https://substack.com/@purvakadav" class="sig-pill sig-pill--substack sig-pill--pink-hover"
+            target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+            </svg>
+            <span>Substack</span> ↗
+          </a>
+        </div>
+
+        <div class="footer-signature-inner">
+          <div class="sig-word sig-word--purva">
+            <span class="sig-char" data-char="P">P</span>
+            <span class="sig-char" data-char="u">u</span>
+            <span class="sig-char" data-char="r">r</span>
+            <span class="sig-char" data-char="v">v</span>
+            <span class="sig-char" data-char="a">a</span>
+          </div>
+          <div class="sig-word sig-word--kadav">
+            <span class="sig-char" data-char="K">K</span>
+            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="d">d</span>
+            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="v">v</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Metadata Footer Row -->
+      <div class="footer-bottom-row">
+        <span>© 2026 PURVA KADAV</span>
+        <span>UI/UX DESIGN · MIT-WPU · PUNE</span>
+        <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Purva Kadav — UI/UX Design Student" />
+  <title>About — Purva Kadav</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-outer" id="cursor-outer"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <div class="noise"></div>
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Purva Kadav home"><img src="assets/logo.png" alt="Purva Kadav Logo"
+        class="nav-logo" /></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="about.html" class="nav-item" data-text="About">About</a>
+      <a href="work.html" class="nav-item" data-text="Work">Work</a>
+      <a href="resume.pdf" class="nav-item" data-text="Resume" target="_blank" rel="noopener">Resume</a>
+      <div class="nav-eyes" aria-hidden="true">
+        <div class="eye">
+          <div class="pupil"></div>
+        </div>
+        <div class="eye">
+          <div class="pupil"></div>
+        </div>
+      </div>
+      <a href="index.html#contact" class="nav-item nav-item--cta" data-text="Contact">Contact <span>↗</span></a>
+    </nav>
+  </header>
+  <main class="page-main">
+    <!-- First Impression Editorial Poster (Reference Design) -->
+    <section class="editorial-hero-poster">
+      <div class="poster-top-bar">
+        <span>DESIGN</span>
+        <span>RESEARCH &amp; PRACTICE</span>
+        <span>MIT-WPU · PUNE</span>
+      </div>
+
+      <div class="poster-title-top" aria-hidden="true">WHO’S</div>
+
+      <div class="poster-card-wrap" id="posterCardWrap">
+        <!-- Minimal Paperclip Graphic -->
+        <div class="paperclip-icon" aria-hidden="true">
+          <svg width="32" height="74" viewBox="0 0 28 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 62V14C14 7.37258 19.3726 2 26 2C26 2 26 2 26 2" stroke="#171815" stroke-width="2.5"
+              stroke-linecap="round" />
+            <path
+              d="M14 62C14 62 14 62 14 62C7.37258 62 2 56.6274 2 50V14C2 7.37258 7.37258 2 14 2C20.6274 2 26 7.37258 26 14V46C26 50.4183 22.4183 54 18 54C13.5817 54 10 50.4183 10 46V18"
+              stroke="#171815" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="poster-card" id="posterCard">
+          <!-- Left Column Content -->
+          <div class="poster-card-left">
+            <div class="card-statement">
+              <h3 class="statement-title">I notice things.</h3>
+              <p class="statement-body">
+                The way people use products,<br />
+                the little details they overlook,<br />
+                and the ideas hiding in everyday life.
+              </p>
+            </div>
+            <div class="card-footer-note">
+              <span>Always collecting → ideas, playlists &amp; references</span>
+            </div>
+          </div>
+
+          <!-- Central Portrait Photo (Coloured Format) -->
+          <div class="poster-photo-wrap">
+            <div class="poster-photo-container">
+              <img src="assets/purva-about.jpg" alt="Purva Kadav" class="poster-photo-img" />
+            </div>
+            <div class="photo-subtle-caption">
+              <span>03 / 04</span>
+              <span>CURRENTLY IN MY DESIGN ERA</span>
+            </div>
+          </div>
+
+          <!-- Right Column Content -->
+          <div class="poster-card-right">
+            <div class="card-role-header">
+              <h3 class="role-title">UI/UX DESIGN STUDENT</h3>
+              <span class="role-focus">Research · Product Thinking · Interaction</span>
+            </div>
+            <p class="role-desc">
+              Turning curiosity into thoughtful<br />
+              digital experiences.
+            </p>
+            <div class="card-loc-note">
+              <span>Pune, India · 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-title-bottom" aria-hidden="true"><em>PURVA?</em></div>
+
+      <div class="poster-bottom-bar">
+        <span>PURVAKADAV.DESIGN</span>
+        <a href="Purva_Kadav_Resume.pdf" target="_blank" rel="noopener" class="resume-bar-link">DOWNLOAD RESUME ↗</a>
+        <span>OPEN FOR INTERNSHIPS · 2026</span>
+      </div>
+    </section>
+
+    <!-- ─── Compact Editorial Personal Interlude ("A Little More Than Design") ─── -->
+    <section class="about-interests">
+
+      <!-- Top Part: Soft Pastel Pink Background with Black Lettering -->
+      <div class="editorial-top-pink-block">
+        <div class="editorial-personal-container">
+          <div class="editorial-top-row">
+            <div class="editorial-headline-col">
+              <p class="section-no">02 / BEYOND DESIGN</p>
+              <h2 class="personal-main-heading">A LITTLE MORE<br />THAN <em>DESIGN.</em></h2>
+            </div>
+            <div class="editorial-statement-col">
+              <p class="personal-statement-text">
+                “I like noticing things, making things, and going places.<br />
+                Always curious about people, new perspectives, and things worth exploring.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Part: Deep Black Background with Soft Pink & White Text -->
+      <div class="editorial-bottom-black-block">
+        <div class="editorial-personal-container">
+          <div class="editorial-three-groups">
+
+            <!-- Group 01: INTO -->
+            <div class="editorial-group-col">
+              <span class="group-label">INTO</span>
+              <div class="group-chips-wrap">
+                <span class="chip-pill">Dance</span>
+                <span class="chip-pill">Music</span>
+                <span class="chip-pill">Movies</span>
+                <span class="chip-pill">Books</span>
+              </div>
+            </div>
+
+            <!-- Group 02: MAKING -->
+            <div class="editorial-group-col">
+              <span class="group-label">MAKING</span>
+              <div class="group-chips-wrap">
+                <span class="chip-pill">UX Research</span>
+                <span class="chip-pill">Interfaces</span>
+                <span class="chip-pill">Visual Storytelling</span>
+                <span class="chip-pill">Experiments</span>
+              </div>
+            </div>
+
+            <!-- Group 03: LOOKING FOR -->
+            <div class="editorial-group-col">
+              <span class="group-label">LOOKING FOR</span>
+              <div class="group-chips-wrap">
+                <span class="chip-pill">Internships</span>
+                <span class="chip-pill">Collaborations</span>
+                <span class="chip-pill">Things that excite me to work on</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── WHERE I'VE BEEN DESIGNING (Overlapping Archival Paper Slips Stack) ─── -->
+    <section class="where-designing" id="experience">
+      <div class="where-heading">
+        <p class="section-no">03 / WHERE I’VE BEEN DESIGNING</p>
+        <h2>Where I’ve been<br /><em>designing.</em></h2>
+      </div>
+
+      <div class="paper-stack-container" id="paperStackContainer">
+
+        <!-- ─── Sheet 01: DESIGN HEAD (IRIS MIT-WPU) ─── -->
+        <article class="paper-slip slip-01" data-index="1" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">JUL 2026 — PRESENT</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">Design Head</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">IRIS MIT WPU</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Leading the design team for IRIS across visual communication, editorial design, social media, and
+                digital content for tech initiatives.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/iris_logo_circle.png" alt="IRIS MIT WPU" class="slip-right-photo" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Sheet 02: DESIGN TEAM MEMBER (BUZZCAST MIT-WPU) ─── -->
+        <article class="paper-slip slip-02" data-index="2" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">AUG 2026 — PRESENT</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">Design Team Member</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">BUZZCAST MIT WPU</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Designing social media graphics, event visuals, and campus communication for MIT-WPU's official media
+                club.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/buzzcast_logo_circle.png" alt="BUZZCAST MIT WPU" class="slip-right-photo"
+                  loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Sheet 03: DESIGNER (IRIS / INNOVISION) ─── -->
+        <article class="paper-slip slip-03" data-index="3" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">MAY 2026 — JUL 2026</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">Designer</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">IRIS / INNOVISION</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Designed editorial newsletters and LinkedIn carousel posts for INNOVISION, simplifying tech topics into
+                clear visual content.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/iris_logo_circle.png" alt="IRIS / INNOVISION" class="slip-right-photo"
+                  loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ─── 04 / EDUCATION ARCHIVE (Physical Paper Filing Folders Stack) ─── -->
+    <section class="experience" id="education">
+      <div class="experience-intro">
+        <p class="section-no">04 / EDUCATION ARCHIVE</p>
+        <h2>Education &amp;<br /><em>academics.</em></h2>
+      </div>
+
+      <div class="full-bleed-folder-stack">
+
+        <!-- ─── Folder 01: MIT-WPU ─── -->
+        <article class="physical-folder folder-mit" tabindex="0">
+          <div class="physical-tab tab-pos-1">
+            <span class="tab-label">MIT-WPU</span>
+            <span class="tab-year">2024 — 2028</span>
+          </div>
+          <div class="physical-folder-body">
+            <div class="folder-collapsed-preview">
+              <span class="preview-institution">MIT WORLD PEACE UNIVERSITY</span>
+              <span class="preview-year">2024 — 2028</span>
+            </div>
+            <div class="folder-expanded-content">
+              <span class="edu-year">2024 — 2028</span>
+              <h3 class="edu-institution">MIT WORLD PEACE UNIVERSITY</h3>
+              <p class="edu-qualification">B.Des · UX &amp; UI Design</p>
+              <p class="edu-description">Pune, India</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Folder 02: ARIHANT ─── -->
+        <article class="physical-folder folder-arihant" tabindex="0">
+          <div class="physical-tab tab-pos-2">
+            <span class="tab-label">ARIHANT</span>
+            <span class="tab-year">2022 — 2024</span>
+          </div>
+          <div class="physical-folder-body">
+            <div class="folder-collapsed-preview">
+              <span class="preview-institution">ARIHANT EDUCATION FOUNDATIONS</span>
+              <span class="preview-year">2022 — 2024</span>
+            </div>
+            <div class="folder-expanded-content">
+              <span class="edu-year">2022 — 2024</span>
+              <h3 class="edu-institution">ARIHANT EDUCATION FOUNDATIONS</h3>
+              <p class="edu-qualification">Arts, Science &amp; Commerce College · Humanities</p>
+              <p class="edu-description">92% · Grade 12<br />Pune, India</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Folder 03: PAWAR PUBLIC SCHOOL ─── -->
+        <article class="physical-folder folder-pawar" tabindex="0">
+          <div class="physical-tab tab-pos-3">
+            <span class="tab-label">PAWAR PUBLIC SCHOOL</span>
+            <span class="tab-year">— 2022</span>
+          </div>
+          <div class="physical-folder-body">
+            <div class="folder-collapsed-preview">
+              <span class="preview-institution">PAWAR PUBLIC SCHOOL</span>
+              <span class="preview-year">— 2022</span>
+            </div>
+            <div class="folder-expanded-content">
+              <span class="edu-year">— 2022</span>
+              <h3 class="edu-institution">PAWAR PUBLIC SCHOOL</h3>
+              <p class="edu-qualification">Secondary School</p>
+              <p class="edu-description">Pune, India</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ─── 05 / LIFE OUTSIDE PIXELS & PADDING (Pure Pics Continuous Scrolling Marquee) ─── -->
+    <section class="life-outside-section" id="life-outside">
+      <div class="life-outside-header">
+        <p class="section-no">05 / LIFE OUTSIDE PIXELS &amp; PADDING</p>
+        <h2>Life outside<br /><em>pixels and padding.</em></h2>
+      </div>
+
+      <!-- Infinite Continuous Auto-Scrolling Track (Pure Pics & Videos Only) -->
+      <div class="life-marquee-wrap">
+        <div class="life-marquee-track">
+          <!-- Card 01 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_1.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <!-- Card 02 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_2.png" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <!-- Card 03 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_3.png" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <!-- Card 04 (Video) -->
+          <div class="life-card pure-pic-card video-card">
+            <video
+              src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-potter-shaping-a-clay-pot-42900-large.mp4"
+              poster="assets/life_outside_4.jpg" autoplay loop muted playsinline></video>
+          </div>
+          <!-- Card 05 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_5.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <!-- Card 06 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_6.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <!-- Card 07 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_7.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <!-- Card 08 -->
+          <div class="life-card pure-pic-card">
+            <img src="assets/life_outside_8.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+
+          <!-- DUPLICATE SET FOR INFINITE SEAMLESS LOOPING -->
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_1.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_2.png" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_3.png" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <div class="life-card pure-pic-card video-card" aria-hidden="true">
+            <video
+              src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-potter-shaping-a-clay-pot-42900-large.mp4"
+              poster="assets/life_outside_4.jpg" autoplay loop muted playsinline></video>
+          </div>
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_5.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_6.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_7.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+          <div class="life-card pure-pic-card" aria-hidden="true">
+            <img src="assets/life_outside_8.jpg" alt="Life Outside Pixels and Padding" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="redesigned-footer">
+    <div class="footer-container">
+      <!-- Section Tag & Availability Indicator -->
+      <div class="footer-header-row">
+        <div class="footer-availability">
+          <span class="status status--green"></span>
+          <span>OPEN TO INTERNSHIPS + COLLABORATIONS</span>
+        </div>
+      </div>
+
+      <!-- Top Question Heading -->
+      <div class="footer-heading-wrap">
+        <h2 class="footer-heading">
+          Have a project, an internship, or just a <em>thought?</em>
+        </h2>
+      </div>
+
+      <!-- Confident CTA -->
+      <div class="footer-cta-wrap">
+        <a class="footer-cta" href="mailto:purva.kadav4@gmail.com">
+          Let's make something meaningful <span class="cta-arrow">↗</span>
+          <span class="cta-line"></span>
+        </a>
+      </div>
+
+      <!-- Large Oversized Animated Typographic Signature (Hero Visual Element) -->
+      <div class="footer-signature-wrap" id="footerSignatureWrap">
+        <!-- Interactive Physics Falling Contact Pills Overlaying Purva Kadav -->
+        <div class="sig-pills-stack">
+          <a href="mailto:purvakadav4@gmail.com" class="sig-pill sig-pill--email" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+            <span>Email</span> ↗
+          </a>
+          <a href="https://www.linkedin.com/in/purva-kadav/" class="sig-pill sig-pill--linkedin sig-pill--pink-hover"
+            target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.67a1.48 1.48 0 0 0-1.5 1.48 1.48 1.48 0 0 0 1.5 1.48 1.48 1.48 0 0 0 1.49-1.48c0-.82-.67-1.48-1.49-1.48z" />
+            </svg>
+            <span>LinkedIn</span> ↗
+          </a>
+          <a href="https://www.behance.net/5c5c5eb4" class="sig-pill sig-pill--behance" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M22 7h-7v1.8h7V7zm-1.7 6.3c0-2.3-1.6-3.7-3.9-3.7-2.6 0-4.3 1.9-4.3 4.4 0 2.6 1.7 4.4 4.5 4.4 2.1 0 3.7-1 4.1-2.6h-2.1c-.2.7-1 1.1-2 1.1-1.3 0-2.2-.8-2.3-2.1h6c0-.5 0-1.1-.0-1.5zm-4-1.6c1.1 0 1.9.6 2 1.5h-4.1c.2-.9 1-1.5 2.1-1.5zM9 11.2V6.2H3.5v11.6H9.4c3.2 0 4.8-1.4 4.8-3.4 0-1.5-.8-2.6-2.2-3.1 1.1-.5 1.7-1.4 1.7-2.6 0-1.8-1.4-2.5-3.3-2.5zm-3 2.1h2.8c1.1 0 1.8.5 1.8 1.3 0 .9-.7 1.4-1.8 1.4H6v-2.7zm0-4.9h2.5c1 0 1.6.4 1.6 1.1 0 .7-.6 1.1-1.6 1.1H6V8.4z" />
+            </svg>
+            <span>Behance</span> ↗
+          </a>
+          <a href="https://github.com/purvakadav" class="sig-pill sig-pill--github" target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span> ↗
+          </a>
+          <a href="https://substack.com/@purvakadav" class="sig-pill sig-pill--substack sig-pill--pink-hover"
+            target="_blank" rel="noopener">
+            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+            </svg>
+            <span>Substack</span> ↗
+          </a>
+        </div>
+
+        <div class="footer-signature-inner">
+          <div class="sig-word sig-word--purva">
+            <span class="sig-char" data-char="P">P</span>
+            <span class="sig-char" data-char="u">u</span>
+            <span class="sig-char" data-char="r">r</span>
+            <span class="sig-char" data-char="v">v</span>
+            <span class="sig-char" data-char="a">a</span>
+          </div>
+          <div class="sig-word sig-word--kadav">
+            <span class="sig-char" data-char="K">K</span>
+            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="d">d</span>
+            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="v">v</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Metadata Footer Row -->
+      <div class="footer-bottom-row">
+        <span>© 2026 PURVA KADAV</span>
+        <span>UI/UX DESIGN · MIT-WPU · PUNE</span>
+        <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
