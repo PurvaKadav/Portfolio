@@ -189,8 +189,8 @@ if (posterCardWrap) {
 
 /* ─── Sony Camera & Side Text Scroll Synchronization ─── */
 const aboutNowSection = document.getElementById('now');
-const cameraDevice = document.querySelector('.digital-camera-device');
-const cameraPhoto = document.querySelector('.camera-photo');
+const cameraDevice = document.querySelector('.digital-camera-device, .sony-camera-device');
+const cameraPhoto = document.querySelector('.camera-photo, .sony-camera-photo');
 const aboutRevealTexts = document.querySelectorAll('.current-copy .reveal-text');
 
 if (aboutNowSection && cameraDevice) {
@@ -265,25 +265,32 @@ if (physicalFolders.length > 0) {
   });
 }
 
-/* ─── Vertical Columns Accordion Strip Interaction (Touch & Hover) ─── */
-const verticalStrips = document.querySelectorAll('.vertical-project-strip');
-if (verticalStrips.length > 0) {
-  verticalStrips.forEach((strip) => {
-    strip.addEventListener('mouseenter', () => {
-      verticalStrips.forEach((s) => s.classList.remove('active'));
-      strip.classList.add('active');
+
+/* ─── Interactive Editorial Project Mosaic Wall (Mobile & Keyboard Expansion) ─── */
+const mosaicTiles = document.querySelectorAll('.mosaic-tile');
+if (mosaicTiles.length > 0) {
+  mosaicTiles.forEach((tile) => {
+    // Touch tap / click toggle for mobile touch screens
+    tile.addEventListener('click', (e) => {
+      // If screen is mobile/tablet, allow first tap to expand tile, second tap to open link
+      if (window.innerWidth <= 900) {
+        if (!tile.classList.contains('is-expanded')) {
+          e.preventDefault();
+          mosaicTiles.forEach((t) => t.classList.remove('is-expanded'));
+          tile.classList.add('is-expanded');
+        }
+      }
+    });
+
+    tile.addEventListener('focus', () => {
+      mosaicTiles.forEach((t) => t.classList.remove('is-expanded'));
+      tile.classList.add('is-expanded');
+    });
+
+    tile.addEventListener('blur', () => {
+      tile.classList.remove('is-expanded');
     });
   });
-
-  const accordionContainer = document.querySelector('.vertical-accordion-container');
-  if (accordionContainer) {
-    accordionContainer.addEventListener('mouseleave', () => {
-      verticalStrips.forEach((s, index) => {
-        if (index === 0) s.classList.add('active');
-        else s.classList.remove('active');
-      });
-    });
-  }
 }
 
 /* ─── Footer Signature Scroll Reveal Animation ─── */
@@ -377,15 +384,18 @@ function initEditorialWorkShowcase() {
         if (showcaseTitle) showcaseTitle.textContent = title;
         if (showcaseDesc) showcaseDesc.textContent = desc;
         if (showcaseTags) showcaseTags.textContent = tags;
-        if (activeCounter) activeCounter.textContent = `${num} / 16`;
+        const totalCountStr = String(rows.length).padStart(2, '0');
+        if (activeCounter) activeCounter.textContent = `${num} / ${totalCountStr}`;
 
         showcaseTitle.style.opacity = '1';
         showcaseDesc.style.opacity = '1';
       }, 150);
     }
 
-    // Monochromatic dark grey dial surface matching reference
-    orbCore.style.background = 'linear-gradient(135deg, #2b2d33 0%, #1a1b1e 60%, #101114 100%)';
+    // Dynamic subtle dial color tint per active project
+    if (orbCore && gradient) {
+      orbCore.style.background = gradient;
+    }
 
     // Move orbit dot position subtly based on project number
     const numInt = parseInt(num, 10) || 1;
@@ -431,6 +441,11 @@ function initEditorialWorkShowcase() {
   });
 
   rows.forEach(row => rowObserver.observe(row));
+
+  // Initialize first project
+  if (rows[0]) {
+    activateProject(rows[0]);
+  }
 }
 
 if (document.readyState === 'loading') {
@@ -443,11 +458,14 @@ if (document.readyState === 'loading') {
   initOnboardingAnimation();
 }
 
-/* ─── Onboarding Writing Animation Launch ─── */
+/* ─── Onboarding Writing Animation Launch & Hero Fade Up ─── */
 function initOnboardingAnimation() {
   const overlay = document.getElementById('onboardingOverlay');
   const skipBtn = document.getElementById('skipOnboarding');
-  if (!overlay) return;
+  if (!overlay) {
+    document.body.classList.add('hero-entered');
+    return;
+  }
 
   // Auto dismiss onboarding overlay after animation completes (~3.3s)
   const autoDismissTimer = setTimeout(() => {
@@ -457,9 +475,10 @@ function initOnboardingAnimation() {
   function dismissOnboarding() {
     clearTimeout(autoDismissTimer);
     overlay.classList.add('dismissed');
+    document.body.classList.add('hero-entered');
     setTimeout(() => {
       overlay.style.display = 'none';
-    }, 900);
+    }, 950);
   }
 
   if (skipBtn) {
@@ -500,6 +519,7 @@ if (document.readyState === 'loading') {
 } else {
   initVinylRotation();
 }
+
 
 
 
