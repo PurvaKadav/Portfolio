@@ -1,0 +1,169 @@
+/* SAAKAV Design Tokens & Reset */
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+:root {
+  /* Brand Color Palette */
+  --color-primary-dark: #013977;
+  --color-primary-dark-hover: #012d5e;
+  --color-secondary-blue: #4181C7;
+  --color-secondary-blue-hover: #326eaF;
+  --color-light-blue: #F0F6FC;
+  --color-pale-blue: #DCEAF8;
+  --color-page-bg: #F8FAFC;
+  --color-white: #FFFFFF;
+  --color-primary-text: #111827;
+  --color-secondary-text: #6B7787;
+  --color-muted-text: #8C99A8;
+  --color-border: #E1E7EE;
+  --color-border-subtle: #EEF2F6;
+  --color-border-strong: #CBD5E1;
+
+  /* Status Colors (Subtle & Professional) */
+  --status-open-bg: #ECFDF5;
+  --status-open-text: #065F46;
+  --status-open-border: #A7F3D0;
+  
+  --status-review-bg: #FFFBEB;
+  --status-review-text: #92400E;
+  --status-review-border: #FDE68A;
+
+  --status-confirmed-bg: #EFF6FF;
+  --status-confirmed-text: #1E40AF;
+  --status-confirmed-border: #BFDBFE;
+
+  --status-closed-bg: #F3F4F6;
+  --status-closed-text: #4B5563;
+  --status-closed-border: #E5E7EB;
+
+  --status-alert-bg: #FEF2F2;
+  --status-alert-text: #991B1B;
+  --status-alert-border: #FECACA;
+
+  /* WhatsApp Theme Colors (For WA Mockup Views) */
+  --wa-teal: #008069;
+  --wa-teal-dark: #005c4b;
+  --wa-light-bg: #EFEAE2;
+  --wa-chat-bg: #ECE5DD;
+  --wa-incoming-bubble: #FFFFFF;
+  --wa-outgoing-bubble: #E7FFDB;
+  --wa-text-primary: #111B21;
+  --wa-text-secondary: #667781;
+  --wa-blue-tick: #53BDEB;
+
+  /* Typography Scale (Albert Sans) */
+  --font-family-sans: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  --font-size-display-lg: clamp(2.25rem, 4vw, 3rem);     /* 36px - 48px */
+  --font-size-display-md: clamp(1.85rem, 3.2vw, 2.5rem);  /* 30px - 40px */
+  --font-size-h1: clamp(1.6rem, 2.5vw, 2rem);             /* 26px - 32px */
+  --font-size-h2: clamp(1.35rem, 2vw, 1.75rem);           /* 22px - 28px */
+  --font-size-h3: clamp(1.2rem, 1.5vw, 1.5rem);           /* 19px - 24px */
+  --font-size-h4: 1.25rem;                                /* 20px */
+  --font-size-body-lg: 1.125rem;                          /* 18px */
+  --font-size-body: 1rem;                                 /* 16px */
+  --font-size-body-sm: 0.875rem;                          /* 14px */
+  --font-size-caption: 0.75rem;                           /* 12px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.55;
+  --line-height-relaxed: 1.7;
+
+  /* Spacing Scale (8px Grid) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows (Subtle & Restrained) */
+  --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  --shadow-hover: 0 12px 28px -4px rgba(1, 57, 119, 0.08), 0 4px 10px -2px rgba(1, 57, 119, 0.03);
+  --shadow-popover: 0 20px 35px -10px rgba(15, 23, 42, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 380ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout Max Width */
+  --max-content-width: 1280px;
+  --header-height: 72px;
+  --flow-bar-height: 44px;
+}
+
+/* CSS Reset & Defaults */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-page-bg);
+  color: var(--color-primary-text);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+img, picture, svg, video {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary-blue);
+  outline-offset: 2px;
+}

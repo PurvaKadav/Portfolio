@@ -147,6 +147,30 @@ document.addEventListener('mousemove', e => {
   });
 });
 
+/* ─── Mobile Navigation Toggle ─── */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('nav-open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (navHeader) {
+      navHeader.classList.toggle('menu-active', isOpen);
+    }
+  });
+
+  // Close mobile menu when clicking any navigation link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('nav-open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+      if (navHeader) navHeader.classList.remove('menu-active');
+    });
+  });
+}
+
 /* ─── Scroll Header Shrink ─── */
 const navHeader = document.querySelector('.nav');
 if (navHeader) {
