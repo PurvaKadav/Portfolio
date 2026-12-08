@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SAAKAV — Multichannel resource-to-demand connection platform focused on Konkan, Maharashtra, India. Unlocking Konkan's potential, one connection at a time." />
+  <meta name="description" content="SAAKAV — Multichannel resource-to-demand connection platform focused on Konkan, Maharashtra, India. Explore resources, mobilize farmers on WhatsApp, and lock deals on SAAKAV." />
   <title>SAAKAV — Multichannel Resource Platform | Konkan, Maharashtra</title>
   
   <!-- Albert Sans Typography via Google Fonts -->
@@ -12,56 +12,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
 
   <!-- SAAKAV Stylesheets -->
-  <link rel="stylesheet" href="css/design-tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="css/layout.css?v=2" />
+  <link rel="stylesheet" href="css/components.css?v=2" />
+  <link rel="stylesheet" href="css/screens.css?v=2" />
 </head>
 <body>
 
-  <!-- Top Studio Reviewer & Interactive Flows Navigation Strip -->
-  <aside class="flow-navigation-strip" aria-label="Studio Flows Navigation">
+  <!-- Top Simplified Role Switcher & 3-Step Journey Bar -->
+  <aside class="flow-navigation-strip" aria-label="Role Switcher and Journey Navigator">
     <div class="flow-strip-left">
-      <span class="flow-strip-label">
-        <span>⚡</span> Studio Flows:
-      </span>
-      <div class="flow-pill-group">
-        <button class="flow-step-btn" data-flow="flow-a" onclick="startStudioFlow('flow-a')">
-          <span>A:</span> Demand → Farmer WA (WA1)
+      <div class="role-pill-group">
+        <span class="role-pill-label">👤 Role:</span>
+        <button class="role-toggle-btn active" data-role="collector" onclick="SAAKAV_STATE.setRole('collector'); SAAKAV_ROUTER.handleRoute();">
+          Collector (Ramesh)
         </button>
-        <button class="flow-step-btn" data-flow="flow-b" onclick="startStudioFlow('flow-b')">
-          <span>B:</span> Replies (WA2) → Screen 22
+        <button class="role-toggle-btn" data-role="business" onclick="SAAKAV_STATE.setRole('business'); SAAKAV_ROUTER.handleRoute();">
+          Buyer (Pravin)
         </button>
-        <button class="flow-step-btn" data-flow="flow-c" onclick="startStudioFlow('flow-c')">
-          <span>C:</span> Aggregate → B2B Chat
+        <button class="role-toggle-btn" data-role="producer" onclick="SAAKAV_STATE.setRole('producer'); SAAKAV_ROUTER.handleRoute();">
+          Producer (Savita)
         </button>
-        <button class="flow-step-btn" data-flow="flow-d" onclick="startStudioFlow('flow-d')">
-          <span>D:</span> Agreed → Pickup (WA3)
+        <button class="role-toggle-btn" data-role="supplier" onclick="SAAKAV_STATE.setRole('supplier'); SAAKAV_ROUTER.handleRoute();">
+          Processor (Dattaram)
         </button>
-        <button class="flow-step-btn" data-flow="flow-e" onclick="startStudioFlow('flow-e')">
-          <span>E:</span> Resource → Post Demand
-        </button>
-        <button class="flow-step-btn" data-flow="flow-f" onclick="startStudioFlow('flow-f')">
-          <span>F:</span> Producer → Availability
+      </div>
+
+      <div class="journey-quick-pipeline">
+        <span class="pipeline-label">⚡ Fast Loop:</span>
+        <a href="#explore" class="pipeline-step-link" title="Explore regional materials & demands">
+          <span>1.</span> Explore Resources
+        </a>
+        <span class="pipeline-sep">→</span>
+        <a href="#wa1" class="pipeline-step-link" title="Copy structured message for WhatsApp farmer groups">
+          <span>2.</span> Copy WA Message
+        </a>
+        <span class="pipeline-sep">→</span>
+        <button class="pipeline-step-link lock-highlight" onclick="SAAKAV_STATE.lockDeal(); SAAKAV_ROUTER.openLockDealModal();" title="Lock the verified deal on SAAKAV">
+          <span>3.</span> 🔒 Lock Deal
         </button>
       </div>
     </div>
 
     <div class="flow-strip-right">
-      <div class="role-badge-selector">
-        <label for="globalRoleSelect">Role:</label>
-        <select id="globalRoleSelect" onchange="SAAKAV_STATE.setRole(this.value); SAAKAV_ROUTER.handleRoute();">
-          <option value="collector">Collector (Ramesh Kadam)</option>
-          <option value="business">Buyer (Pravin Deshmukh)</option>
-          <option value="producer">Producer (Savita Parab)</option>
-          <option value="supplier">Processor (Dattaram Sawant)</option>
-        </select>
-      </div>
-      <a href="#workspace" class="flow-step-btn active">Dashboard →</a>
+      <a href="#workspace" class="dashboard-shortcut-btn" id="topNavDashboardLink">
+        <span>📊 Role Dashboard</span>
+      </a>
     </div>
   </aside>
 
-  <!-- Sticky Global Header -->
+  <!-- Sticky Streamlined Global Header -->
   <header class="site-header" id="mainHeader">
     <div class="header-container">
       <div class="brand-wrapper">
@@ -75,25 +75,19 @@
       </div>
 
       <nav class="primary-nav" aria-label="Main Navigation">
-        <a href="#explore" class="nav-link">Explore Resources</a>
-        <a href="#industries" class="nav-link">Industries</a>
-        <a href="#opportunities" class="nav-link">Business Requirements</a>
-        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#explore" class="nav-link" id="nav-explore">🌿 Explore Resources</a>
+        <a href="#opportunities" class="nav-link" id="nav-requirements">📋 Requirements</a>
+        <a href="#screen22-aggregation" class="nav-link" id="nav-aggregation">📦 Village Aggregation</a>
+        <a href="#workspace" class="nav-link" id="nav-dashboard">👤 Role Dashboard</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#explore" class="search-trigger-btn" aria-label="Search resources">
-          <span>🔍</span>
-          <span>Search materials...</span>
-        </a>
-
-        <a href="#workspace" class="user-profile-btn" aria-label="Open Workspace">
-          <span>👤</span>
-          <span>Workspace</span>
-        </a>
+        <button class="btn btn-whatsapp btn-sm" onclick="SAAKAV_STATE.copyWhatsAppBroadcast('req-01');" title="Copy requirement message for farmer WhatsApp groups">
+          <span>📲</span> Copy WhatsApp Broadcast
+        </button>
 
         <a href="#post-requirement" class="btn btn-primary btn-sm">
-          Post a Requirement
+          + Post Requirement
         </a>
 
         <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
@@ -114,20 +108,24 @@
     </div>
 
     <div class="mobile-drawer-links">
-      <a href="#home" class="mobile-drawer-link">Home</a>
-      <a href="#explore" class="mobile-drawer-link">Explore Resources</a>
-      <a href="#industries" class="mobile-drawer-link">Industries</a>
-      <a href="#opportunities" class="mobile-drawer-link">Business Requirements</a>
-      <a href="#how-it-works" class="mobile-drawer-link">How It Works</a>
-      <a href="#workspace" class="mobile-drawer-link">Role Dashboard</a>
-      <a href="#screen22-aggregation" class="mobile-drawer-link">Village Supply Aggregation</a>
-      <a href="#wa1" class="mobile-drawer-link">WhatsApp Simulation</a>
-      <a href="#help" class="mobile-drawer-link">Assisted Support</a>
+      <a href="#home" class="mobile-drawer-link">🏠 Home</a>
+      <a href="#explore" class="mobile-drawer-link">🌿 Explore Resources</a>
+      <a href="#opportunities" class="mobile-drawer-link">📋 Business Requirements</a>
+      <a href="#screen22-aggregation" class="mobile-drawer-link">📦 Village Supply Aggregation</a>
+      <a href="#workspace" class="mobile-drawer-link">📊 Role Dashboard (Overview, Messages, Connections)</a>
+      <a href="#messages" class="mobile-drawer-link">💬 B2B Messages</a>
+      <a href="#connections" class="mobile-drawer-link">🤝 Connections & Locked Deals</a>
+      <a href="#wa1" class="mobile-drawer-link">📲 WhatsApp Simulation</a>
     </div>
 
     <div style="padding-top: 20px; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 10px;">
-      <a href="#post-requirement" class="btn btn-primary" style="width: 100%;">Post a Requirement</a>
-      <a href="#auth" class="btn btn-outline" style="width: 100%;">Sign In / Switch Role</a>
+      <button class="btn btn-whatsapp" style="width: 100%;" onclick="SAAKAV_STATE.copyWhatsAppBroadcast('req-01'); if(document.getElementById('mobileNavDrawer')) document.getElementById('mobileNavDrawer').classList.remove('open');">
+        📲 Copy WhatsApp Broadcast
+      </button>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="SAAKAV_STATE.lockDeal(); SAAKAV_ROUTER.openLockDealModal(); if(document.getElementById('mobileNavDrawer')) document.getElementById('mobileNavDrawer').classList.remove('open');">
+        🔒 Lock Deal on SAAKAV
+      </button>
+      <a href="#post-requirement" class="btn btn-primary" style="width: 100%;">+ Post a Requirement</a>
     </div>
   </div>
 
@@ -136,7 +134,7 @@
     <!-- Populated dynamically by SAAKAV_ROUTER -->
   </main>
 
-  <!-- Global Multi-Column Footer -->
+  <!-- Global Streamlined Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top-grid">
@@ -145,70 +143,124 @@
           <p class="footer-tagline">“Unlocking Konkan's potential, one connection at a time.”</p>
           <div class="footer-principle-card">
             <p class="footer-principle-quote">“Don't change the value chain. Change what the resource holder can see.”</p>
-            <p class="footer-principle-sub">Connecting local supply and business demand without replacing existing collectors, intermediaries, or village networks.</p>
+            <p class="footer-principle-sub">Connecting local supply and business demand through existing collectors and village networks.</p>
           </div>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Explore</h3>
+          <h3 class="footer-col-title">Core Actions</h3>
           <ul class="footer-links-list">
-            <li><a href="#explore" class="footer-link">Regional Resources</a></li>
-            <li><a href="#industries" class="footer-link">Industry Applications</a></li>
-            <li><a href="#opportunities" class="footer-link">Business Requirements</a></li>
-            <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+            <li><a href="#explore" class="footer-link">🌿 Explore Resources</a></li>
+            <li><a href="#opportunities" class="footer-link">📋 Active Requirements</a></li>
+            <li><a href="#screen22-aggregation" class="footer-link">📦 Village Supply Aggregation</a></li>
+            <li><a href="#workspace" class="footer-link">📊 Role Dashboard</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Participate</h3>
+          <h3 class="footer-col-title">Switch Persona</h3>
           <ul class="footer-links-list">
-            <li><a href="#workspace" onclick="SAAKAV_STATE.setRole('producer');" class="footer-link">For Producers</a></li>
-            <li><a href="#screen22-aggregation" onclick="SAAKAV_STATE.setRole('collector');" class="footer-link">For Village Collectors</a></li>
-            <li><a href="#workspace" onclick="SAAKAV_STATE.setRole('supplier');" class="footer-link">For Agro-Processors</a></li>
-            <li><a href="#post-requirement" onclick="SAAKAV_STATE.setRole('business');" class="footer-link">For Businesses & Buyers</a></li>
+            <li><a href="#workspace" onclick="SAAKAV_STATE.setRole('collector');" class="footer-link">👤 Collector (Ramesh Kadam)</a></li>
+            <li><a href="#workspace" onclick="SAAKAV_STATE.setRole('business');" class="footer-link">🏢 Buyer (Pravin Deshmukh)</a></li>
+            <li><a href="#workspace" onclick="SAAKAV_STATE.setRole('producer');" class="footer-link">🌾 Producer (Savita Parab)</a></li>
+            <li><a href="#workspace" onclick="SAAKAV_STATE.setRole('supplier');" class="footer-link">⚙️ Processor (Dattaram Sawant)</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Support</h3>
+          <h3 class="footer-col-title">Multichannel Flow</h3>
           <ul class="footer-links-list">
-            <li><a href="#how-it-works" class="footer-link">Platform FAQs</a></li>
-            <li><a href="#help" class="footer-link">Assisted Support</a></li>
-            <li><a href="#help" class="footer-link">Phone / WhatsApp Callback</a></li>
-            <li><a href="#profile" class="footer-link">Regional Verification</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col-title">About</h3>
-          <ul class="footer-links-list">
-            <li><a href="#home" class="footer-link">About SAAKAV</a></li>
-            <li><a href="#how-it-works" class="footer-link">Konkan Regional Scope</a></li>
-            <li><a href="#help" class="footer-link">Privacy Policy</a></li>
-            <li><a href="#help" class="footer-link">Terms of Platform Use</a></li>
+            <li><a href="#wa1" class="footer-link">WA1: Collector Announcement</a></li>
+            <li><a href="#wa2" class="footer-link">WA2: Farmer Supply Replies</a></li>
+            <li><a href="#wa3" class="footer-link">WA3: Confirmed Collection</a></li>
+            <li><a href="#messages" class="footer-link">B2B Platform Chat</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
         <div>
-          © 2026 SAAKAV. Final Year UI/UX Product Design Studio Case Study. Sindhudurg, Ratnagiri, Raigad, Maharashtra.
+          © 2026 SAAKAV · Konkan Resource Network (Sindhudurg, Ratnagiri, Raigad, Maharashtra).
         </div>
         <div class="footer-bottom-links">
-          <span>Documentary Data Model</span>
-          <span>Albert Sans Type System</span>
-          <span>WhatsApp Assisted Service Journey</span>
+          <span>Explore Resources</span>
+          <span>WhatsApp Assisted Flow</span>
+          <span>Lock Deal on SAAKAV</span>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- Modal: Official SAAKAV Deal Lock Agreement Confirmation -->
+  <div class="modal-overlay" id="deal-locked-modal" role="dialog" aria-modal="true" aria-labelledby="dealModalTitle">
+    <div class="modal-card" style="max-width: 580px; border-top: 6px solid #10B981;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 24px;">🔒</span>
+          <div>
+            <h3 class="modal-title" id="dealModalTitle" style="color: #065F46; font-size: 1.25rem;">Deal Locked on SAAKAV!</h3>
+            <span style="font-size: 11px; color: var(--color-secondary-text); font-family: monospace;">Agreement Ref: SAAKAV-DEAL-2026-084</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="document.getElementById('deal-locked-modal').classList.remove('open');" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div style="padding-top: 10px;">
+        <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: var(--radius-sm); padding: 14px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center;">
+          <div style="font-size: 26px;">🎉</div>
+          <div style="font-size: 13px; color: #065F46; line-height: 1.4;">
+            <strong>Transaction Terms Sealed:</strong> 100% of the 5,000 kg Cashew Apple demand has been confirmed with Western Ghats Bio-Extracts Ltd. Logistical hand-off is locked.
+          </div>
+        </div>
+
+        <div style="background: var(--color-page-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; margin-bottom: 16px;">
+          <div>
+            <span style="font-size: 11px; color: var(--color-muted-text); text-transform: uppercase;">Commodity:</span>
+            <div style="font-weight: 700; color: var(--color-primary-dark);">Cashew Apple (Fresh Fruit, Grade A)</div>
+          </div>
+          <div>
+            <span style="font-size: 11px; color: var(--color-muted-text); text-transform: uppercase;">Confirmed Lot:</span>
+            <div style="font-weight: 700; color: #065F46;">5,000 kg (120 Crates)</div>
+          </div>
+          <div>
+            <span style="font-size: 11px; color: var(--color-muted-text); text-transform: uppercase;">Commercial Buyer:</span>
+            <div style="font-weight: 600; color: var(--color-primary-dark);">Western Ghats Bio-Extracts Ltd.</div>
+          </div>
+          <div>
+            <span style="font-size: 11px; color: var(--color-muted-text); text-transform: uppercase;">Village Coordinator:</span>
+            <div style="font-weight: 600; color: var(--color-primary-dark);">Ramesh Kadam (Collector Fed.)</div>
+          </div>
+          <div>
+            <span style="font-size: 11px; color: var(--color-muted-text); text-transform: uppercase;">Staging Hub:</span>
+            <div style="font-weight: 600; color: var(--color-primary-dark);">Kankavli APMC Sub-Yard (Shed 2)</div>
+          </div>
+          <div>
+            <span style="font-size: 11px; color: var(--color-muted-text); text-transform: uppercase;">Delivery Date & Window:</span>
+            <div style="font-weight: 600; color: var(--color-primary-dark);">Friday 18th April 2026, 7:00–10:30 AM</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('deal-locked-modal').classList.remove('open');">
+            Dismiss
+          </button>
+          <a href="#messages" class="btn btn-secondary btn-sm" onclick="document.getElementById('deal-locked-modal').classList.remove('open');">
+            💬 View Confirmation in Messages
+          </a>
+          <a href="#wa3" class="btn btn-whatsapp btn-sm" onclick="document.getElementById('deal-locked-modal').classList.remove('open');">
+            📢 Open WhatsApp Collection Notice (WA3) →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Share to WhatsApp Preview -->
   <div class="modal-overlay" id="share-wa-modal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title" id="shareModalTitle">Share Requirement to WhatsApp</h3>
-        <button class="modal-close-btn" aria-label="Close dialog">✕</button>
+        <button class="modal-close-btn" onclick="document.getElementById('share-wa-modal').classList.remove('open');" aria-label="Close dialog">✕</button>
       </div>
       <div>
         <p style="font-size: 13px; color: var(--color-secondary-text); margin-bottom: 12px;">
@@ -216,7 +268,8 @@
         </p>
         <div class="form-group">
           <label class="form-label">Message Preview (Editable)</label>
-          <textarea id="wa-share-textarea" class="form-textarea" style="height: 180px; font-family: monospace; font-size: 13px;">📢 *Produce Requirement — Cashew Apple*
+          <textarea id="wa-share-textarea" class="form-textarea" style="height: 180px; font-family: monospace; font-size: 13px;">📢 *शेतकरी बंधूंनो — साकव (SAAKAV) खरेदी मागणी*
+📢 *Produce Requirement — Cashew Apple*
 
 A business requirement has been received through SAAKAV.
 
@@ -233,11 +286,11 @@ If you have ripe cashew apples available, please reply with:
 The collector will coordinate collection crates and logistics.</textarea>
         </div>
         <div style="background: var(--color-light-blue); padding: 12px; border-radius: var(--radius-sm); font-size: 12px; color: var(--color-secondary-text); margin-bottom: 16px;">
-          ℹ️ <strong>Demonstration Note:</strong> Clicking "Copy and Open WhatsApp" will copy the formatted text and simulate the farmer replies in WA2.
+          ℹ️ <strong>Demonstration Note:</strong> Clicking "Copy and Launch WA1 Preview" will copy the formatted text and launch the WhatsApp simulation.
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
           <button class="btn btn-outline" onclick="document.getElementById('share-wa-modal').classList.remove('open');">Cancel</button>
-          <button class="btn btn-whatsapp" onclick="navigator.clipboard.writeText(document.getElementById('wa-share-textarea').value); document.getElementById('share-wa-modal').classList.remove('open'); SAAKAV_ROUTER.navigate('wa1');">
+          <button class="btn btn-whatsapp" onclick="navigator.clipboard.writeText(document.getElementById('wa-share-textarea').value); SAAKAV_STATE.showToast('Copied to Clipboard!', 'Message ready to send.', '✓'); document.getElementById('share-wa-modal').classList.remove('open'); SAAKAV_ROUTER.navigate('wa1');">
             Copy & Launch WA1 Preview →
           </button>
         </div>
@@ -250,7 +303,7 @@ The collector will coordinate collection crates and logistics.</textarea>
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title" id="suggestModalTitle">Suggest a Konkan Regional Resource</h3>
-        <button class="modal-close-btn" aria-label="Close dialog">✕</button>
+        <button class="modal-close-btn" onclick="document.getElementById('suggest-modal').classList.remove('open');" aria-label="Close dialog">✕</button>
       </div>
       <div>
         <p style="font-size: 13px; color: var(--color-secondary-text); margin-bottom: 16px;">
@@ -278,11 +331,14 @@ The collector will coordinate collection crates and logistics.</textarea>
     </div>
   </div>
 
+  <!-- Floating Toast Container -->
+  <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none;"></div>
+
   <!-- Core Javascript Application Modules -->
-  <script src="js/data.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/router.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/state.js?v=2"></script>
+  <script src="js/router.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 
 </body>
 </html>

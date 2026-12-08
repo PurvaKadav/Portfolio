@@ -5,57 +5,117 @@
   background-color: var(--color-primary-dark);
   color: var(--color-white);
   font-size: var(--font-size-caption);
-  height: var(--flow-bar-height);
+  min-height: var(--flow-bar-height);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--space-6);
+  padding: 4px var(--space-6);
   position: sticky;
   top: 0;
   z-index: 1010;
+  gap: var(--space-4);
 }
 
 .flow-strip-left {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
   overflow-x: auto;
   white-space: nowrap;
 }
 
-.flow-strip-label {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-pale-blue);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.role-pill-group {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
 }
 
-.flow-pill-group {
-  display: flex;
-  gap: var(--space-2);
+.role-pill-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-pale-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 2px;
 }
 
-.flow-step-btn {
-  background: rgba(255, 255, 255, 0.1);
+.role-toggle-btn {
+  background: rgba(255, 255, 255, 0.12);
   color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 3px 10px;
   border-radius: var(--radius-full);
   font-size: 11px;
-  font-weight: var(--font-weight-medium);
-  transition: var(--transition-fast);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-.flow-step-btn:hover,
-.flow-step-btn.active {
-  background: var(--color-secondary-blue);
+.role-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
   color: var(--color-white);
+}
+
+.role-toggle-btn.active {
+  background: var(--color-secondary-blue);
+  border-color: var(--color-secondary-blue);
+  color: var(--color-white);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.journey-quick-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pipeline-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FCD34D;
+  margin-right: 4px;
+}
+
+.pipeline-step-link {
+  color: var(--color-pale-blue);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all var(--transition-fast);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pipeline-step-link:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.pipeline-step-link.lock-highlight {
+  background: #10B981;
+  color: white;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.pipeline-step-link.lock-highlight:hover {
+  background: #059669;
+}
+
+.pipeline-sep {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 10px;
 }
 
 .flow-strip-right {
@@ -65,33 +125,21 @@
   flex-shrink: 0;
 }
 
-.role-badge-selector {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+.dashboard-shortcut-btn {
   background: rgba(255, 255, 255, 0.15);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-}
-
-.role-badge-selector label {
-  color: var(--color-pale-blue);
-  font-weight: var(--font-weight-medium);
-  font-size: 11px;
-}
-
-.role-badge-selector select {
-  background: transparent;
   color: var(--color-white);
-  border: none;
-  font-size: 12px;
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  outline: none;
+  text-decoration: none;
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
-.role-badge-selector select option {
-  color: var(--color-primary-text);
+
+.dashboard-shortcut-btn:hover {
   background: var(--color-white);
+  color: var(--color-primary-dark);
 }
 
 /* Global Public Header */

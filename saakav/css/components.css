@@ -739,4 +739,109 @@
   font-size: 20px;
   color: var(--color-secondary-text);
   padding: 4px 8px;
+  cursor: pointer;
 }
+
+/* Toast Notification Animation */
+@keyframes slideUpToast {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Core 3-Step Journey Pipeline Card */
+.fast-loop-banner-card {
+  background: linear-gradient(135deg, #036F17 0%, #0d5a1b 100%);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(3, 111, 23, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fast-loop-banner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fast-loop-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fast-loop-pill {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FCD34D;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fast-loop-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.fast-loop-step-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all var(--transition-fast);
+}
+
+.fast-loop-step-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.fast-loop-step-item.step-active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #38BDF8;
+}
+
+.fast-loop-step-item.step-locked {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #34D399;
+}
+
+.fast-loop-step-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-pale-blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fast-loop-step-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.fast-loop-step-desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.35;
+}
+
+

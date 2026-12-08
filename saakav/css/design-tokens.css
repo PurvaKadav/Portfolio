@@ -3,12 +3,12 @@
 
 :root {
   /* Brand Color Palette */
-  --color-primary-dark: #013977;
-  --color-primary-dark-hover: #012d5e;
-  --color-secondary-blue: #4181C7;
-  --color-secondary-blue-hover: #326eaF;
-  --color-light-blue: #F0F6FC;
-  --color-pale-blue: #DCEAF8;
+  --color-primary-dark: #036F17;
+  --color-primary-dark-hover: #025412;
+  --color-secondary-blue: #15803D;
+  --color-secondary-blue-hover: #166534;
+  --color-light-blue: #EAF7EC;
+  --color-pale-blue: #B2E2B8;
   --color-page-bg: #F8FAFC;
   --color-white: #FFFFFF;
   --color-primary-text: #111827;
@@ -167,3 +167,4 @@ ul, ol {
   outline: 2px solid var(--color-secondary-blue);
   outline-offset: 2px;
 }
+

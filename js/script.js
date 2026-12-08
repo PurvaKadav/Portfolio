@@ -7,7 +7,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 100);
 });
 
-/* ─── Custom Premium Cursor ─── */
+/* ─── Custom Minimal Cursor (• normal · VIEW ↗ / OPEN ↗ / EMAIL ↗ on hover) ─── */
 const cursorOuter = document.getElementById('cursor-outer');
 const cursorDot   = document.getElementById('cursor-dot');
 
@@ -22,33 +22,57 @@ if (cursorOuter && cursorDot) {
     cursorDot.style.left = mouseX + 'px';
     cursorDot.style.top  = mouseY + 'px';
     if (!isCursorVisible) {
-      cursorOuter.style.opacity = '1';
       cursorDot.style.opacity = '1';
       isCursorVisible = true;
     }
   });
 
   (function animateOuter() {
-    outerX += (mouseX - outerX) * 0.15;
-    outerY += (mouseY - outerY) * 0.15;
+    outerX += (mouseX - outerX) * 0.22;
+    outerY += (mouseY - outerY) * 0.22;
     cursorOuter.style.left = outerX + 'px';
     cursorOuter.style.top  = outerY + 'px';
     requestAnimationFrame(animateOuter);
   })();
 
   document.addEventListener('mouseleave', () => {
-    cursorOuter.style.opacity = '0';
     cursorDot.style.opacity = '0';
+    document.body.classList.remove('cursor-label', 'cursor-hover');
+    isCursorVisible = false;
   });
   document.addEventListener('mouseenter', () => {
-    cursorOuter.style.opacity = '1';
     cursorDot.style.opacity = '1';
+    isCursorVisible = true;
   });
 }
 
-// Cursor hover logic using Event Delegation
+// Contextual Cursor Label & Hover Logic via Event Delegation
 document.addEventListener('mouseover', e => {
-  const target = e.target.closest('.nav-item, .brand, .hover-text-line, .hero-photo-wrap, button, a, .open-case, .close, .principle-list button, .flip-card, .vinyl-wrap-standalone, .project-strip-item, .gallery-card, .gallery-arrow, .gallery-nav-link, .gallery-visit-btn');
+  const emailEl = e.target.closest('a[href^="mailto:"], [data-cursor="email"]');
+  const caseEl = e.target.closest('.open-case, [data-cursor="open"], .featured-card-link');
+  const projectEl = e.target.closest('.experiment-card, .work-card, .project-strip-item, [data-cursor="view"]');
+
+  let label = '';
+  if (emailEl) {
+    label = 'EMAIL ↗';
+  } else if (caseEl) {
+    const isCaseStudy = caseEl.classList.contains('open-case') ||
+      caseEl.getAttribute('data-cursor') === 'open' ||
+      /case study/i.test(caseEl.textContent || '');
+    label = isCaseStudy ? 'OPEN ↗' : 'VIEW ↗';
+  } else if (projectEl) {
+    label = 'VIEW ↗';
+  }
+
+  if (label && cursorOuter) {
+    cursorOuter.textContent = label;
+    document.body.classList.add('cursor-label');
+    document.body.classList.remove('cursor-hover');
+    return;
+  }
+
+  document.body.classList.remove('cursor-label');
+  const target = e.target.closest('.nav-item, .brand, .hover-text-line, .hero-photo-wrap, button, a, .close, .principle-list button, .flip-card, .vinyl-wrap-standalone, .gallery-card, .gallery-arrow, .gallery-nav-link, .gallery-visit-btn');
   if (target) {
     document.body.classList.add('cursor-hover');
   } else {
@@ -102,7 +126,7 @@ if (photoWrap && photo) {
 const details = {
   "01": { title: "PlantBud",    copy: "A people-first plant care experience rooted in learning, guidance, and community, designed to make botany approachable for everyone.",              tags: ["UX Research","UI Design","Prototyping"] },
   "02": { title: "Fintech",     copy: "Simplifying complex insurance journeys through user-centered design and a streamlined digital interface.",                                          tags: ["UX Case Study","Web Redesign","Fintech"] },
-  "03": { title: "FleetLens",   copy: "From raw fleet data to trusted decisions — empowering fleet operators with real-time video telematics and intelligent risk insights.", tags: ["B2B Industrial UX","Video Telematics","Multichannel"] },
+  "03": { title: "Saakav",      copy: "Beyond the Harvest — unlocking the value of Konkan's agricultural resources through a multichannel resource-to-demand connection platform.", tags: ["UX Studio Project","Service Design","Multichannel"] },
   "04": { title: "Tambat Ali",  copy: "An ethnographic research deep-dive exploring the heritage, crafts, and economic trade of Pune's traditional coppersmith community.",               tags: ["Design Research","Ethnography","Craft Heritage"] }
 };
 
@@ -368,107 +392,170 @@ if (paperSlips.length > 0) {
   }
 }
 
-/* ─── Split Editorial Work Showcase & Interactive Orb System ─── */
+/* ─── Split Editorial Work Showcase & Revolving Dial System ─── */
 function initEditorialWorkShowcase() {
-  const rows = document.querySelectorAll('.grid-project-row, .project-index-row');
-  const showcaseNum = document.getElementById('showcaseNum');
-  const showcaseTitle = document.getElementById('showcaseTitle');
-  const showcaseDesc = document.getElementById('showcaseDesc');
-  const showcaseTags = document.getElementById('showcaseTags');
-  const activeCounter = document.getElementById('activeCounter');
-  const orbCore = document.getElementById('orbCore');
-  const orbDot = document.getElementById('orbDot');
-  const catTags = document.querySelectorAll('.cat-tag');
+  const workGrid = document.getElementById('workGrid');
+  const cards = Array.from(document.querySelectorAll('.work-card'));
+  const catButtons = Array.from(document.querySelectorAll('.work-cat-btn'));
+  const orbInnerRing = document.getElementById('orbInnerRing');
+  const orbOuterSvg = document.querySelector('.orb-ring-outer-svg');
+  const orbTexture = document.getElementById('workOrbTexture');
+  const activeIndicator = document.getElementById('workActiveIndicator');
+  const endSpacer = document.getElementById('workGridEndSpacer');
+  const resetBtn = document.getElementById('workRailResetBtn');
 
-  if (rows.length === 0 || !showcaseTitle || !orbCore) return;
+  if (!workGrid || cards.length === 0) return;
 
-  function activateProject(row) {
-    if (!row) return;
+  let activeFilter = null;
+  let ambientAngle = 0;
+  let scrollAngle = 0;
+  let boostAngle = 0;
+  let targetBoost = 0;
+  let lastScrollY = window.scrollY;
+  let lastTime = performance.now();
 
-    // Remove active state from all rows
-    rows.forEach(r => r.classList.remove('active'));
-    row.classList.add('active');
+  // Continuous ambient + scroll-driven revolution loop
+  function tickDial(now) {
+    const dt = Math.min((now - lastTime) / 16.667, 3);
+    lastTime = now;
 
-    // Extract dataset attributes
-    const num = row.getAttribute('data-num') || '01';
-    const title = row.getAttribute('data-title') || '';
-    const desc = row.getAttribute('data-desc') || '';
-    const tags = row.getAttribute('data-tags') || '';
-    const catsStr = row.getAttribute('data-cats') || '';
-    const gradient = row.getAttribute('data-gradient') || 'linear-gradient(135deg, #1b5e20, #2e7d32)';
-    const cats = catsStr.split(',').map(c => c.trim().toUpperCase());
+    ambientAngle += 0.14 * dt;
+    boostAngle += (targetBoost - boostAngle) * 0.08;
 
-    // Fade text slightly & update content
-    if (showcaseTitle.textContent !== title) {
-      showcaseTitle.style.opacity = '0';
-      showcaseDesc.style.opacity = '0';
+    const innerDeg = ambientAngle + scrollAngle + boostAngle;
+    const outerDeg = -(ambientAngle * 0.65) + (scrollAngle * 0.55) - (boostAngle * 0.45);
+    const sphereDeg = (ambientAngle * 0.3) + (scrollAngle * 0.25);
 
-      setTimeout(() => {
-        if (showcaseNum) showcaseNum.textContent = num;
-        if (showcaseTitle) showcaseTitle.textContent = title;
-        if (showcaseDesc) showcaseDesc.textContent = desc;
-        if (showcaseTags) showcaseTags.textContent = tags;
-        const totalCountStr = String(rows.length).padStart(2, '0');
-        if (activeCounter) activeCounter.textContent = `${num} / ${totalCountStr}`;
-
-        showcaseTitle.style.opacity = '1';
-        showcaseDesc.style.opacity = '1';
-      }, 150);
+    if (orbInnerRing) {
+      orbInnerRing.style.transform = `rotate(${innerDeg.toFixed(2)}deg)`;
+    }
+    if (orbOuterSvg) {
+      orbOuterSvg.style.transform = `rotate(${outerDeg.toFixed(2)}deg)`;
+    }
+    if (orbTexture) {
+      orbTexture.style.transform = `rotate(${sphereDeg.toFixed(2)}deg)`;
     }
 
-    // Dynamic subtle dial color tint per active project
-    if (orbCore && gradient) {
-      orbCore.style.background = gradient;
-    }
+    requestAnimationFrame(tickDial);
+  }
+  requestAnimationFrame(tickDial);
 
-    // Move orbit dot position subtly based on project number
-    const numInt = parseInt(num, 10) || 1;
-    const topOffset = 10 + (numInt % 5) * 14;
-    const rightOffset = 15 + (numInt % 4) * 10;
-    if (orbDot) {
-      orbDot.style.top = `${topOffset}%`;
-      orbDot.style.right = `${rightOffset}%`;
-    }
+  // Rotate dial smoothly in sync with page scroll
+  window.addEventListener('scroll', () => {
+    const currentY = window.scrollY;
+    const delta = currentY - lastScrollY;
+    scrollAngle += delta * 0.22;
+    lastScrollY = currentY;
+  }, { passive: true });
 
-    // Update vertical category tags highlights
-    catTags.forEach(tag => {
-      const catName = tag.getAttribute('data-cat') || '';
-      if (cats.includes(catName.toUpperCase())) {
-        tag.classList.add('active');
-      } else {
-        tag.classList.remove('active');
-      }
+  function updateCategoryHighlights(catsCsv) {
+    if (activeFilter) return;
+    const cats = (catsCsv || '').split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
+    catButtons.forEach(btn => {
+      const btnCat = (btn.getAttribute('data-cat') || '').toUpperCase();
+      btn.classList.toggle('is-active', cats.includes(btnCat));
     });
   }
 
-  // Hover & Mouseenter interaction for immediate activation
-  rows.forEach(row => {
-    row.addEventListener('mouseenter', () => {
-      activateProject(row);
+  function activateCard(card) {
+    if (!card || card.classList.contains('is-hidden')) return;
+    cards.forEach(c => c.classList.remove('is-active'));
+    card.classList.add('is-active');
+
+    const num = String(card.getAttribute('data-num') || '1').padStart(2, '0');
+    const total = String(cards.filter(c => !c.classList.contains('is-hidden')).length).padStart(2, '0');
+    if (activeIndicator) {
+      activeIndicator.textContent = `${num} / ${total}`;
+    }
+
+    updateCategoryHighlights(card.getAttribute('data-cats'));
+  }
+
+  function applyCategoryFilter(catName) {
+    if (activeFilter === catName) {
+      activeFilter = null;
+    } else {
+      activeFilter = catName;
+    }
+
+    targetBoost += 55;
+
+    catButtons.forEach(btn => {
+      const btnCat = btn.getAttribute('data-cat');
+      const isMatch = activeFilter && btnCat === activeFilter;
+      btn.classList.toggle('is-filtered', Boolean(isMatch));
+      if (activeFilter) {
+        btn.classList.toggle('is-active', Boolean(isMatch));
+      }
     });
 
-    row.addEventListener('focus', () => {
-      activateProject(row);
+    let visibleSlot = 0;
+    cards.forEach(card => {
+      const cardCats = (card.getAttribute('data-cats') || '').split(',').map(c => c.trim().toUpperCase());
+      const matches = !activeFilter || cardCats.includes(activeFilter.toUpperCase());
+      if (matches) {
+        visibleSlot += 1;
+        card.classList.remove('is-hidden');
+        card.setAttribute('data-slot', String(visibleSlot));
+      } else {
+        card.classList.add('is-hidden');
+        card.removeAttribute('data-slot');
+      }
+    });
+
+    if (endSpacer) {
+      if (visibleSlot > 0) {
+        endSpacer.style.display = 'block';
+        endSpacer.style.gridColumn = visibleSlot % 2 === 1 ? '1' : '2';
+        endSpacer.style.gridRow = String(visibleSlot + 1);
+      } else {
+        endSpacer.style.display = 'none';
+      }
+    }
+
+    const firstVisible = cards.find(c => !c.classList.contains('is-hidden'));
+    if (firstVisible) {
+      activateCard(firstVisible);
+    }
+  }
+
+  catButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyCategoryFilter(btn.getAttribute('data-cat'));
     });
   });
 
-  // Intersection Observer for scroll activation on right column
-  const rowObserver = new IntersectionObserver((entries) => {
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (activeFilter) {
+        applyCategoryFilter(activeFilter);
+      } else {
+        targetBoost += 75;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => activateCard(card));
+    card.addEventListener('focus', () => activateCard(card));
+  });
+
+  // Scroll-spy for cards scrolling past the viewport center
+  const cardObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-        activateProject(entry.target);
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+        activateCard(entry.target);
       }
     });
   }, {
-    threshold: 0.5,
-    rootMargin: "-20% 0px -40% 0px"
+    threshold: 0.4,
+    rootMargin: '-18% 0px -35% 0px'
   });
 
-  rows.forEach(row => rowObserver.observe(row));
-
-  // Initialize first project
-  if (rows[0]) {
-    activateProject(rows[0]);
+  cards.forEach(card => cardObserver.observe(card));
+  if (cards[0]) {
+    activateCard(cards[0]);
   }
 }
 
@@ -482,32 +569,131 @@ if (document.readyState === 'loading') {
   initOnboardingAnimation();
 }
 
-/* ─── Onboarding Writing Animation Launch & Hero Fade Up ─── */
+/* ─── Onboarding Writing Animation Launch ─── */
 function initOnboardingAnimation() {
   const overlay = document.getElementById('onboardingOverlay');
   const skipBtn = document.getElementById('skipOnboarding');
   if (!overlay) {
-    document.body.classList.add('hero-entered');
-    return;
+    return; // no overlay — hero entrance handled by IntersectionObserver below
   }
 
-  // Auto dismiss onboarding overlay after animation completes (~3.3s)
+  // Auto dismiss after sequence completes: welcome(0.2s)+0.72s, tomy(0.4s)+0.72s,
+  // portfolio(0.6s)+0.72s, icons(0.9s), signature(1.1s)+0.65s = ~1.75s complete
+  // Dismiss at 2.4s to let it breathe before sliding away
   const autoDismissTimer = setTimeout(() => {
     dismissOnboarding();
-  }, 3300);
+  }, 2400);
 
   function dismissOnboarding() {
     clearTimeout(autoDismissTimer);
-    overlay.classList.add('dismissed');
-    document.body.classList.add('hero-entered');
+
+    const portal = document.getElementById('portalTransition');
+
+    // Beat 1 (0ms): onboarding text zooms/fades out
+    overlay.classList.add('exiting');
+
+    // Beat 2 (280ms): portal card wipes UP from below — full black screen
+    setTimeout(() => {
+      if (portal) portal.classList.add('reveal');
+    }, 280);
+
+    // Beat 3 (1050ms): portal card wipes UP off screen, revealing homepage
+    // Overlay also dismissed simultaneously (it's behind the portal card)
+    setTimeout(() => {
+      if (portal) portal.classList.add('exit');
+      overlay.classList.add('dismissed');
+    }, 1050);
+
+    // Beat 4 (2100ms): cleanup — both hidden from DOM
     setTimeout(() => {
       overlay.style.display = 'none';
-    }, 950);
+      if (portal) portal.style.display = 'none';
+    }, 2100);
   }
 
   if (skipBtn) {
     skipBtn.addEventListener('click', dismissOnboarding);
   }
+}
+
+/* ─── Hero Entrance IntersectionObserver (replays every time hero enters viewport) ─── */
+function initHeroEntranceAnimation() {
+  const heroSection = document.querySelector('.hero');
+  if (!heroSection) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        heroSection.classList.add('hero-visible');
+      } else {
+        heroSection.classList.remove('hero-visible');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  observer.observe(heroSection);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeroEntranceAnimation);
+} else {
+  initHeroEntranceAnimation();
+}
+
+/* ─── Featured Projects Stack & Bouncy Name IntersectionObserver ─── */
+function initFeaturedProjectsAnimation() {
+  const projectsSection = document.querySelector('.featured-projects');
+  const projectsGrid = document.querySelector('.featured-projects .featured-grid');
+  if (!projectsSection || !projectsGrid) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        projectsSection.classList.add('projects-visible');
+      } else {
+        projectsSection.classList.remove('projects-visible');
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '-60px 0px -120px 0px'
+  });
+
+  observer.observe(projectsGrid);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initFeaturedProjectsAnimation);
+} else {
+  initFeaturedProjectsAnimation();
+}
+
+/* ─── Experiment Cards One-by-One Drop & Float IntersectionObserver ─── */
+function initExperimentCardsAnimation() {
+  const expSection = document.querySelector('.editorial-mosaic-section');
+  const expGrid = document.querySelector('.editorial-mosaic-section .experiment-grid');
+  if (!expSection || !expGrid) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        expSection.classList.add('exp-visible');
+      } else {
+        expSection.classList.remove('exp-visible');
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '-40px 0px -100px 0px'
+  });
+
+  observer.observe(expGrid);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initExperimentCardsAnimation);
+} else {
+  initExperimentCardsAnimation();
 }
 
 /* ─── Scroll-driven & Ambient Vinyl Rotation ─── */

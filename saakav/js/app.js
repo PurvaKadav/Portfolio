@@ -6,6 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Router
   SAAKAV_ROUTER.init();
 
+  // Sync role buttons in top strip on change
+  SAAKAV_STATE.on('role:changed', (data) => {
+    document.querySelectorAll('.role-toggle-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-role') === data.role);
+    });
+  });
+
   // Mobile Navigation Toggle
   const mobileToggle = document.getElementById('mobileNavToggle');
   const mobileDrawer = document.getElementById('mobileNavDrawer');

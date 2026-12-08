@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saakav - Requirements & Responses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Saakav Green Design System - Base: #036F17 */
+      --color-primary: #036F17;
+      --color-primary-hover: #025412;
+      --color-primary-dark: #02430e;
+      --color-secondary-green: #15803D;
+      --color-accent-green: #16A34A;
+      
+      /* Light Green Tints & Borders (Replacing Blue Tints Everywhere) */
+      --color-light-green-bg: #EAF7EC;
+      --color-very-light-green: #F0FDF4;
+      --color-mint-badge-bg: #DCFCE7;
+      --color-green-border-subtle: #B2E2B8;
+      --color-green-border-focus: #036F17;
+      
+      /* Neutral & Page Tones */
+      --color-page-bg: #F9FAF9;
+      --color-card-bg: #FFFFFF;
+      --color-text-main: #111827;
+      --color-text-muted: #6B7280;
+      --color-text-subtle: #9CA3AF;
+      --color-border-card: #E5E9E5;
+      --color-border-light: #EEF2EE;
+
+      /* Typography & Layout */
+      --font-family: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 10px rgba(3, 111, 23, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 10px 25px -3px rgba(3, 111, 23, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-page-bg);
+      color: var(--color-text-main);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* TOP GLOBAL NAVBAR */
+    .top-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--color-border-light);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .brand-logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo-text span {
+      position: relative;
+    }
+
+    .brand-logo-text .leaf-accent {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--color-primary);
+      border-radius: 50% 0 50% 0;
+      margin-left: 2px;
+      transform: rotate(-15deg);
+    }
+
+    .global-search-container {
+      flex: 1;
+      max-width: 580px;
+      position: relative;
+    }
+
+    .global-search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 44px 0 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #D5DDD5;
+      background: #FAFCFA;
+      font-size: 13.5px;
+      color: var(--color-text-main);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .global-search-input:focus {
+      border-color: var(--color-primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(3, 111, 23, 0.12);
+    }
+
+    .search-icon-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-actions-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .flag-icon {
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+
+    .bell-icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      color: #374151;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      background: #DC2626;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    /* Role Pill Button: Changed from Navy Blue to Rich Forest Green #036F17 */
+    .buyer-dropdown-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .buyer-dropdown-btn:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .profile-avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #E5E7EB;
+      cursor: pointer;
+    }
+
+    .profile-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* MAIN APP LAYOUT (Sidebar + Main Content) */
+    .app-layout {
+      display: flex;
+      min-height: calc(100vh - 67px);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* SIDEBAR */
+    .app-sidebar {
+      width: 260px;
+      background: #FFFFFF;
+      border-right: 1px solid var(--color-border-light);
+      padding: 24px 16px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sidebar-user-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: #F8FAF8;
+      border: 1px solid var(--color-border-light);
+    }
+
+    .sidebar-user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sidebar-user-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-user-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--color-text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user-company {
+      font-size: 11.5px;
+      color: var(--color-text-muted);
+    }
+
+    .sidebar-nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      color: currentColor;
+    }
+
+    .nav-item:hover {
+      background: #F3F7F3;
+      color: var(--color-primary);
+    }
+
+    /* Active Nav Item: Changed from Blue Pill to Rich Forest Green #036F17 */
+    .nav-item.active {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(3, 111, 23, 0.2);
+    }
+
+    .nav-item.active svg {
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTENT VIEW */
+    .main-viewport {
+      flex: 1;
+      padding: 32px 40px;
+      background: #FFFFFF;
+      overflow-y: auto;
+    }
+
+    /* HEADER BANNER SECTION */
+    .screen-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 20px;
+    }
+
+    .screen-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .screen-subtitle {
+      font-size: 13.5px;
+      color: var(--color-text-muted);
+      max-width: 650px;
+    }
+
+    /* "+ Post a requirement" Button in #036F17 */
+    .btn-post-req {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(3, 111, 23, 0.18);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-post-req:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(3, 111, 23, 0.24);
+    }
+
+    /* 4 METRIC STAT CARDS ROW */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .metric-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border-card);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--color-green-border-subtle);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .metric-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--color-text-muted);
+    }
+
+    .metric-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1;
+    }
+
+    /* Circular Accent Dot: Changed from Navy Blue to Solid Forest Green #036F17 */
+    .metric-green-dot {
+      width: 22px;
+      height: 22px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(3, 111, 23, 0.25);
+    }
+
+    /* TABS ROW */
+    .tabs-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      border-bottom: 1px solid #E5E9E5;
+      margin-bottom: 24px;
+    }
+
+    .tab-nav-btn {
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #4B5563;
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .tab-nav-btn:hover {
+      color: var(--color-primary);
+    }
+
+    /* Active Tab: Underline in Green #036F17 instead of Blue */
+    .tab-nav-btn.active {
+      color: var(--color-primary);
+    }
+
+    .tab-nav-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--color-primary);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* SEARCH & FILTER CONTROLS */
+    .filters-bar {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-search-box {
+      width: 100%;
+      position: relative;
+    }
+
+    .filter-search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 20px 0 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #D1D9D1;
+      background: #FFFFFF;
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .filter-search-input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(3, 111, 23, 0.1);
+    }
+
+    .filter-search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      display: flex;
+    }
+
+    .filter-dropdowns-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .filter-pill-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #FFFFFF;
+      border: 1px solid #CFD8CF;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill-select:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: #FBFDFB;
+    }
+
+    .filter-pill-select svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-text-muted);
+    }
+
+    /* SOURCING CARDS LIST */
+    .proposals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 60px;
+    }
+
+    .proposal-card {
+      background: #FFFFFF;
+      border: 1.5px solid #036F17; /* Harmonious Green Border */
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      box-shadow: 0 2px 12px rgba(3, 111, 23, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .proposal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(3, 111, 23, 0.08);
+    }
+
+    .card-left-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.3px;
+    }
+
+    /* BADGES (Replacing blue badge with Soft Green) */
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-badge.pending {
+      background: var(--color-light-green-bg);
+      color: var(--color-primary);
+      border: 1px solid var(--color-green-border-subtle);
+    }
+
+    .status-badge.proposed {
+      background: var(--color-mint-badge-bg);
+      color: #15803D;
+      border: 1px solid #86EFAC;
+    }
+
+    .status-badge.discussion {
+      background: #F3F4F6;
+      color: #4B5563;
+      border: 1px solid #E5E7EB;
+    }
+
+    .timestamp-label {
+      font-size: 11.5px;
+      color: var(--color-text-subtle);
+      font-weight: 500;
+    }
+
+    /* SUPPLIER INFO */
+    .supplier-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .supplier-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #E5E7EB;
+    }
+
+    .supplier-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .supplier-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .supplier-name-tag {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--color-primary); /* Green Supplier Name */
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .supplier-name-tag span {
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .supplier-loc {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quality-desc {
+      font-size: 12.5px;
+      color: #4B5563;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* METRIC BOXES ROW (Quantity Chips) */
+    .quantities-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .quantity-chip {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quantity-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .quantity-val {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    /* Box 1: Reported Quantity -> Soft Light Green Tint + #036F17 Text */
+    .chip-reported {
+      background: var(--color-light-green-bg);
+      border: 1px solid #D5EED8;
+    }
+    .chip-reported .quantity-val {
+      color: var(--color-primary);
+    }
+
+    /* Box 2: Verified Quantity -> Mint Green Tint + Deep Green Text */
+    .chip-verified {
+      background: var(--color-mint-badge-bg);
+      border: 1px solid #A7F3D0;
+    }
+    .chip-verified .quantity-val {
+      color: #065F46;
+    }
+
+    /* Box 3: Required Quantity -> White bg + Light Green Border #B2E2B8 + Green Text */
+    .chip-required {
+      background: #FFFFFF;
+      border: 1.5px solid var(--color-green-border-subtle);
+    }
+    .chip-required .quantity-val {
+      color: var(--color-primary);
+    }
+
+    /* BUTTONS ROW (All transformed to #036F17 instead of navy blue!) */
+    .card-actions-row {
+      display: flex;
+      gap: 14px;
+    }
+
+    /* Primary Filled Button: #036F17 */
+    .btn-green-fill {
+      flex: 1;
+      padding: 11px 18px;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border: 1.5px solid var(--color-primary);
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(3, 111, 23, 0.2);
+    }
+
+    .btn-green-fill:hover {
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Secondary Outline Button: White bg, #036F17 border & text */
+    .btn-green-outline {
+      flex: 1;
+      padding: 11px 18px;
+      background: #FFFFFF;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-green-outline:hover {
+      background: var(--color-light-green-bg);
+    }
+
+    /* RIGHT COLUMN (Photo + Remaining Quantity) */
+    .card-right-col {
+      width: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .crop-photo-wrap {
+      width: 160px;
+      height: 125px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border-card);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .crop-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .proposal-card:hover .crop-photo-wrap img {
+      transform: scale(1.05);
+    }
+
+    .remaining-qty-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-top: 10px;
+    }
+
+    .remaining-qty-label {
+      font-size: 11.5px;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .remaining-qty-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    /* FOOTER SECTION */
+    .global-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--color-border-light);
+      position: relative;
+    }
+
+    .footer-top-links {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 32px 30px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 13.5px;
+      color: var(--color-text-muted);
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    .footer-col-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col-title svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-primary);
+    }
+
+    .footer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .footer-nav-list a {
+      font-size: 13px;
+      color: #4B5563;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-nav-list a:hover {
+      color: var(--color-primary);
+    }
+
+    /* Panoramic Agricultural Landscape Banner */
+    .footer-panoramic-banner {
+      width: 100%;
+      max-height: 260px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-panoramic-banner img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center bottom;
+    }
+
+    /* Success Toast Notification */
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #036F17;
+      color: white;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(3, 111, 23, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .toast-pill.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .app-sidebar {
+        width: 220px;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .proposal-card {
+        flex-direction: column;
+      }
+      .card-right-col {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+      }
+      .footer-top-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GLOBAL STICKY HEADER -->
+  <header class="top-header">
+    <div style="display: flex; align-items: center; gap: 32px;">
+      <a href="#" class="brand-logo-wrap">
+        <div class="brand-logo-text">
+          Saakav<span class="leaf-accent"></span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Search Bar with Pill Shape -->
+    <div class="global-search-container">
+      <input 
+        type="text" 
+        class="global-search-input" 
+        placeholder="Search any resource, demanded requirement..." 
+        aria-label="Search" 
+      />
+      <button class="search-icon-btn" aria-label="Search button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right Header Actions -->
+    <div class="top-actions-wrap">
+      <div class="lang-pill" title="Language: English (India)">
+        <span style="font-size: 16px;">🇮🇳</span>
+        <span>EN</span>
+      </div>
+
+      <button class="bell-icon-btn" aria-label="Notifications" onclick="showToast('You have 3 unread sourcing notifications')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="bell-dot"></span>
+      </button>
+
+      <!-- Buyer Role Dropdown Pill in Deep Forest Green #036F17 -->
+      <button class="buyer-dropdown-btn" onclick="showToast('Role switched to Kokan Sourcing Buyer')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 10l5 5 5-5z"/>
+        </svg>
+        <span>Buyer</span>
+      </button>
+
+      <!-- Profile Avatar -->
+      <div class="profile-avatar-circle" title="Ratnadeep Prabhu - Kokan Fruit Co.">
+        <img 
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" 
+          alt="Ratnadeep Prabhu" 
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- APP LAYOUT -->
+  <div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="app-sidebar">
+      <!-- User Profile Card -->
+      <div class="sidebar-user-card">
+        <div class="sidebar-user-avatar">
+          <img 
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" 
+            alt="Ratnadeep Prabhu" 
+          />
+        </div>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name">Ratnadeep Prabhu</span>
+          <span class="sidebar-user-company">Kokan Fruit Co.</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav-menu" aria-label="Sidebar navigation">
+        <a href="#overview" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <span>Overview</span>
+        </a>
+
+        <!-- Active Menu Item: Solid Green Pill #036F17 with white text -->
+        <a href="#requirements" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Requirements & Responses</span>
+        </a>
+
+        <a href="#messages" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Messages</span>
+        </a>
+
+        <a href="#notifications" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notifications</span>
+        </a>
+
+        <a href="#settings" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN VIEWPORT -->
+    <main class="main-viewport">
+
+      <!-- Header Section -->
+      <section class="screen-header">
+        <div>
+          <h1 class="screen-title">Requirements & Responses</h1>
+          <p class="screen-subtitle">Track your sourcing needs, review potential supply and move promising matches forward.</p>
+        </div>
+        <button class="btn-post-req" onclick="showToast('Open requirement submission modal')">
+          <span>+</span> Post a requirement
+        </button>
+      </section>
+
+      <!-- 4 Stat Cards Row with Green Dot Accents -->
+      <section class="metrics-grid">
+        <!-- Card 1 -->
+        <div class="metric-card">
+          <div>
+            <div class="metric-title">My Requirements</div>
+            <div class="metric-sub">Active demand posts</div>
+          </div>
+          <div class="metric-bottom">
+            <span class="metric-value">06</span>
+            <div class="metric-green-dot" title="Active"></div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="metric-card">
+          <div>
+            <div class="metric-title">Responses Received</div>
+            <div class="metric-sub">Supply proposals submitted</div>
+          </div>
+          <div class="metric-bottom">
+            <span class="metric-value">05</span>
+            <div class="metric-green-dot" title="5 proposals"></div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="metric-card">
+          <div>
+            <div class="metric-title">Awaiting Review</div>
+            <div class="metric-sub">Needs your decision</div>
+          </div>
+          <div class="metric-bottom">
+            <span class="metric-value">02</span>
+            <div class="metric-green-dot" title="2 awaiting"></div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="metric-card">
+          <div>
+            <div class="metric-title">In Discussion</div>
+            <div class="metric-sub">Terms and logistics active</div>
+          </div>
+          <div class="metric-bottom">
+            <span class="metric-value">03</span>
+            <div class="metric-green-dot" title="3 in discussion"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs Navigation -->
+      <div class="tabs-nav-bar">
+        <button class="tab-nav-btn" onclick="setActiveTab(this, 'my-reqs')">
+          My Requirements
+        </button>
+        <button class="tab-nav-btn active" onclick="setActiveTab(this, 'supply-res')">
+          Supply Responses
+        </button>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="filters-bar">
+        <div class="filter-search-box">
+          <span class="filter-search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input 
+            type="text" 
+            class="filter-search-input" 
+            placeholder="Search requirements, crop applications or materials" 
+            aria-label="Filter requirements" 
+          />
+        </div>
+
+        <div class="filter-dropdowns-row">
+          <button class="filter-pill-select" onclick="showToast('Filter by status')">
+            <span>All Statuses: Open Sourcing, Supply Proposed...</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <button class="filter-pill-select" onclick="showToast('Filter by region')">
+            <span>All Regions: Konkan Hubs...</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- SOURCING PROPOSAL CARDS (3 CARDS) -->
+      <section class="proposals-list">
+
+        <!-- CARD 1: Green Coffee Beans -->
+        <article class="proposal-card">
+          <div class="card-left-col">
+            <div>
+              <div class="card-header-line">
+                <div class="card-title-group">
+                  <h2 class="card-title">Green Coffee Beans</h2>
+                  <!-- Soft green badge instead of blue -->
+                  <span class="status-badge pending">Pending</span>
+                </div>
+                <span class="timestamp-label">Received today, 9:15 AM</span>
+              </div>
+
+              <!-- Supplier -->
+              <div class="supplier-row">
+                <div class="supplier-thumb">
+                  <img 
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80" 
+                    alt="Meena Naik" 
+                  />
+                </div>
+                <div class="supplier-meta">
+                  <div class="supplier-name-tag">
+                    Meena Naik <span>• Supplier</span>
+                  </div>
+                  <div class="supplier-loc">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Sawantwadi</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quality -->
+              <p class="quality-desc">
+                <strong>Quality:</strong> Uniform, mature beans with minimal visible defects. Moisture content and processing grade awaiting confirmation.
+              </p>
+
+              <!-- 3 Quantity Stat Boxes -->
+              <div class="quantities-row">
+                <div class="quantity-chip chip-reported">
+                  <span class="quantity-label">Reported Quantity</span>
+                  <span class="quantity-val">160 kg</span>
+                </div>
+                <div class="quantity-chip chip-verified">
+                  <span class="quantity-label">Verified Supply Quantity</span>
+                  <span class="quantity-val">120 kg</span>
+                </div>
+                <div class="quantity-chip chip-required">
+                  <span class="quantity-label">Required Quantity</span>
+                  <span class="quantity-val">200 kg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Green Fill + Green Outline -->
+            <div class="card-actions-row">
+              <button class="btn-green-fill" onclick="showToast('Opening Supply Review for Green Coffee Beans')">
+                Review Supply
+              </button>
+              <button class="btn-green-outline" onclick="showToast('Opening Chat with Meena Naik')">
+                Open Chat/Discussion
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="card-right-col">
+            <div class="crop-photo-wrap">
+              <img 
+                src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=320&auto=format&fit=crop&q=80" 
+                alt="Green coffee beans" 
+              />
+            </div>
+            <div class="remaining-qty-meta">
+              <span class="remaining-qty-label">Remaining Quantity</span>
+              <span class="remaining-qty-val">80 kg</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: Banana Pseudostems (Navy Blue Replaced with Green #036F17!) -->
+        <article class="proposal-card">
+          <div class="card-left-col">
+            <div>
+              <div class="card-header-line">
+                <div class="card-title-group">
+                  <h2 class="card-title">Banana Pseudostems</h2>
+                  <span class="status-badge proposed">Supply Proposed</span>
+                </div>
+                <span class="timestamp-label">Received today, 10:42 AM</span>
+              </div>
+
+              <!-- Supplier -->
+              <div class="supplier-row">
+                <div class="supplier-thumb">
+                  <img 
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&auto=format&fit=crop&q=80" 
+                    alt="Suresh Naik" 
+                  />
+                </div>
+                <div class="supplier-meta">
+                  <div class="supplier-name-tag">
+                    Suresh Naik <span>• Supplier</span>
+                  </div>
+                  <div class="supplier-loc">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Ratnagiri</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quality -->
+              <p class="quality-desc">
+                <strong>Quality:</strong> Fresh raw banana pseudostems. Quantity verified at 250 kg, freshness and visible condition awaiting buyer inspection.
+              </p>
+
+              <!-- 3 Quantity Stat Boxes -->
+              <div class="quantities-row">
+                <div class="quantity-chip chip-reported">
+                  <span class="quantity-label">Reported Quantity</span>
+                  <span class="quantity-val">250 kg</span>
+                </div>
+                <div class="quantity-chip chip-verified">
+                  <span class="quantity-label">Verified Supply Quantity</span>
+                  <span class="quantity-val">250 kg</span>
+                </div>
+                <div class="quantity-chip chip-required">
+                  <span class="quantity-label">Required Quantity</span>
+                  <span class="quantity-val">500 kg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Changed from Navy Blue to Solid Green #036F17 & Green Outline -->
+            <div class="card-actions-row">
+              <button class="btn-green-fill" onclick="showToast('Opening Supply Review for Banana Pseudostems')">
+                Review Supply Response
+              </button>
+              <button class="btn-green-outline" onclick="showToast('Opening Chat with Suresh Naik')">
+                Open Chat/Discussion
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="card-right-col">
+            <div class="crop-photo-wrap">
+              <img 
+                src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=320&auto=format&fit=crop&q=80" 
+                alt="Banana Pseudostem cross section" 
+              />
+            </div>
+            <div class="remaining-qty-meta">
+              <span class="remaining-qty-label">Remaining Quantity</span>
+              <span class="remaining-qty-val">250 kg</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: Dried Jackfruit Seeds (Navy Blue Replaced with Green #036F17!) -->
+        <article class="proposal-card">
+          <div class="card-left-col">
+            <div>
+              <div class="card-header-line">
+                <div class="card-title-group">
+                  <h2 class="card-title">Dried Jackfruit Seeds</h2>
+                  <span class="status-badge discussion">In Discussion</span>
+                </div>
+                <span class="timestamp-label">Received 17 Oct, 2:20 PM</span>
+              </div>
+
+              <!-- Supplier -->
+              <div class="supplier-row">
+                <div class="supplier-thumb">
+                  <img 
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80" 
+                    alt="Anita Parab" 
+                  />
+                </div>
+                <div class="supplier-meta">
+                  <div class="supplier-name-tag">
+                    Anita Parab <span>• Supplier</span>
+                  </div>
+                  <div class="supplier-loc">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Sindhudurg</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quality -->
+              <p class="quality-desc">
+                <strong>Quality:</strong> Clean, sorted seeds with no visible mould. Moisture level and food-grade suitability awaiting confirmation.
+              </p>
+
+              <!-- 3 Quantity Stat Boxes -->
+              <div class="quantities-row">
+                <div class="quantity-chip chip-reported">
+                  <span class="quantity-label">Reported Quantity</span>
+                  <span class="quantity-val">180 kg</span>
+                </div>
+                <div class="quantity-chip chip-verified">
+                  <span class="quantity-label">Verified Supply Quantity</span>
+                  <span class="quantity-val">150 kg</span>
+                </div>
+                <div class="quantity-chip chip-required">
+                  <span class="quantity-label">Required Quantity</span>
+                  <span class="quantity-val">150 kg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Changed from Navy Blue to Solid Green #036F17 & Green Outline -->
+            <div class="card-actions-row">
+              <button class="btn-green-fill" onclick="showToast('Opening Supply Review for Dried Jackfruit Seeds')">
+                Review Supply Response
+              </button>
+              <button class="btn-green-outline" onclick="showToast('Opening Chat with Anita Parab')">
+                Open Chat/Discussion
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="card-right-col">
+            <div class="crop-photo-wrap">
+              <img 
+                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=320&auto=format&fit=crop&q=80" 
+                alt="Dried jackfruit seeds" 
+              />
+            </div>
+            <div class="remaining-qty-meta">
+              <span class="remaining-qty-label">Remaining Quantity</span>
+              <span class="remaining-qty-val">0 kg</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer">
+    <div class="footer-top-links">
+      <div class="footer-brand">
+        <div class="brand-logo-text" style="font-size: 26px; margin-bottom: 8px;">
+          Saakav<span class="leaf-accent"></span>
+        </div>
+        <p>Unlocking Kokan's potential, one connection at a time.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <span>Explore</span>
+        </div>
+        <ul class="footer-nav-list">
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Industries</a></li>
+          <li><a href="#">Business Requirements</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Participate</span>
+        </div>
+        <ul class="footer-nav-list">
+          <li><a href="#">Share Availability</a></li>
+          <li><a href="#">Post a Requirement</a></li>
+          <li><a href="#">How It Works</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Support</span>
+        </div>
+        <ul class="footer-nav-list">
+          <li><a href="#">About Saakav</a></li>
+          <li><a href="#">Help & Guidance</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Panoramic Agricultural Landscape Photo -->
+    <div class="footer-panoramic-banner">
+      <img 
+        src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&auto=format&fit=crop&q=80" 
+        alt="Kokan Agricultural Landscape & Harvest" 
+      />
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-pill" id="actionToast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastMsg">Action completed successfully</span>
+  </div>
+
+  <script>
+    function setActiveTab(btn, tabId) {
+      document.querySelectorAll('.tab-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showToast('Switched tab to: ' + btn.textContent.trim());
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('actionToast');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

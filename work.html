@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
-<body>
+<body class="work-page">
   <!-- Custom Cursor -->
   <div class="cursor-outer" id="cursor-outer"></div>
   <div class="cursor-dot" id="cursor-dot"></div>
@@ -45,215 +45,208 @@
   </header>
 
   <main class="page-main editorial-work-page">
+    <section class="work-split-layout" aria-label="Selected Work">
 
-    <!-- Top Canvas Bar -->
-    <div class="work-canvas-top-bar">
-      <div class="top-tag-group">
-        <span class="section-no">ALL WORK</span>
-        <span class="active-counter" id="activeCounter">01 / 09</span>
-      </div>
-      <div class="menu-icon-strip" aria-hidden="true">
-        <span></span><span></span>
-      </div>
-    </div>
+      <!-- LEFT COLUMN: Sticky Revolving Dial + Work. Heading + Quote -->
+      <aside class="work-left-sticky">
 
-    <!-- Main Two-Column Split Showcase Interface -->
-    <section class="work-split-container">
+        <!-- Partially cropped revolving circle & concentric rings on the left edge -->
+        <div class="work-orb-stage" id="workOrbStage">
+          <div class="work-orb-dial" id="workOrbDial">
+            <!-- Outer thin circle + revolving dark arc segment -->
+            <svg class="orb-ring-svg orb-ring-outer-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(17, 18, 22, 0.085)" stroke-width="1" />
+              <path id="orbOuterArc" d="M 200 4 A 196 196 0 0 1 326 50" fill="none" stroke="#2c2e34"
+                stroke-width="2.5" stroke-linecap="round" />
+            </svg>
 
-      <!-- LEFT COLUMN: Sticky Project Showcase & Large Orb Visual -->
-      <div class="left-showcase-col">
+            <!-- Mid thin ring -->
+            <svg class="orb-ring-svg orb-ring-mid-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(17, 18, 22, 0.07)" stroke-width="1" />
+            </svg>
 
-        <div class="left-canvas-inner">
-          <!-- Large Partially Cropped Circle entering from Left Edge -->
-          <div class="orb-container">
-            <div class="orb-visual" id="orbVisual">
-              <div class="orb-core" id="orbCore"></div>
-              <div class="orb-ring ring-1"></div>
-              <div class="orb-ring ring-2"></div>
-              <div class="orb-ring ring-3"></div>
-              <div class="orb-dot-orbit" id="orbDot"></div>
-            </div>
+            <!-- Thick dark revolving arc around the core -->
+            <svg class="orb-ring-svg orb-ring-inner-svg" id="orbInnerRing" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="126" fill="none" stroke="rgba(17, 18, 22, 0.14)" stroke-width="1" />
+              <path d="M 110 112 A 126 126 0 1 1 110 288" fill="none" stroke="#2a2c32" stroke-width="11"
+                stroke-linecap="butt" />
+            </svg>
 
-            <!-- Vertical Category Labels Beside the Orb -->
-            <div class="vertical-categories-list" id="vertCategories">
-              <span class="cat-tag active" data-cat="UX/UI">UX/UI</span>
-              <span class="cat-tag" data-cat="AI">AI</span>
-              <span class="cat-tag active" data-cat="PRODUCT">PRODUCT</span>
-              <span class="cat-tag active" data-cat="SERVICE">SERVICE</span>
-              <span class="cat-tag" data-cat="RESEARCH">RESEARCH</span>
-              <span class="cat-tag" data-cat="VISUAL">VISUAL</span>
+            <!-- Dark matte textured revolving sphere -->
+            <div class="work-orb-sphere" id="workOrbSphere">
+              <div class="work-orb-texture" id="workOrbTexture"></div>
             </div>
           </div>
 
-          <!-- Active Project Info Text Showcase (Spatially Separated to the Right of Orb) -->
-          <div class="showcase-info-block">
-            <span class="showcase-num" id="showcaseNum">01</span>
-            <h1 class="showcase-title" id="showcaseTitle">PMPL Bus Navigator</h1>
-            <p class="showcase-desc" id="showcaseDesc">A mobile experience designed to make everyday bus travel in Pune clearer, more predictable, and easier to navigate.</p>
-            <span class="showcase-tags" id="showcaseTags">UX/UI · MOBILITY · SERVICE DESIGN</span>
+          <!-- Vertical Curved Category Labels Beside the Core -->
+          <div class="work-categories" id="workCategories" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="work-cat-btn is-active" data-cat="UX/UI">UX/UI</button>
+            <button type="button" class="work-cat-btn" data-cat="Product">Product</button>
+            <button type="button" class="work-cat-btn" data-cat="AI">AI</button>
+            <button type="button" class="work-cat-btn" data-cat="Research">Research</button>
+            <button type="button" class="work-cat-btn" data-cat="Visual">Visual</button>
           </div>
         </div>
 
-        <!-- Bottom-Left Editorial Instruction -->
-        <div class="showcase-bottom-instruction">
-          <span class="scroll-line"></span>
-          <span class="scroll-text">SCROLL TO EXPLORE</span>
+        <!-- Editorial Title & Quote (Center-Right of Left Column) -->
+        <div class="work-hero-copy">
+          <h1 class="work-hero-title">Work.</h1>
+          <div class="work-quote-row">
+            <span class="work-quote-dash" aria-hidden="true"></span>
+            <p class="work-quote-text">
+              You can't use up creativity.<br />
+              The more you use,<br />
+              the more you have.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <!-- RIGHT COLUMN: Tight 2-Column Alternating Editorial Project Grid -->
-      <div class="right-editorial-grid">
-        <div class="editorial-grid-container" id="projectRowsList">
+        <!-- Subtle Bottom Caption -->
+        <div class="work-left-footer">
+          <span class="work-domain-mark">purvakadav.design</span>
+          <span class="work-active-indicator" id="workActiveIndicator">01 / 09</span>
+        </div>
+      </aside>
 
-          <!-- Row 01: PMPL Bus Navigator (Text Left, Image Right) -->
+      <!-- RIGHT COLUMN: Scrolling 2-Column Alternating Staggered Project Cards -->
+      <div class="work-right-scroll">
+        <div class="work-grid" id="workGrid">
+          <!-- Top-left architectural spacer cell so Card 2 starts staggered under Card 1's top half -->
+          <div class="work-grid-spacer" aria-hidden="true"></div>
+
+          <!-- 1: PMPL Bus Navigator (Right Col) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row active" data-index="0" data-num="01" data-title="PMPL Bus Navigator"
-            data-desc="A mobile experience designed to make everyday bus travel in Pune clearer, more predictable, and easier to navigate."
-            data-tags="UX/UI · MOBILITY · SERVICE DESIGN" data-cats="UX/UI,SERVICE,PRODUCT"
-            data-gradient="linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #60a5fa 100%)">
-            <div class="grid-cell cell-text">
-              <span class="cell-num">01</span>
-              <h3 class="cell-title">PMPL Bus Navigator</h3>
-              <span class="cell-arrow">→</span>
+            class="work-card is-active" data-index="1" data-num="1" data-title="PMPL Bus Navigator"
+            data-cats="UX/UI,PRODUCT,SERVICE">
+            <div class="work-card-head">
+              <h2 class="work-card-title">PMPL Bus Navigator</h2>
+              <span class="work-card-num">1</span>
             </div>
-            <div class="grid-cell cell-img">
+            <div class="work-card-media">
               <img src="assets/cover_01_pmpl.png" alt="PMPL Bus Navigator" loading="lazy" />
             </div>
           </a>
 
-          <!-- Row 02: Cyber Fraud / Systems Thinking (Image Left, Text Right) -->
+          <!-- 2: Cyber Fraud / Systems Thinking (Left Col, staggered) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="1" data-num="02" data-title="Cyber Fraud / Systems Thinking"
-            data-desc="Mapping vulnerability vectors, user psychology, and system dynamics in digital financial scams."
-            data-tags="SYSTEMS THINKING · RESEARCH · CYBERSECURITY" data-cats="RESEARCH,SERVICE,VISUAL"
-            data-gradient="linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #f87171 100%)">
-            <div class="grid-cell cell-img">
+            class="work-card" data-index="2" data-num="2" data-title="Cyber Fraud / Systems"
+            data-cats="RESEARCH,VISUAL">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Cyber Fraud / Systems</h2>
+              <span class="work-card-num">2</span>
+            </div>
+            <div class="work-card-media">
               <img src="assets/cover_02_cyber_fraud.png" alt="Cyber Fraud / Systems Thinking" loading="lazy" />
             </div>
-            <div class="grid-cell cell-text">
-              <span class="cell-num">02</span>
-              <h3 class="cell-title">Cyber Fraud / Systems Thinking</h3>
-              <span class="cell-arrow">→</span>
+          </a>
+
+          <!-- 3: If Notion Was a Person (Right Col) -->
+          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
+            class="work-card" data-index="3" data-num="3" data-title="Notion Emotional Audit"
+            data-cats="RESEARCH,UX/UI,VISUAL">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Notion Emotional Audit</h2>
+              <span class="work-card-num">3</span>
+            </div>
+            <div class="work-card-media">
+              <img src="assets/cover_03_notion_audit.png" alt="If Notion Was a Person: An Emotional UX Audit" loading="lazy" />
             </div>
           </a>
 
-          <!-- Row 03: Notion Emotional UX Audit (Text Left, Image Right) -->
+          <!-- 4: Nestly (Left Col, staggered) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="2" data-num="03" data-title="If Notion Was a Person: An Emotional UX Audit"
-            data-desc="An editorial and behavioral audit exploring productivity tools, cognitive load, and human emotional response."
-            data-tags="UX AUDIT · EDITORIAL · BEHAVIORAL RESEARCH" data-cats="RESEARCH,VISUAL,UX/UI"
-            data-gradient="linear-gradient(135deg, #3b0764 0%, #4c1d95 50%, #a78bfa 100%)">
-            <div class="grid-cell cell-text">
-              <span class="cell-num">03</span>
-              <h3 class="cell-title">If Notion Was a Person: An Emotional UX Audit</h3>
-              <span class="cell-arrow">→</span>
+            class="work-card" data-index="4" data-num="4" data-title="Nestly"
+            data-cats="UX/UI,AI,PRODUCT">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Nestly</h2>
+              <span class="work-card-num">4</span>
             </div>
-            <div class="grid-cell cell-img">
-              <img src="assets/cover_03_notion_audit.png" alt="Notion Emotional UX Audit" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- Row 04: Nestly (Image Left, Text Right) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="3" data-num="04" data-title="Nestly"
-            data-desc="An AI-powered home interior & spatial design platform creating serene, personal living spaces."
-            data-tags="UX/UI · AI · SPATIAL DESIGN" data-cats="UX/UI,AI,PRODUCT"
-            data-gradient="linear-gradient(135deg, #14532d 0%, #166534 50%, #4ade80 100%)">
-            <div class="grid-cell cell-img">
+            <div class="work-card-media">
               <img src="assets/cover_04_nestly.png" alt="Nestly" loading="lazy" />
             </div>
-            <div class="grid-cell cell-text">
-              <span class="cell-num">04</span>
-              <h3 class="cell-title">Nestly</h3>
-              <span class="cell-arrow">→</span>
-            </div>
           </a>
 
-          <!-- Row 05: Designing the Future of AI (Text Left, Image Right) -->
+          <!-- 5: Designing the Future of AI (Right Col) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="4" data-num="05" data-title="Designing the Future of AI"
-            data-desc="Exploring human-AI interactions, generative interfaces, and ethical agentic workflows for tomorrow."
-            data-tags="AI · INTERACTION DESIGN · FUTURES" data-cats="AI,UX/UI,RESEARCH"
-            data-gradient="linear-gradient(135deg, #4c1d95 0%, #5b21b6 50%, #8b5cf6 100%)">
-            <div class="grid-cell cell-text">
-              <span class="cell-num">05</span>
-              <h3 class="cell-title">Designing the Future of AI</h3>
-              <span class="cell-arrow">→</span>
+            class="work-card" data-index="5" data-num="5" data-title="Future of AI"
+            data-cats="AI,UX/UI,RESEARCH">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Future of AI</h2>
+              <span class="work-card-num">5</span>
             </div>
-            <div class="grid-cell cell-img">
+            <div class="work-card-media">
               <img src="assets/cover_05_future_of_ai.png" alt="Designing the Future of AI" loading="lazy" />
             </div>
           </a>
 
-          <!-- Row 06: Cryptography (Image Left, Text Right) -->
+          <!-- 6: Cryptography (Left Col, staggered) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="5" data-num="06" data-title="Cryptography"
-            data-desc="The art of secret communication — visualising secure data transfer, ciphers, and privacy interactions."
-            data-tags="VISUAL DESIGN · INFORMATION DESIGN · CYBERSECURITY" data-cats="VISUAL,RESEARCH,PRODUCT"
-            data-gradient="linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%)">
-            <div class="grid-cell cell-img">
-              <img src="assets/cover_06_cryptography.jpg" alt="Cryptography" loading="lazy" />
+            class="work-card" data-index="6" data-num="6" data-title="Cryptography"
+            data-cats="VISUAL,RESEARCH,PRODUCT">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Cryptography</h2>
+              <span class="work-card-num">6</span>
             </div>
-            <div class="grid-cell cell-text">
-              <span class="cell-num">06</span>
-              <h3 class="cell-title">Cryptography</h3>
-              <span class="cell-arrow">→</span>
+            <div class="work-card-media">
+              <img src="assets/cover_06_cryptography.jpg" alt="Cryptography" loading="lazy" />
             </div>
           </a>
 
-          <!-- Row 07: Innovision (Text Left, Image Right) -->
+          <!-- 7: Innovision (Right Col) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="6" data-num="07" data-title="Innovision"
-            data-desc="A modern design system & digital design festival interface bringing creative communities together."
-            data-tags="UI/UX · BRANDING · DESIGN SYSTEM" data-cats="UX/UI,VISUAL,PRODUCT"
-            data-gradient="linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #38bdf8 100%)">
-            <div class="grid-cell cell-text">
-              <span class="cell-num">07</span>
-              <h3 class="cell-title">Innovision</h3>
-              <span class="cell-arrow">→</span>
+            class="work-card" data-index="7" data-num="7" data-title="Innovision"
+            data-cats="UX/UI,VISUAL,PRODUCT">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Innovision</h2>
+              <span class="work-card-num">7</span>
             </div>
-            <div class="grid-cell cell-img">
+            <div class="work-card-media">
               <img src="assets/cover_07_innovision.png" alt="Innovision" loading="lazy" />
             </div>
           </a>
 
-          <!-- Row 08: Tiny Tots (Image Left, Text Right) -->
+          <!-- 8: Tiny Tots (Left Col, staggered) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="7" data-num="08" data-title="Tiny Tots"
-            data-desc="A playful learning and child development companion designed around interactive storytelling and cognitive growth."
-            data-tags="UX/UI · EDTECH · INTERACTION" data-cats="UX/UI,PRODUCT,VISUAL"
-            data-gradient="linear-gradient(135deg, #9a3412 0%, #c2410c 50%, #fb923c 100%)">
-            <div class="grid-cell cell-img">
-              <img src="assets/cover_08_tiny_tots.png" alt="Tiny Tots" loading="lazy" />
+            class="work-card" data-index="8" data-num="8" data-title="Tiny Tots"
+            data-cats="UX/UI,PRODUCT,VISUAL">
+            <div class="work-card-head">
+              <h2 class="work-card-title">Tiny Tots</h2>
+              <span class="work-card-num">8</span>
             </div>
-            <div class="grid-cell cell-text">
-              <span class="cell-num">08</span>
-              <h3 class="cell-title">Tiny Tots</h3>
-              <span class="cell-arrow">→</span>
+            <div class="work-card-media">
+              <img src="assets/cover_08_tiny_tots.png" alt="Tiny Tots" loading="lazy" />
             </div>
           </a>
 
-          <!-- Row 09: PosturX (Text Left, Image Right) -->
+          <!-- 9: PosturX (Right Col) -->
           <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="grid-project-row" data-index="8" data-num="09" data-title="PosturX"
-            data-desc="Smart ergonomic tracking & movement coaching app encouraging healthy workspace posture habits."
-            data-tags="HEALTHCARE · IoT · UX/UI" data-cats="UX/UI,PRODUCT,SERVICE"
-            data-gradient="linear-gradient(135deg, #334155 0%, #475569 50%, #94a3b8 100%)">
-            <div class="grid-cell cell-text">
-              <span class="cell-num">09</span>
-              <h3 class="cell-title">PosturX</h3>
-              <span class="cell-arrow">→</span>
+            class="work-card" data-index="9" data-num="9" data-title="PosturX"
+            data-cats="UX/UI,PRODUCT">
+            <div class="work-card-head">
+              <h2 class="work-card-title">PosturX</h2>
+              <span class="work-card-num">9</span>
             </div>
-            <div class="grid-cell cell-img">
+            <div class="work-card-media">
               <img src="assets/cover_09_posturx.png" alt="PosturX" loading="lazy" />
             </div>
           </a>
 
+          <!-- Bottom architectural filler cell so the staggered grid finishes flush -->
+          <div class="work-grid-end-spacer" id="workGridEndSpacer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Slim Right Utility Rail -->
+        <div class="work-right-rail">
+          <button type="button" class="work-rail-btn" id="workRailResetBtn" title="Show all projects & scroll to top"
+            aria-label="Reset filter and scroll to top">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
 
     </section>
-
   </main>
 
   <footer id="contact" class="redesigned-footer">
