@@ -76,13 +76,32 @@
       </div>
     </div>
 
+    <!-- Sony Camera with Video Playing Inside LCD Screen (Purva left · Kadav right) -->
+    <div class="onboarding-sony-stage" id="onboardingCameraWrap" aria-hidden="true">
+      <div class="ob-sony-row">
+        <span class="ob-side-name ob-side-name--left">Purva</span>
+
+        <div class="ob-sony-frame">
+          <img src="assets/purva_sony_camera_nostrap.png" alt="" class="ob-sony-img" />
+          <div class="ob-sony-screen">
+            <video id="portalGlimpseVideo" src="assets/intro_glimpse.mp4" muted playsinline preload="auto"></video>
+          </div>
+        </div>
+
+        <div class="ob-side-right">
+          <em class="ob-side-name ob-side-name--right">Kadav</em>
+          <div class="ob-sony-loader">
+            <div class="ob-sony-track">
+              <div class="ob-sony-fill" id="portalProgressFill"></div>
+            </div>
+            <span class="ob-sony-pct" id="portalPercent">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Skip / Fast Enter Action -->
     <button class="onboarding-skip-btn" id="skipOnboarding">ENTER PORTFOLIO ↗</button>
-  </div>
-
-  <!-- Portal Transition Card — sits between overlay and homepage -->
-  <div class="portal-transition" id="portalTransition" aria-hidden="true">
-    <span class="portal-name">PURVA KADAV</span>
   </div>
 
   <div class="noise"></div>
@@ -118,8 +137,8 @@
         <div class="hero-text">
           <p class="hello"><span class="hover-text-line">Hello, I'm</span></p>
           <h1>
-            <span class="hover-text-line">Purva</span><br />
-            <em class="hover-text-line">Kadav</em>
+            <span class="hover-text-line"><span class="hero-char">P</span><span class="hero-char">u</span><span class="hero-char">r</span><span class="hero-char">v</span><span class="hero-char">a</span></span><br />
+            <em class="hover-text-line"><span class="hero-char">K</span><span class="hero-char">a</span><span class="hero-char">d</span><span class="hero-char">a</span><span class="hero-char">v</span></em>
           </h1>
           <div class="hero-bottom">
             <p class="hero-description">Third-year UI/UX student designing thoughtful digital products through research,
@@ -459,78 +478,79 @@
           <span class="editorial-mosaic-tag">03 / OTHER WORK</span>
           <h2>What I <em>experiment with.</em></h2>
         </div>
-        <p class="header-desc">Smaller explorations, collaborative projects, and ideas that let me try something
-          different.</p>
+        <div class="exp-header-right">
+          <p class="header-desc">Smaller explorations, collaborative projects, and ideas that let me try something
+            different.</p>
+        </div>
       </div>
 
-      <!-- End-to-End 4-Column x 2-Row Editorial Mosaic -->
+      <!-- Hugo-style Horizontal Expanding Accordion -->
       <div class="experiment-grid-wrapper">
-        <div class="experiment-grid">
+        <div class="experiment-grid exp-accordion" id="expAccordion">
 
-          <!-- PROJECT 01: FleetLens -->
-          <a href="https://www.behance.net/gallery/255315781/FleetLens-From-Fleet-Data-to-Trusted-Decisions"
-            target="_blank" rel="noopener noreferrer" class="experiment-card exp-card-01">
-            <div class="exp-cell exp-img-cell">
-              <img src="assets/fleetlens.png" alt="FleetLens — From Fleet Data to Trusted Decisions" loading="lazy" />
-            </div>
-            <div class="exp-cell exp-text-cell">
-              <span class="exp-num">01</span>
-              <div class="exp-content">
-                <h3 class="exp-title">FleetLens</h3>
-                <p class="exp-desc">From raw fleet data to trusted decisions — video telematics and risk insights.</p>
+          <!-- 01: FleetLens (Expanded by default) -->
+          <div class="exp-accordion-card is-expanded" role="button" tabindex="0" aria-expanded="true">
+            <img src="assets/fleetlens.png" alt="FleetLens — From Fleet Data to Trusted Decisions" loading="lazy" />
+            <div class="exp-acc-scrim" aria-hidden="true"></div>
+            <div class="exp-acc-overlay">
+              <span class="exp-acc-num">01</span>
+              <h3 class="exp-acc-title">FleetLens</h3>
+              <div class="exp-acc-details">
+                <p class="exp-acc-desc">From raw fleet data to trusted decisions — real-time video telematics and risk
+                  insights built for commercial operators.</p>
+                <a href="https://www.behance.net/gallery/255315781/FleetLens-From-Fleet-Data-to-Trusted-Decisions"
+                  target="_blank" rel="noopener noreferrer" class="exp-acc-link" data-cursor="view">VIEW PROJECT ↗</a>
               </div>
-              <span class="exp-arrow">→</span>
             </div>
-          </a>
+          </div>
 
-          <!-- PROJECT 02: PlantBud - AI Evolution -->
-          <a href="https://www.behance.net/gallery/258170721/Designing-for-AI-Reimagining-Plant-Care" target="_blank"
-            rel="noopener noreferrer" class="experiment-card exp-card-02">
-            <div class="exp-cell exp-img-cell">
-              <img src="assets/plantbud_cover.png" alt="PlantBud - AI Evolution" loading="lazy" />
-            </div>
-            <div class="exp-cell exp-text-cell">
-              <span class="exp-num">02</span>
-              <div class="exp-content">
-                <h3 class="exp-title">PlantBud — AI Evolution</h3>
-                <p class="exp-desc">Designing for AI and reimagining intelligent, empathetic plant care.</p>
+          <!-- 02: PlantBud — AI Evolution -->
+          <div class="exp-accordion-card" role="button" tabindex="0" aria-expanded="false">
+            <img src="assets/plantbud_ai_cover.jpg" alt="PlantBud — AI Evolution" loading="lazy" />
+            <div class="exp-acc-scrim" aria-hidden="true"></div>
+            <div class="exp-acc-overlay">
+              <span class="exp-acc-num">02</span>
+              <h3 class="exp-acc-title">PlantBud — AI Evolution</h3>
+              <div class="exp-acc-details">
+                <p class="exp-acc-desc">Designing for AI and reimagining intelligent, empathetic plant care with
+                  contextual guidance.</p>
+                <a href="https://www.behance.net/gallery/258170721/Designing-for-AI-Reimagining-Plant-Care"
+                  target="_blank" rel="noopener noreferrer" class="exp-acc-link" data-cursor="view">VIEW PROJECT ↗</a>
               </div>
-              <span class="exp-arrow">→</span>
             </div>
-          </a>
+          </div>
 
-          <!-- PROJECT 03: NexGrip -->
-          <a href="https://www.behance.net/gallery/259350507/NexGrip-Your-Hand-The-Robots-Movement" target="_blank"
-            rel="noopener noreferrer" class="experiment-card exp-card-03">
-            <div class="exp-cell exp-text-cell">
-              <span class="exp-num">03</span>
-              <div class="exp-content">
-                <h3 class="exp-title">NexGrip</h3>
-                <p class="exp-desc">Your hand, the robot's movement — intuitive robotic control and interaction.</p>
+          <!-- 03: NexGrip -->
+          <div class="exp-accordion-card" role="button" tabindex="0" aria-expanded="false">
+            <img src="assets/nexgrip_cover.jpg" alt="NexGrip — Your Hand, The Robot's Movement" loading="lazy" />
+            <div class="exp-acc-scrim" aria-hidden="true"></div>
+            <div class="exp-acc-overlay">
+              <span class="exp-acc-num">03</span>
+              <h3 class="exp-acc-title">NexGrip</h3>
+              <div class="exp-acc-details">
+                <p class="exp-acc-desc">Your hand, the robot's movement — intuitive robotic control and human-machine
+                  interaction design.</p>
+                <a href="https://www.behance.net/gallery/259350507/NexGrip-Your-Hand-The-Robots-Movement"
+                  target="_blank" rel="noopener noreferrer" class="exp-acc-link" data-cursor="view">VIEW PROJECT ↗</a>
               </div>
-              <span class="exp-arrow">→</span>
             </div>
-            <div class="exp-cell exp-img-cell">
-              <img src="assets/future_of_ai.png" alt="NexGrip — Your Hand, The Robot's Movement" loading="lazy" />
-            </div>
-          </a>
+          </div>
 
-          <!-- PROJECT 04: PosturX (Row 2, Cols 3 & 4: Text Left | Image Right) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="experiment-card exp-card-04">
-            <div class="exp-cell exp-text-cell">
-              <span class="exp-num">04</span>
-              <div class="exp-content">
-                <h3 class="exp-title">PosturX</h3>
-                <p class="exp-desc">Small inputs. A healthier you. A tangible UI solution for better posture and
-                  well-being.</p>
+          <!-- 04: PosturX -->
+          <div class="exp-accordion-card" role="button" tabindex="0" aria-expanded="false">
+            <img src="assets/cover_09_posturx.png" alt="PosturX" loading="lazy" />
+            <div class="exp-acc-scrim" aria-hidden="true"></div>
+            <div class="exp-acc-overlay">
+              <span class="exp-acc-num">04</span>
+              <h3 class="exp-acc-title">PosturX</h3>
+              <div class="exp-acc-details">
+                <p class="exp-acc-desc">Small inputs. A healthier you. A tangible UI solution for better posture and
+                  everyday well-being.</p>
+                <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
+                  class="exp-acc-link" data-cursor="view">VIEW PROJECT ↗</a>
               </div>
-              <span class="exp-arrow">→</span>
             </div>
-            <div class="exp-cell exp-img-cell">
-              <img src="assets/cover_09_posturx.png" alt="PosturX" loading="lazy" />
-            </div>
-          </a>
+          </div>
 
         </div>
       </div>
@@ -667,6 +687,7 @@
 
     <!-- ─── 05 / STILL STUDYING. ALWAYS MAKING. (Unified Purple Section) ─── -->
     <section class="purple-studying-section" id="education">
+      <img src="assets/purva_caricature_peek.png" alt="" class="purva-peek-caricature" aria-hidden="true" />
       <div class="purple-studying-container">
         <div class="purple-header">
           <h2>Still studying.<br /><em>Always making.</em></h2>
@@ -680,23 +701,53 @@
               Studying UX/UI design while exploring user research, interaction design, visual systems, prototyping, and
               product thinking through academic and self-initiated projects.
             </p>
-
-            <div class="tools-inline-section">
-              <p class="tools-label">TOOLS I USE</p>
-              <div class="tools-pills-list">
-                <span class="tool-pill">Figma</span>
-                <span class="tool-pill">FigJam</span>
-                <span class="tool-pill">Canva</span>
-                <span class="tool-pill">Adobe Photoshop</span>
-                <span class="tool-pill">Miro</span>
-                <span class="tool-pill">Framer</span>
-              </div>
-            </div>
           </div>
 
           <div class="studying-right-col">
             <span class="location-tag">PUNE, INDIA</span>
             <span class="years-tag">2024 — 2028</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-inline-section tools-inline-fullbleed">
+        <p class="tools-label">TOOLS I USE</p>
+        <div class="tools-keyboard-tray" role="group" aria-label="Design tools keyboard">
+          <div class="kb-inner">
+            <div class="kb-top-bar" aria-hidden="true">
+              <span class="kb-model">PK-75 · STUDIO</span>
+              <span class="kb-leds"><i></i><i></i><i></i></span>
+            </div>
+
+            <!-- Row 1: Compact Laptop Function / Utility Keys -->
+            <div class="kb-row kb-row--fn" aria-hidden="true">
+              <span class="kb-key kb-key--esc">ESC</span>
+              <span class="kb-key kb-key--white">F1</span>
+              <span class="kb-key kb-key--white">F2</span>
+              <span class="kb-key kb-key--yellow">F3</span>
+              <span class="kb-key kb-key--yellow">F4</span>
+              <span class="kb-key kb-key--white">F5</span>
+              <span class="kb-key kb-key--white">F6</span>
+              <span class="kb-key kb-key--red">DEL</span>
+            </div>
+
+            <!-- Row 2: Colorful Tool Keys -->
+            <div class="kb-row kb-row--tools">
+              <span class="kb-key kb-key--meta" aria-hidden="true">TAB</span>
+              <span class="kb-key kb-key--tool kb-key--blue">Figma</span>
+              <span class="kb-key kb-key--tool kb-key--red">FigJam</span>
+              <span class="kb-key kb-key--tool kb-key--yellow">Miro</span>
+              <span class="kb-key kb-key--tool kb-key--white">Canva</span>
+            </div>
+
+            <!-- Row 3: Colorful Tool Keys + Laptop Bottom Modifiers -->
+            <div class="kb-row kb-row--tools">
+              <span class="kb-key kb-key--meta" aria-hidden="true">⌘ CMD</span>
+              <span class="kb-key kb-key--tool kb-key--emerald">Adobe Photoshop</span>
+              <span class="kb-key kb-key--tool kb-key--blue">Framer</span>
+              <span class="kb-key kb-key--space kb-key--yellow" aria-hidden="true">DESIGN · PROTOTYPE</span>
+              <span class="kb-key kb-key--meta" aria-hidden="true">↵</span>
+            </div>
           </div>
         </div>
       </div>

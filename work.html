@@ -45,204 +45,247 @@
   </header>
 
   <main class="page-main editorial-work-page">
-    <section class="work-split-layout" aria-label="Selected Work">
+    <!-- ═══ YOUR CREATIVE-STYLE ANIMATED "MY WORK" HERO ═══ -->
+    <section class="work-creative-hero" id="workCreativeHero" aria-label="My Work Showcase Hero">
+      <div class="wc-grid-lines" aria-hidden="true"></div>
 
-      <!-- LEFT COLUMN: Sticky Revolving Dial + Work. Heading + Quote -->
-      <aside class="work-left-sticky">
+      <div class="wc-top-meta">
+        <p class="wc-top-blurb">
+          <strong>Selected work —</strong> thoughtful digital products, research-led case studies &amp; visual systems built with care.
+        </p>
+      </div>
 
-        <!-- Partially cropped revolving circle & concentric rings on the left edge -->
-        <div class="work-orb-stage" id="workOrbStage">
-          <div class="work-orb-dial" id="workOrbDial">
-            <!-- Outer thin circle + revolving dark arc segment -->
-            <svg class="orb-ring-svg orb-ring-outer-svg" viewBox="0 0 400 400" aria-hidden="true">
-              <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(17, 18, 22, 0.085)" stroke-width="1" />
-              <path id="orbOuterArc" d="M 200 4 A 196 196 0 0 1 326 50" fill="none" stroke="#2c2e34"
-                stroke-width="2.5" stroke-linecap="round" />
-            </svg>
+      <div class="wc-stage">
+        <!-- Falling / Floating Colorful Project Pills (Non-homepage projects) -->
+        <a href="#cat-product" class="wc-pill wc-pill--lime" data-cursor="view">
+          <span class="wc-pill-dot"></span>
+          <span>PMPL Bus</span>
+        </a>
 
-            <!-- Mid thin ring -->
-            <svg class="orb-ring-svg orb-ring-mid-svg" viewBox="0 0 400 400" aria-hidden="true">
-              <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(17, 18, 22, 0.07)" stroke-width="1" />
-            </svg>
+        <a href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank"
+          rel="noopener noreferrer" class="wc-pill wc-pill--lavender" data-cursor="open">
+          <span class="wc-pill-dot"></span>
+          <span>Fintech</span>
+        </a>
 
-            <!-- Thick dark revolving arc around the core -->
-            <svg class="orb-ring-svg orb-ring-inner-svg" id="orbInnerRing" viewBox="0 0 400 400" aria-hidden="true">
-              <circle cx="200" cy="200" r="126" fill="none" stroke="rgba(17, 18, 22, 0.14)" stroke-width="1" />
-              <path d="M 110 112 A 126 126 0 1 1 110 288" fill="none" stroke="#2a2c32" stroke-width="11"
-                stroke-linecap="butt" />
-            </svg>
+        <a href="#cat-ai" class="wc-pill wc-pill--sky" data-cursor="view">
+          <span class="wc-pill-dot"></span>
+          <span>Nestly</span>
+        </a>
 
-            <!-- Dark matte textured revolving sphere -->
-            <div class="work-orb-sphere" id="workOrbSphere">
-              <div class="work-orb-texture" id="workOrbTexture"></div>
+        <a href="#cat-visual" class="wc-pill wc-pill--terracotta" data-cursor="view">
+          <span class="wc-pill-dot"></span>
+          <span>Cryptography</span>
+        </a>
+
+        <a href="#cat-visual" class="wc-pill wc-pill--butter" data-cursor="view">
+          <span class="wc-pill-dot"></span>
+          <span>Tiny Tots</span>
+        </a>
+
+        <!-- Oversized Staggered Wave Typography -->
+        <h1 class="wc-display-title" aria-label="My Work">
+          <span class="wc-word">
+            <span class="wc-letter wc-l1">M</span>
+            <span class="wc-letter wc-l2">Y</span>
+          </span>
+          <span class="wc-word-space" aria-hidden="true"></span>
+          <span class="wc-word">
+            <span class="wc-letter wc-l3">W</span>
+            <span class="wc-letter wc-l4">O</span>
+            <span class="wc-letter wc-l5">R</span>
+            <span class="wc-letter wc-l6">K</span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Bottom Floating Pill Navigation Bar -->
+      <div class="wc-bottom-bar" role="navigation" aria-label="Quick work categories">
+        <button type="button" class="wc-bar-btn is-active" data-scroll-target="workArchive">ALL</button>
+        <button type="button" class="wc-bar-btn" data-scroll-target="cat-product">PRODUCT</button>
+        <button type="button" class="wc-bar-btn" data-scroll-target="cat-research">RESEARCH</button>
+        <button type="button" class="wc-bar-btn" data-scroll-target="cat-ai">AI &amp; TECH</button>
+        <button type="button" class="wc-bar-btn" data-scroll-target="cat-visual">VISUAL</button>
+      </div>
+    </section>
+
+    <!-- ═══ SCROLL-DRIVEN HORIZONTAL CATEGORY SHOWCASE (All Behance Projects Excluding Homepage) ═══ -->
+    <section class="work-reel-categories" id="workArchive" aria-label="Work Categories">
+
+      <!-- Category 1: Product & Mobility -->
+      <div class="work-reel-stage" id="cat-product">
+        <div class="work-reel-sticky">
+          <div class="wc-grid-lines" aria-hidden="true"></div>
+          <div class="work-reel-header">
+            <h2 class="work-reel-title">Product &amp;<br />Mobility<sup>®</sup></h2>
+            <p class="work-reel-desc">End-to-end digital products, transit flows, and everyday service tools designed for clarity and speed.</p>
+          </div>
+          <div class="work-reel-viewport">
+            <div class="work-reel-track">
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_01_pmpl.png" alt="PMPL Bus Navigator" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>PMPL Bus Navigator</h3>
+                  <span>Public transit navigation &amp; ticketing UX</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/moovit.png" alt="Moovit" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Moovit</h3>
+                  <span>Urban commute companion &amp; live route clarity</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="open">
+                <div class="work-reel-media">
+                  <img src="assets/fintech.png" alt="Fintech" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Fintech</h3>
+                  <span>Mindful spending, saving &amp; financial trust</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/belan.png" alt="Belan" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Belan</h3>
+                  <span>Food-tech &amp; home kitchen product exploration</span>
+                </div>
+              </a>
             </div>
           </div>
+        </div>
+      </div>
 
-          <!-- Vertical Curved Category Labels Beside the Core -->
-          <div class="work-categories" id="workCategories" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="work-cat-btn is-active" data-cat="UX/UI">UX/UI</button>
-            <button type="button" class="work-cat-btn" data-cat="Product">Product</button>
-            <button type="button" class="work-cat-btn" data-cat="AI">AI</button>
-            <button type="button" class="work-cat-btn" data-cat="Research">Research</button>
-            <button type="button" class="work-cat-btn" data-cat="Visual">Visual</button>
+      <!-- Category 2: Research & Systems -->
+      <div class="work-reel-stage" id="cat-research">
+        <div class="work-reel-sticky">
+          <div class="wc-grid-lines" aria-hidden="true"></div>
+          <div class="work-reel-header">
+            <h2 class="work-reel-title">Research &amp;<br />Systems<sup>®</sup></h2>
+            <p class="work-reel-desc">Systems thinking, emotional UX audits, and public-service research turning friction into trust.</p>
+          </div>
+          <div class="work-reel-viewport">
+            <div class="work-reel-track">
+              <a href="https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="open">
+                <div class="work-reel-media">
+                  <img src="assets/strip_03_public_service.png" alt="Reframing Public Service Access" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Reframing Public Service Access</h3>
+                  <span>Clearer, faster &amp; inclusive civic journeys</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="open">
+                <div class="work-reel-media">
+                  <img src="assets/strip_04_compliance.png" alt="Beyond ID Cards" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Beyond ID Cards</h3>
+                  <span>Frictionless campus access &amp; compliance UX</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_02_cyber_fraud.png" alt="Cyber Fraud / Systems" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Cyber Fraud / Systems</h3>
+                  <span>Mapping digital trust &amp; scam-prevention systems</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_03_notion_audit.png" alt="If Notion Was a Person" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Notion Emotional Audit</h3>
+                  <span>If Notion Was a Person — emotional UX study</span>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Editorial Title & Quote (Center-Right of Left Column) -->
-        <div class="work-hero-copy">
-          <h1 class="work-hero-title">Work.</h1>
-          <div class="work-quote-row">
-            <span class="work-quote-dash" aria-hidden="true"></span>
-            <p class="work-quote-text">
-              You can't use up creativity.<br />
-              The more you use,<br />
-              the more you have.
-            </p>
+      <!-- Category 3: AI & Emerging Tech -->
+      <div class="work-reel-stage work-reel-stage--compact" id="cat-ai">
+        <div class="work-reel-sticky">
+          <div class="wc-grid-lines" aria-hidden="true"></div>
+          <div class="work-reel-header">
+            <h2 class="work-reel-title">AI &amp;<br />Emerging Tech<sup>®</sup></h2>
+            <p class="work-reel-desc">Human-centered AI interfaces, intelligent assistants, and future-facing interaction models.</p>
+          </div>
+          <div class="work-reel-viewport">
+            <div class="work-reel-track">
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_04_nestly.png" alt="Nestly" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Nestly</h3>
+                  <span>Smart living &amp; connected home experience</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_05_future_of_ai.png" alt="Designing the Future of AI" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Designing the Future of AI</h3>
+                  <span>Human + robotics collaboration &amp; AI patterns</span>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Subtle Bottom Caption -->
-        <div class="work-left-footer">
-          <span class="work-domain-mark">purvakadav.design</span>
-          <span class="work-active-indicator" id="workActiveIndicator">01 / 09</span>
-        </div>
-      </aside>
-
-      <!-- RIGHT COLUMN: Scrolling 2-Column Alternating Staggered Project Cards -->
-      <div class="work-right-scroll">
-        <div class="work-grid" id="workGrid">
-          <!-- Top-left architectural spacer cell so Card 2 starts staggered under Card 1's top half -->
-          <div class="work-grid-spacer" aria-hidden="true"></div>
-
-          <!-- 1: PMPL Bus Navigator (Right Col) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card is-active" data-index="1" data-num="1" data-title="PMPL Bus Navigator"
-            data-cats="UX/UI,PRODUCT,SERVICE">
-            <div class="work-card-head">
-              <h2 class="work-card-title">PMPL Bus Navigator</h2>
-              <span class="work-card-num">1</span>
+      <!-- Category 4: Visual & Craft -->
+      <div class="work-reel-stage" id="cat-visual">
+        <div class="work-reel-sticky">
+          <div class="wc-grid-lines" aria-hidden="true"></div>
+          <div class="work-reel-header">
+            <h2 class="work-reel-title">Visual &amp;<br />Storytelling<sup>®</sup></h2>
+            <p class="work-reel-desc">Editorial typography, visual systems, playful experiences, and tactile brand worlds.</p>
+          </div>
+          <div class="work-reel-viewport">
+            <div class="work-reel-track">
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_06_cryptography.jpg" alt="Cryptography" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Cryptography</h3>
+                  <span>Visualizing secret communication &amp; ciphers</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_07_innovision.png" alt="Innovision" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Innovision</h3>
+                  <span>Creative direction &amp; visual identity showcase</span>
+                </div>
+              </a>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
+                <div class="work-reel-media">
+                  <img src="assets/cover_08_tiny_tots.png" alt="Tiny Tots" loading="lazy" />
+                </div>
+                <div class="work-reel-meta">
+                  <h3>Tiny Tots</h3>
+                  <span>Playful learning &amp; child-friendly product UI</span>
+                </div>
+              </a>
             </div>
-            <div class="work-card-media">
-              <img src="assets/cover_01_pmpl.png" alt="PMPL Bus Navigator" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 2: Cyber Fraud / Systems Thinking (Left Col, staggered) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="2" data-num="2" data-title="Cyber Fraud / Systems"
-            data-cats="RESEARCH,VISUAL">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Cyber Fraud / Systems</h2>
-              <span class="work-card-num">2</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_02_cyber_fraud.png" alt="Cyber Fraud / Systems Thinking" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 3: If Notion Was a Person (Right Col) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="3" data-num="3" data-title="Notion Emotional Audit"
-            data-cats="RESEARCH,UX/UI,VISUAL">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Notion Emotional Audit</h2>
-              <span class="work-card-num">3</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_03_notion_audit.png" alt="If Notion Was a Person: An Emotional UX Audit" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 4: Nestly (Left Col, staggered) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="4" data-num="4" data-title="Nestly"
-            data-cats="UX/UI,AI,PRODUCT">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Nestly</h2>
-              <span class="work-card-num">4</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_04_nestly.png" alt="Nestly" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 5: Designing the Future of AI (Right Col) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="5" data-num="5" data-title="Future of AI"
-            data-cats="AI,UX/UI,RESEARCH">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Future of AI</h2>
-              <span class="work-card-num">5</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_05_future_of_ai.png" alt="Designing the Future of AI" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 6: Cryptography (Left Col, staggered) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="6" data-num="6" data-title="Cryptography"
-            data-cats="VISUAL,RESEARCH,PRODUCT">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Cryptography</h2>
-              <span class="work-card-num">6</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_06_cryptography.jpg" alt="Cryptography" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 7: Innovision (Right Col) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="7" data-num="7" data-title="Innovision"
-            data-cats="UX/UI,VISUAL,PRODUCT">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Innovision</h2>
-              <span class="work-card-num">7</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_07_innovision.png" alt="Innovision" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 8: Tiny Tots (Left Col, staggered) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="8" data-num="8" data-title="Tiny Tots"
-            data-cats="UX/UI,PRODUCT,VISUAL">
-            <div class="work-card-head">
-              <h2 class="work-card-title">Tiny Tots</h2>
-              <span class="work-card-num">8</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_08_tiny_tots.png" alt="Tiny Tots" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- 9: PosturX (Right Col) -->
-          <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
-            class="work-card" data-index="9" data-num="9" data-title="PosturX"
-            data-cats="UX/UI,PRODUCT">
-            <div class="work-card-head">
-              <h2 class="work-card-title">PosturX</h2>
-              <span class="work-card-num">9</span>
-            </div>
-            <div class="work-card-media">
-              <img src="assets/cover_09_posturx.png" alt="PosturX" loading="lazy" />
-            </div>
-          </a>
-
-          <!-- Bottom architectural filler cell so the staggered grid finishes flush -->
-          <div class="work-grid-end-spacer" id="workGridEndSpacer" aria-hidden="true"></div>
-        </div>
-
-        <!-- Slim Right Utility Rail -->
-        <div class="work-right-rail">
-          <button type="button" class="work-rail-btn" id="workRailResetBtn" title="Show all projects & scroll to top"
-            aria-label="Reset filter and scroll to top">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+          </div>
         </div>
       </div>
 

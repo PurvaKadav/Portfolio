@@ -569,46 +569,75 @@ if (document.readyState === 'loading') {
   initOnboardingAnimation();
 }
 
-/* ─── Onboarding Writing Animation Launch ─── */
+/* ─── Onboarding Writing Animation → Full Fast-Speed Camera Video + Loader → Hero ─── */
 function initOnboardingAnimation() {
   const overlay = document.getElementById('onboardingOverlay');
   const skipBtn = document.getElementById('skipOnboarding');
   if (!overlay) {
-    return; // no overlay — hero entrance handled by IntersectionObserver below
+    return;
   }
 
-  // Auto dismiss after sequence completes: welcome(0.2s)+0.72s, tomy(0.4s)+0.72s,
-  // portfolio(0.6s)+0.72s, icons(0.9s), signature(1.1s)+0.65s = ~1.75s complete
-  // Dismiss at 2.4s to let it breathe before sliding away
-  const autoDismissTimer = setTimeout(() => {
-    dismissOnboarding();
-  }, 2400);
+  const video = document.getElementById('portalGlimpseVideo');
+  const fill = document.getElementById('portalProgressFill');
+  const pct = document.getElementById('portalPercent');
+  let dismissed = false;
+  let fallbackTimer = null;
+
+  // Beat 1 (2.0s): swap "welcome to my portfolio" for large horizontal camera & play ALL of video at fast speed
+  const cameraTimer = setTimeout(() => {
+    if (dismissed) return;
+    overlay.classList.add('show-camera');
+
+    if (video) {
+      video.currentTime = 0;
+      video.playbackRate = 2.8;
+
+      const syncProgress = () => {
+        if (dismissed) return;
+        if (video.duration && Number.isFinite(video.duration)) {
+          const val = Math.min(100, Math.round((video.currentTime / video.duration) * 100));
+          if (fill) fill.style.width = val + '%';
+          if (pct) pct.textContent = val + '%';
+        }
+        if (!video.paused && !video.ended) {
+          requestAnimationFrame(syncProgress);
+        }
+      };
+
+      video.addEventListener('ended', () => {
+        if (fill) fill.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        setTimeout(dismissOnboarding, 220);
+      }, { once: true });
+
+      video.play().then(() => {
+        requestAnimationFrame(syncProgress);
+      }).catch(() => {
+        // Fallback if autoplay blocked
+        fallbackTimer = setTimeout(dismissOnboarding, 2000);
+      });
+
+      // Safety cap in case metadata never loads
+      fallbackTimer = setTimeout(() => {
+        if (!dismissed && (!video.duration || video.paused)) {
+          dismissOnboarding();
+        }
+      }, 15000);
+    } else {
+      fallbackTimer = setTimeout(dismissOnboarding, 1800);
+    }
+  }, 2000);
 
   function dismissOnboarding() {
-    clearTimeout(autoDismissTimer);
-
-    const portal = document.getElementById('portalTransition');
-
-    // Beat 1 (0ms): onboarding text zooms/fades out
-    overlay.classList.add('exiting');
-
-    // Beat 2 (280ms): portal card wipes UP from below — full black screen
+    if (dismissed) return;
+    dismissed = true;
+    clearTimeout(cameraTimer);
+    clearTimeout(fallbackTimer);
+    overlay.classList.add('dismissed');
     setTimeout(() => {
-      if (portal) portal.classList.add('reveal');
-    }, 280);
-
-    // Beat 3 (1050ms): portal card wipes UP off screen, revealing homepage
-    // Overlay also dismissed simultaneously (it's behind the portal card)
-    setTimeout(() => {
-      if (portal) portal.classList.add('exit');
-      overlay.classList.add('dismissed');
-    }, 1050);
-
-    // Beat 4 (2100ms): cleanup — both hidden from DOM
-    setTimeout(() => {
+      if (video) video.pause();
       overlay.style.display = 'none';
-      if (portal) portal.style.display = 'none';
-    }, 2100);
+    }, 1050);
   }
 
   if (skipBtn) {
@@ -668,32 +697,138 @@ if (document.readyState === 'loading') {
   initFeaturedProjectsAnimation();
 }
 
-/* ─── Experiment Cards One-by-One Drop & Float IntersectionObserver ─── */
+/* ─── Experiment Cards: Hugo-Style Expanding Accordion ─── */
 function initExperimentCardsAnimation() {
-  const expSection = document.querySelector('.editorial-mosaic-section');
-  const expGrid = document.querySelector('.editorial-mosaic-section .experiment-grid');
-  if (!expSection || !expGrid) return;
+  const accordion = document.getElementById('expAccordion');
+  if (!accordion) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        expSection.classList.add('exp-visible');
-      } else {
-        expSection.classList.remove('exp-visible');
+  const cards = Array.from(accordion.querySelectorAll('.exp-accordion-card'));
+  const prevBtn = document.getElementById('expPrevBtn');
+  const nextBtn = document.getElementById('expNextBtn');
+  if (!cards.length) return;
+
+  function expandIndex(idx) {
+    const safeIdx = ((idx % cards.length) + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const active = i === safeIdx;
+      card.classList.toggle('is-expanded', active);
+      card.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('mouseenter', () => {
+      expandIndex(idx);
+    });
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.exp-acc-link')) return;
+      expandIndex(idx);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        expandIndex(idx);
       }
     });
-  }, {
-    threshold: 0.12,
-    rootMargin: '-40px 0px -100px 0px'
   });
 
-  observer.observe(expGrid);
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const current = cards.findIndex(c => c.classList.contains('is-expanded'));
+      expandIndex((current === -1 ? 0 : current) - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const current = cards.findIndex(c => c.classList.contains('is-expanded'));
+      expandIndex((current === -1 ? 0 : current) + 1);
+    });
+  }
 }
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initExperimentCardsAnimation);
 } else {
   initExperimentCardsAnimation();
+}
+
+/* ─── Work Page: "MY WORK" Animated Hero & Scroll-Driven Horizontal Category Reels ─── */
+function initWorkCreativeHero() {
+  const hero = document.getElementById('workCreativeHero');
+  if (!hero) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        hero.classList.add('wc-entered');
+      } else {
+        hero.classList.remove('wc-entered');
+      }
+    });
+  }, { threshold: 0.25 });
+
+  observer.observe(hero);
+
+  // Smooth jump links from bottom floating pill bar
+  const barBtns = hero.querySelectorAll('.wc-bar-btn[data-scroll-target]');
+  barBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      barBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const targetId = btn.getAttribute('data-scroll-target');
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Scroll-driven horizontal translation for each category stage (desktop)
+  const stages = Array.from(document.querySelectorAll('.work-reel-stage'));
+  function updateReels() {
+    if (window.innerWidth <= 900) return;
+    const vh = window.innerHeight;
+
+    stages.forEach(stage => {
+      const track = stage.querySelector('.work-reel-track');
+      const viewport = stage.querySelector('.work-reel-viewport');
+      if (!track || !viewport) return;
+
+      const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      if (maxShift <= 0) {
+        track.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+
+      const rect = stage.getBoundingClientRect();
+      const totalScrollable = stage.offsetHeight - vh;
+      if (totalScrollable <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+      const shiftX = -progress * maxShift;
+      track.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
+    });
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateReels();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateReels, { passive: true });
+  updateReels();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initWorkCreativeHero);
+} else {
+  initWorkCreativeHero();
 }
 
 /* ─── Scroll-driven & Ambient Vinyl Rotation ─── */
