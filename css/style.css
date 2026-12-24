@@ -8900,14 +8900,14 @@ html, body {
 .ff-sig-hero .footer-signature-inner {
   justify-content: center;
   align-items: center;
-  gap: clamp(20px, 3.8vw, 64px);
+  gap: clamp(28px, 4.4vw, 72px);
   flex-wrap: nowrap;
 }
 
 .ff-sig-hero .sig-word {
-  font-size: clamp(32px, 8.2vw, 126px);
+  font-size: clamp(36px, 9.6vw, 152px);
   line-height: 0.92;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
