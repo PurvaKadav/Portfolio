@@ -9,7 +9,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 /* ─── Custom Minimal Cursor (• normal · VIEW ↗ / OPEN ↗ / EMAIL ↗ on hover) ─── */
 const cursorOuter = document.getElementById('cursor-outer');
-const cursorDot   = document.getElementById('cursor-dot');
+const cursorDot = document.getElementById('cursor-dot');
 
 let mouseX = 0, mouseY = 0;
 let outerX = 0, outerY = 0;
@@ -20,7 +20,7 @@ if (cursorOuter && cursorDot) {
     mouseX = e.clientX;
     mouseY = e.clientY;
     cursorDot.style.left = mouseX + 'px';
-    cursorDot.style.top  = mouseY + 'px';
+    cursorDot.style.top = mouseY + 'px';
     if (!isCursorVisible) {
       cursorDot.style.opacity = '1';
       isCursorVisible = true;
@@ -31,7 +31,7 @@ if (cursorOuter && cursorDot) {
     outerX += (mouseX - outerX) * 0.22;
     outerY += (mouseY - outerY) * 0.22;
     cursorOuter.style.left = outerX + 'px';
-    cursorOuter.style.top  = outerY + 'px';
+    cursorOuter.style.top = outerY + 'px';
     requestAnimationFrame(animateOuter);
   })();
 
@@ -124,10 +124,10 @@ if (photoWrap && photo) {
 
 
 const details = {
-  "01": { title: "PlantBud",    copy: "A people-first plant care experience rooted in learning, guidance, and community, designed to make botany approachable for everyone.",              tags: ["UX Research","UI Design","Prototyping"] },
-  "02": { title: "Fintech",     copy: "Simplifying complex insurance journeys through user-centered design and a streamlined digital interface.",                                          tags: ["UX Case Study","Web Redesign","Fintech"] },
-  "03": { title: "Saakav",      copy: "Beyond the Harvest — unlocking the value of Konkan's agricultural resources through a multichannel resource-to-demand connection platform.", tags: ["UX Studio Project","Service Design","Multichannel"] },
-  "04": { title: "Tambat Ali",  copy: "An ethnographic research deep-dive exploring the heritage, crafts, and economic trade of Pune's traditional coppersmith community.",               tags: ["Design Research","Ethnography","Craft Heritage"] }
+  "01": { title: "PlantBud", copy: "A people-first plant care experience rooted in learning, guidance, and community, designed to make botany approachable for everyone.", tags: ["UX Research", "UI Design", "Prototyping"] },
+  "02": { title: "Fintech", copy: "Simplifying complex insurance journeys through user-centered design and a streamlined digital interface.", tags: ["UX Case Study", "Web Redesign", "Fintech"] },
+  "03": { title: "Saakav", copy: "Beyond the Harvest — unlocking the value of Konkan's agricultural resources through a multichannel resource-to-demand connection platform.", tags: ["UX Studio Project", "Service Design", "Multichannel"] },
+  "04": { title: "Tambat Ali", copy: "An ethnographic research deep-dive exploring the heritage, crafts, and economic trade of Pune's traditional coppersmith community.", tags: ["Design Research", "Ethnography", "Craft Heritage"] }
 };
 
 const modal = document.querySelector('.case-modal');
@@ -136,7 +136,7 @@ if (modal) {
     const data = details[button.closest('.project').dataset.project];
     modal.querySelector('.modal-count span').textContent = data.title.toUpperCase();
     modal.querySelector('h2').textContent = data.title;
-    modal.querySelector('p').textContent  = data.copy;
+    modal.querySelector('p').textContent = data.copy;
     modal.querySelector('.modal-tags').innerHTML = data.tags.map(tag => `<span>${tag}</span>`).join('');
     modal.showModal();
   }));
@@ -161,19 +161,19 @@ document.addEventListener('mousemove', e => {
     const rect = eye.getBoundingClientRect();
     const eyeX = rect.left + rect.width / 2;
     const eyeY = rect.top + rect.height / 2;
-    
+
     const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
     const distance = 4; // limit range of pupil inside the eye
     const x = Math.cos(angle) * distance;
     const y = Math.sin(angle) * distance;
-    
+
     pupil.style.transform = `translate(${x}px, ${y}px)`;
   });
 });
 
 /* ─── Mobile Navigation Toggle ─── */
 const navToggle = document.getElementById('navToggle');
-const navLinks  = document.getElementById('navLinks');
+const navLinks = document.getElementById('navLinks');
 if (navToggle && navLinks) {
   navToggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('nav-open');
@@ -569,7 +569,7 @@ if (document.readyState === 'loading') {
   initOnboardingAnimation();
 }
 
-/* ─── Onboarding Writing Animation → Full Fast-Speed Camera Video + Loader → Hero ─── */
+/* ─── Onboarding Writing Animation Launch ─── */
 function initOnboardingAnimation() {
   const overlay = document.getElementById('onboardingOverlay');
   const skipBtn = document.getElementById('skipOnboarding');
@@ -577,72 +577,51 @@ function initOnboardingAnimation() {
     return;
   }
 
-  const video = document.getElementById('portalGlimpseVideo');
-  const fill = document.getElementById('portalProgressFill');
-  const pct = document.getElementById('portalPercent');
   let dismissed = false;
-  let fallbackTimer = null;
-
-  // Beat 1 (2.0s): swap "welcome to my portfolio" for large horizontal camera & play ALL of video at fast speed
-  const cameraTimer = setTimeout(() => {
-    if (dismissed) return;
-    overlay.classList.add('show-camera');
-
-    if (video) {
-      video.currentTime = 0;
-      video.playbackRate = 2.8;
-
-      const syncProgress = () => {
-        if (dismissed) return;
-        if (video.duration && Number.isFinite(video.duration)) {
-          const val = Math.min(100, Math.round((video.currentTime / video.duration) * 100));
-          if (fill) fill.style.width = val + '%';
-          if (pct) pct.textContent = val + '%';
-        }
-        if (!video.paused && !video.ended) {
-          requestAnimationFrame(syncProgress);
-        }
-      };
-
-      video.addEventListener('ended', () => {
-        if (fill) fill.style.width = '100%';
-        if (pct) pct.textContent = '100%';
-        setTimeout(dismissOnboarding, 220);
-      }, { once: true });
-
-      video.play().then(() => {
-        requestAnimationFrame(syncProgress);
-      }).catch(() => {
-        // Fallback if autoplay blocked
-        fallbackTimer = setTimeout(dismissOnboarding, 2000);
-      });
-
-      // Safety cap in case metadata never loads
-      fallbackTimer = setTimeout(() => {
-        if (!dismissed && (!video.duration || video.paused)) {
-          dismissOnboarding();
-        }
-      }, 15000);
-    } else {
-      fallbackTimer = setTimeout(dismissOnboarding, 1800);
-    }
-  }, 2000);
+  const autoDismissTimer = setTimeout(() => {
+    dismissOnboarding();
+  }, 2300);
 
   function dismissOnboarding() {
     if (dismissed) return;
     dismissed = true;
-    clearTimeout(cameraTimer);
-    clearTimeout(fallbackTimer);
+    clearTimeout(autoDismissTimer);
     overlay.classList.add('dismissed');
     setTimeout(() => {
-      if (video) video.pause();
       overlay.style.display = 'none';
-    }, 1050);
+    }, 1000);
   }
 
   if (skipBtn) {
     skipBtn.addEventListener('click', dismissOnboarding);
   }
+}
+
+/* ─── About Sony Camera: Show & Play Full Clip on Hover ─── */
+function initAboutCameraVideo() {
+  const device = document.getElementById('sonyCameraDevice');
+  const video = document.getElementById('aboutCameraVideo');
+  if (!device || !video) return;
+
+  const startVideo = () => {
+    video.currentTime = 0;
+    video.playbackRate = 1.8;
+    video.play().catch(() => {});
+  };
+  const stopVideo = () => {
+    video.pause();
+  };
+
+  device.addEventListener('mouseenter', startVideo);
+  device.addEventListener('focus', startVideo);
+  device.addEventListener('mouseleave', stopVideo);
+  device.addEventListener('blur', stopVideo);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAboutCameraVideo);
+} else {
+  initAboutCameraVideo();
 }
 
 /* ─── Hero Entrance IntersectionObserver (replays every time hero enters viewport) ─── */
@@ -753,77 +732,205 @@ if (document.readyState === 'loading') {
   initExperimentCardsAnimation();
 }
 
-/* ─── Work Page: "MY WORK" Animated Hero & Scroll-Driven Horizontal Category Reels ─── */
+/* ─── Work Page: Folioir Typographic Index Showcase ─── */
 function initWorkCreativeHero() {
-  const hero = document.getElementById('workCreativeHero');
-  if (!hero) return;
+  const section = document.getElementById('workFolioir');
+  const listEl = document.getElementById('wfList');
+  if (!section || !listEl) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        hero.classList.add('wc-entered');
-      } else {
-        hero.classList.remove('wc-entered');
-      }
+  const projects = [
+    { title: 'PMPL Bus Navigator', category: 'PRODUCT', year: '2025', desc: 'Public transit navigation & live arrival clarity', img: 'assets/cover_01_pmpl.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Cyber Fraud', category: 'RESEARCH', year: '2025', desc: 'Systems thinking study on digital trust & scams', img: 'assets/cover_02_cyber_fraud.png', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Notion Emotional Audit', category: 'RESEARCH', year: '2025', desc: 'If Notion Was a Person — emotional UX study', img: 'assets/cover_03_notion_audit.png', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Nestly', category: 'PRODUCT', year: '2025', desc: 'Sustainable home decor & artisan commerce', img: 'assets/cover_04_nestly.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Robotics + AI', category: 'RESEARCH', year: '2025', desc: 'Human & robotics collaboration interaction study', img: 'assets/cover_05_future_of_ai.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Cryptography', category: 'VISUAL', year: '2024', desc: 'Visualizing secret communication & ciphers', img: 'assets/cover_06_cryptography.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Innovision', category: 'VISUAL', year: '2025', desc: 'Creative direction & editorial identity', img: 'assets/cover_07_innovision.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Fintech', category: 'PRODUCT', year: '2026', desc: 'Travel insurance website redesign case study', img: 'assets/fintech.jpg', url: 'https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign' },
+    { title: 'Moovit', category: 'PRODUCT', year: '2025', desc: 'Urban commute & multi-modal route clarity', img: 'assets/moovit.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Belan', category: 'PRODUCT', year: '2025', desc: 'Smart roti vending & home kitchen product', img: 'assets/belan.png', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Public Service Access', category: 'RESEARCH', year: '2025', desc: 'Reframing civic service touchpoints in India', img: 'assets/strip_03_public_service.png', url: 'https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India' },
+    { title: 'Beyond ID Cards', category: 'RESEARCH', year: '2025', desc: 'Designing for compliance & campus identity', img: 'assets/strip_04_compliance.png', url: 'https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access' }
+  ];
+
+  const countLabel = document.getElementById('wfCountLabel');
+  const cntAll = document.getElementById('wfCntAll');
+  const cntProduct = document.getElementById('wfCntProduct');
+  const cntResearch = document.getElementById('wfCntResearch');
+  const cntVisual = document.getElementById('wfCntVisual');
+
+  const previewMedia = document.getElementById('wfPreviewMedia');
+  const previewImg = document.getElementById('wfPreviewImg');
+  const previewDesc = document.getElementById('wfPreviewDesc');
+  const previewCat = document.getElementById('wfPreviewCat');
+  const previewYear = document.getElementById('wfPreviewYear');
+  const previewLink = document.getElementById('wfPreviewLink');
+  const themeBtn = document.getElementById('wfThemeToggle');
+  const themeIcon = document.getElementById('wfThemeIcon');
+
+  if (cntAll) cntAll.textContent = projects.length;
+  if (cntProduct) cntProduct.textContent = projects.filter(p => p.category === 'PRODUCT').length;
+  if (cntResearch) cntResearch.textContent = projects.filter(p => p.category === 'RESEARCH').length;
+  if (cntVisual) cntVisual.textContent = projects.filter(p => p.category === 'VISUAL').length;
+
+  const rows = [];
+
+  function setActiveProject(idx) {
+    const p = projects[idx];
+    if (!p) return;
+    rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
+    if (previewImg) { previewImg.src = p.img; previewImg.alt = p.title; }
+    if (previewDesc) previewDesc.textContent = p.desc;
+    if (previewCat) previewCat.textContent = p.category.charAt(0) + p.category.slice(1).toLowerCase();
+    if (previewYear) previewYear.textContent = p.year;
+    if (previewMedia) previewMedia.href = p.url;
+    if (previewLink) previewLink.href = p.url;
+  }
+
+  projects.forEach((proj, i) => {
+    const row = document.createElement('a');
+    row.className = 'wf-row';
+    row.href = proj.url;
+    row.target = '_blank';
+    row.rel = 'noopener noreferrer';
+    row.setAttribute('data-cursor', 'open');
+    row.innerHTML = `<span class="wf-row-title">${proj.title}</span><span class="wf-row-meta">${proj.category} &nbsp;${proj.year}</span>`;
+
+    row.addEventListener('mouseenter', () => {
+      listEl.classList.add('has-hover');
+      setActiveProject(i);
     });
-  }, { threshold: 0.25 });
+    row.addEventListener('focus', () => {
+      listEl.classList.add('has-hover');
+      setActiveProject(i);
+    });
 
-  observer.observe(hero);
+    listEl.appendChild(row);
+    rows.push(row);
+  });
 
-  // Smooth jump links from bottom floating pill bar
-  const barBtns = hero.querySelectorAll('.wc-bar-btn[data-scroll-target]');
-  barBtns.forEach(btn => {
+  listEl.addEventListener('mouseleave', () => {
+    listEl.classList.remove('has-hover');
+  });
+
+  setActiveProject(0);
+
+  // Filter buttons
+  const filterBtns = document.querySelectorAll('.wf-filter-btn');
+  filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      barBtns.forEach(b => b.classList.remove('is-active'));
+      filterBtns.forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      const targetId = btn.getAttribute('data-scroll-target');
-      const targetEl = targetId ? document.getElementById(targetId) : null;
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      const filter = btn.dataset.filter;
+      let visibleCount = 0;
+      let firstVisibleIdx = -1;
+
+      rows.forEach((row, idx) => {
+        const match = filter === 'all' || projects[idx].category === filter;
+        row.classList.toggle('is-hidden', !match);
+        if (match) {
+          visibleCount++;
+          if (firstVisibleIdx === -1) firstVisibleIdx = idx;
+        }
+      });
+
+      if (countLabel) countLabel.textContent = `${visibleCount} PROJECT${visibleCount === 1 ? '' : 'S'}`;
+      if (firstVisibleIdx !== -1) setActiveProject(firstVisibleIdx);
     });
   });
 
-  // Scroll-driven horizontal translation for each category stage (desktop)
-  const stages = Array.from(document.querySelectorAll('.work-reel-stage'));
-  function updateReels() {
-    if (window.innerWidth <= 900) return;
-    const vh = window.innerHeight;
+  // Light / Dark theme toggle
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isDark = section.classList.toggle('is-dark');
+      if (themeIcon) themeIcon.textContent = isDark ? '☀' : '☾';
+      const fnNav = document.getElementById('fnNav');
+      const fnIcon = document.getElementById('fnThemeIcon');
+      if (fnNav) fnNav.classList.toggle('is-dark', isDark);
+      if (fnIcon) fnIcon.textContent = isDark ? '☀' : '☾';
+      try { localStorage.setItem('pk-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+}
 
-    stages.forEach(stage => {
-      const track = stage.querySelector('.work-reel-track');
-      const viewport = stage.querySelector('.work-reel-viewport');
-      if (!track || !viewport) return;
+/* ─── Folioir Segmented Floating Navbar (Light & Dark) ─── */
+function initFolioirNavbar() {
+  const nav = document.getElementById('fnNav');
+  if (!nav) return;
 
-      const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      if (maxShift <= 0) {
-        track.style.transform = 'translate3d(0, 0, 0)';
-        return;
-      }
+  const menuBtn = document.getElementById('fnMenuBtn');
+  const pageBtn = document.getElementById('fnPageBtn');
+  const dropdown = document.getElementById('fnDropdown');
+  const themeBtn = document.getElementById('fnThemeBtn');
+  const themeIcon = document.getElementById('fnThemeIcon');
+  const timeEl = document.getElementById('fnPuneTime');
 
-      const rect = stage.getBoundingClientRect();
-      const totalScrollable = stage.offsetHeight - vh;
-      if (totalScrollable <= 0) return;
+  function applyTheme(isDark) {
+    nav.classList.toggle('is-dark', isDark);
+    if (themeIcon) themeIcon.textContent = isDark ? '☀' : '☾';
+    const wf = document.getElementById('workFolioir');
+    const wfIcon = document.getElementById('wfThemeIcon');
+    if (wf) wf.classList.toggle('is-dark', isDark);
+    if (wfIcon) wfIcon.textContent = isDark ? '☀' : '☾';
+  }
 
-      const progress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
-      const shiftX = -progress * maxShift;
-      track.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
+  const heroEl = document.querySelector('section.hero');
+  if (heroEl) {
+    // Home hero starts black -> navbar starts white; hovering hero turns it white -> navbar turns black
+    applyTheme(false);
+    heroEl.addEventListener('mouseenter', () => applyTheme(true));
+    heroEl.addEventListener('mouseleave', () => applyTheme(false));
+  } else {
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem('pk-theme') || 'light'; } catch (e) {}
+    applyTheme(savedTheme === 'dark');
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const nextDark = !nav.classList.contains('is-dark');
+      applyTheme(nextDark);
+      try { localStorage.setItem('pk-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
     });
   }
 
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        updateReels();
-        ticking = false;
-      });
-      ticking = true;
+  function setMenuOpen(open) {
+    nav.classList.toggle('is-open', open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (pageBtn) pageBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (dropdown) dropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  if (menuBtn) menuBtn.addEventListener('click', () => setMenuOpen(!nav.classList.contains('is-open')));
+  if (pageBtn) pageBtn.addEventListener('click', () => setMenuOpen(!nav.classList.contains('is-open')));
+
+  nav.querySelectorAll('.fn-close-on-click').forEach(el => {
+    el.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('is-open') && !nav.contains(e.target)) {
+      setMenuOpen(false);
     }
-  }, { passive: true });
-  window.addEventListener('resize', updateReels, { passive: true });
-  updateReels();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenuOpen(false);
+  });
+
+  function updatePuneTime() {
+    if (!timeEl) return;
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const ist = new Date(utc + 5.5 * 3600000);
+    const pad = (n) => String(n).padStart(2, '0');
+    timeEl.textContent = `PUNE ${pad(ist.getHours())}:${pad(ist.getMinutes())}`;
+  }
+  updatePuneTime();
+  setInterval(updatePuneTime, 15000);
 }
+
+initFolioirNavbar();
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initWorkCreativeHero);

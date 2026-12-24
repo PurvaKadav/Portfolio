@@ -21,287 +21,104 @@
   <div class="cursor-dot" id="cursor-dot"></div>
 
   <div class="noise"></div>
-  <header class="nav">
-    <a class="brand" href="index.html" aria-label="Purva Kadav home"><img src="assets/logo.png" alt="Purva Kadav Logo"
-        class="nav-logo" /></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="about.html" class="nav-item" data-text="About">About</a>
-      <a href="work.html" class="nav-item active" data-text="Work">Work</a>
-      <a href="assets/Purva_Kadav_Resume.pdf" class="nav-item" data-text="Resume" target="_blank" rel="noopener">Resume</a>
-      <div class="nav-eyes" aria-hidden="true">
-        <div class="eye">
-          <div class="pupil"></div>
-        </div>
-        <div class="eye">
-          <div class="pupil"></div>
-        </div>
+  <header class="fn-nav" id="fnNav" data-page="WORK">
+    <div class="fn-bar">
+      <a class="fn-box fn-brand" href="index.html" aria-label="Purva Kadav home">
+        <img src="assets/logo.png" alt="Purva Kadav Logo" class="fn-logo" />
+        <span>Purva Kadav</span>
+      </a>
+      <button type="button" class="fn-box fn-page-btn" id="fnPageBtn" aria-expanded="false" aria-controls="fnDropdown">
+        <span id="fnPageLabel">WORK</span>
+      </button>
+      <div class="fn-box fn-controls">
+        <button type="button" class="fn-icon-btn" id="fnThemeBtn" aria-label="Toggle Light or Dark navbar theme" title="Toggle Light / Dark theme">
+          <span id="fnThemeIcon">☾</span>
+        </button>
+        <button type="button" class="fn-icon-btn fn-menu-btn" id="fnMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="fnDropdown">
+          <span class="fn-burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
-      <a href="#contact" class="nav-item nav-item--cta" data-text="Contact">Contact <span>↗</span></a>
-    </nav>
+    </div>
+
+    <div class="fn-dropdown" id="fnDropdown" aria-hidden="true">
+      <div class="fn-drop-top">
+        <div class="fn-avail"><span class="fn-spinner" aria-hidden="true"></span>OPEN TO INTERNSHIPS &amp; COLLABORATIONS</div>
+        <a href="mailto:purvakadav4@gmail.com" class="fn-drop-cta">SCHEDULE A CALL</a>
+      </div>
+      <nav class="fn-drop-links" aria-label="Main navigation">
+        <a href="index.html" class="fn-drop-link">HOME</a>
+        <a href="about.html" class="fn-drop-link">ABOUT</a>
+        <a href="work.html" class="fn-drop-link is-current">WORK <sup>12</sup></a>
+        <a href="assets/Purva_Kadav_Resume.pdf" class="fn-drop-link" target="_blank" rel="noopener">RESUME</a>
+        <a href="#contact" class="fn-drop-link fn-close-on-click">CONTACT</a>
+      </nav>
+      <div class="fn-drop-bottom">
+        <div class="fn-drop-socials-row">
+          <div class="fn-drop-socials">
+            <a href="https://www.linkedin.com/in/purva-kadav/" target="_blank" rel="noopener">LINKEDIN</a>
+            <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener">BEHANCE</a>
+            <a href="https://github.com/purvakadav" target="_blank" rel="noopener">GITHUB</a>
+            <a href="https://substack.com/@purvakadav" target="_blank" rel="noopener">SUBSTACK</a>
+          </div>
+          <div class="fn-drop-time" id="fnPuneTime">PUNE 00:00</div>
+        </div>
+        <a href="mailto:purvakadav4@gmail.com" class="fn-drop-email">purvakadav4@gmail.com</a>
+      </div>
+    </div>
   </header>
 
   <main class="page-main editorial-work-page">
-    <!-- ═══ YOUR CREATIVE-STYLE ANIMATED "MY WORK" HERO ═══ -->
-    <section class="work-creative-hero" id="workCreativeHero" aria-label="My Work Showcase Hero">
-      <div class="wc-grid-lines" aria-hidden="true"></div>
-
-      <div class="wc-top-meta">
-        <p class="wc-top-blurb">
-          <strong>Selected work —</strong> thoughtful digital products, research-led case studies &amp; visual systems built with care.
-        </p>
-      </div>
-
-      <div class="wc-stage">
-        <!-- Falling / Floating Colorful Project Pills (Non-homepage projects) -->
-        <a href="#cat-product" class="wc-pill wc-pill--lime" data-cursor="view">
-          <span class="wc-pill-dot"></span>
-          <span>PMPL Bus</span>
-        </a>
-
-        <a href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank"
-          rel="noopener noreferrer" class="wc-pill wc-pill--lavender" data-cursor="open">
-          <span class="wc-pill-dot"></span>
-          <span>Fintech</span>
-        </a>
-
-        <a href="#cat-ai" class="wc-pill wc-pill--sky" data-cursor="view">
-          <span class="wc-pill-dot"></span>
-          <span>Nestly</span>
-        </a>
-
-        <a href="#cat-visual" class="wc-pill wc-pill--terracotta" data-cursor="view">
-          <span class="wc-pill-dot"></span>
-          <span>Cryptography</span>
-        </a>
-
-        <a href="#cat-visual" class="wc-pill wc-pill--butter" data-cursor="view">
-          <span class="wc-pill-dot"></span>
-          <span>Tiny Tots</span>
-        </a>
-
-        <!-- Oversized Staggered Wave Typography -->
-        <h1 class="wc-display-title" aria-label="My Work">
-          <span class="wc-word">
-            <span class="wc-letter wc-l1">M</span>
-            <span class="wc-letter wc-l2">Y</span>
-          </span>
-          <span class="wc-word-space" aria-hidden="true"></span>
-          <span class="wc-word">
-            <span class="wc-letter wc-l3">W</span>
-            <span class="wc-letter wc-l4">O</span>
-            <span class="wc-letter wc-l5">R</span>
-            <span class="wc-letter wc-l6">K</span>
-          </span>
-        </h1>
-      </div>
-
-      <!-- Bottom Floating Pill Navigation Bar -->
-      <div class="wc-bottom-bar" role="navigation" aria-label="Quick work categories">
-        <button type="button" class="wc-bar-btn is-active" data-scroll-target="workArchive">ALL</button>
-        <button type="button" class="wc-bar-btn" data-scroll-target="cat-product">PRODUCT</button>
-        <button type="button" class="wc-bar-btn" data-scroll-target="cat-research">RESEARCH</button>
-        <button type="button" class="wc-bar-btn" data-scroll-target="cat-ai">AI &amp; TECH</button>
-        <button type="button" class="wc-bar-btn" data-scroll-target="cat-visual">VISUAL</button>
-      </div>
-    </section>
-
-    <!-- ═══ SCROLL-DRIVEN HORIZONTAL CATEGORY SHOWCASE (All Behance Projects Excluding Homepage) ═══ -->
-    <section class="work-reel-categories" id="workArchive" aria-label="Work Categories">
-
-      <!-- Category 1: Product & Mobility -->
-      <div class="work-reel-stage" id="cat-product">
-        <div class="work-reel-sticky">
-          <div class="wc-grid-lines" aria-hidden="true"></div>
-          <div class="work-reel-header">
-            <h2 class="work-reel-title">Product &amp;<br />Mobility<sup>®</sup></h2>
-            <p class="work-reel-desc">End-to-end digital products, transit flows, and everyday service tools designed for clarity and speed.</p>
-          </div>
-          <div class="work-reel-viewport">
-            <div class="work-reel-track">
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_01_pmpl.png" alt="PMPL Bus Navigator" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>PMPL Bus Navigator</h3>
-                  <span>Public transit navigation &amp; ticketing UX</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/moovit.png" alt="Moovit" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Moovit</h3>
-                  <span>Urban commute companion &amp; live route clarity</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="open">
-                <div class="work-reel-media">
-                  <img src="assets/fintech.png" alt="Fintech" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Fintech</h3>
-                  <span>Mindful spending, saving &amp; financial trust</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/belan.png" alt="Belan" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Belan</h3>
-                  <span>Food-tech &amp; home kitchen product exploration</span>
-                </div>
-              </a>
-            </div>
+    <!-- ═══ FOLIOIR STYLE WORK INDEX (12 Projects) ═══ -->
+    <section class="work-folioir" id="workFolioir" aria-label="Selected Work Index">
+      <div class="wf-container">
+        <!-- Top Header Row -->
+        <div class="wf-header">
+          <h1 class="wf-heading">WORK</h1>
+          <div class="wf-header-right">
+            <p class="wf-lead">UX/UI case studies, systems research, product and visual work, crafted in Pune.</p>
+            <button type="button" class="wf-theme-btn" id="wfThemeToggle" aria-label="Toggle Light or Dark mode" title="Toggle Light / Dark mode">
+              <span class="wf-theme-icon" id="wfThemeIcon">☾</span>
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- Category 2: Research & Systems -->
-      <div class="work-reel-stage" id="cat-research">
-        <div class="work-reel-sticky">
-          <div class="wc-grid-lines" aria-hidden="true"></div>
-          <div class="work-reel-header">
-            <h2 class="work-reel-title">Research &amp;<br />Systems<sup>®</sup></h2>
-            <p class="work-reel-desc">Systems thinking, emotional UX audits, and public-service research turning friction into trust.</p>
-          </div>
-          <div class="work-reel-viewport">
-            <div class="work-reel-track">
-              <a href="https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="open">
-                <div class="work-reel-media">
-                  <img src="assets/strip_03_public_service.png" alt="Reframing Public Service Access" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Reframing Public Service Access</h3>
-                  <span>Clearer, faster &amp; inclusive civic journeys</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="open">
-                <div class="work-reel-media">
-                  <img src="assets/strip_04_compliance.png" alt="Beyond ID Cards" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Beyond ID Cards</h3>
-                  <span>Frictionless campus access &amp; compliance UX</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_02_cyber_fraud.png" alt="Cyber Fraud / Systems" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Cyber Fraud / Systems</h3>
-                  <span>Mapping digital trust &amp; scam-prevention systems</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_03_notion_audit.png" alt="If Notion Was a Person" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Notion Emotional Audit</h3>
-                  <span>If Notion Was a Person — emotional UX study</span>
-                </div>
-              </a>
-            </div>
+        <!-- Count + Filter Bar -->
+        <div class="wf-bar">
+          <div class="wf-count-label" id="wfCountLabel">12 PROJECTS</div>
+          <div class="wf-filters" id="wfFilters" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="wf-filter-btn is-active" data-filter="all">ALL <span id="wfCntAll">12</span></button>
+            <button type="button" class="wf-filter-btn" data-filter="PRODUCT">PRODUCT <span id="wfCntProduct">7</span></button>
+            <button type="button" class="wf-filter-btn" data-filter="RESEARCH">RESEARCH <span id="wfCntResearch">5</span></button>
+            <button type="button" class="wf-filter-btn" data-filter="VISUAL">VISUAL <span id="wfCntVisual">4</span></button>
           </div>
         </div>
-      </div>
 
-      <!-- Category 3: AI & Emerging Tech -->
-      <div class="work-reel-stage work-reel-stage--compact" id="cat-ai">
-        <div class="work-reel-sticky">
-          <div class="wc-grid-lines" aria-hidden="true"></div>
-          <div class="work-reel-header">
-            <h2 class="work-reel-title">AI &amp;<br />Emerging Tech<sup>®</sup></h2>
-            <p class="work-reel-desc">Human-centered AI interfaces, intelligent assistants, and future-facing interaction models.</p>
-          </div>
-          <div class="work-reel-viewport">
-            <div class="work-reel-track">
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_04_nestly.png" alt="Nestly" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Nestly</h3>
-                  <span>Smart living &amp; connected home experience</span>
-                </div>
+        <!-- Split Index List (Left) + Sticky Preview (Right) -->
+        <div class="wf-grid">
+          <div class="wf-list" id="wfList"></div>
+
+          <aside class="wf-preview-col">
+            <div class="wf-preview-sticky">
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
+                class="wf-preview-media" id="wfPreviewMedia" data-cursor="view">
+                <img src="assets/cover_01_pmpl.jpg" alt="PMPL Bus Navigator" id="wfPreviewImg" />
               </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_05_future_of_ai.png" alt="Designing the Future of AI" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Designing the Future of AI</h3>
-                  <span>Human + robotics collaboration &amp; AI patterns</span>
-                </div>
-              </a>
+              <h2 class="wf-preview-title" id="wfPreviewDesc">Public transit navigation · UX/UI</h2>
+              <div class="wf-preview-meta">
+                <span id="wfPreviewCat">Product</span>
+                <span id="wfPreviewYear">2025</span>
+              </div>
+              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
+                class="wf-view-link" id="wfPreviewLink" data-cursor="open">VIEW PROJECT</a>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
-
-      <!-- Category 4: Visual & Craft -->
-      <div class="work-reel-stage" id="cat-visual">
-        <div class="work-reel-sticky">
-          <div class="wc-grid-lines" aria-hidden="true"></div>
-          <div class="work-reel-header">
-            <h2 class="work-reel-title">Visual &amp;<br />Storytelling<sup>®</sup></h2>
-            <p class="work-reel-desc">Editorial typography, visual systems, playful experiences, and tactile brand worlds.</p>
-          </div>
-          <div class="work-reel-viewport">
-            <div class="work-reel-track">
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_06_cryptography.jpg" alt="Cryptography" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Cryptography</h3>
-                  <span>Visualizing secret communication &amp; ciphers</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_07_innovision.png" alt="Innovision" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Innovision</h3>
-                  <span>Creative direction &amp; visual identity showcase</span>
-                </div>
-              </a>
-              <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer" class="work-reel-card" data-cursor="view">
-                <div class="work-reel-media">
-                  <img src="assets/cover_08_tiny_tots.png" alt="Tiny Tots" loading="lazy" />
-                </div>
-                <div class="work-reel-meta">
-                  <h3>Tiny Tots</h3>
-                  <span>Playful learning &amp; child-friendly product UI</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </section>
   </main>
 
   <footer id="contact" class="redesigned-footer">
     <div class="footer-container">
-      <!-- Section Tag & Availability Indicator -->
-      <div class="footer-header-row">
-        <div class="footer-availability">
-          <span class="status status--green"></span>
-          <span>OPEN TO INTERNSHIPS + COLLABORATIONS</span>
-        </div>
-      </div>
-
       <!-- Top Question Heading -->
       <div class="footer-heading-wrap">
         <h2 class="footer-heading">

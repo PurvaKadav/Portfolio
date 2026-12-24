@@ -76,58 +76,55 @@
       </div>
     </div>
 
-    <!-- Sony Camera with Video Playing Inside LCD Screen (Purva left · Kadav right) -->
-    <div class="onboarding-sony-stage" id="onboardingCameraWrap" aria-hidden="true">
-      <div class="ob-sony-row">
-        <span class="ob-side-name ob-side-name--left">Purva</span>
-
-        <div class="ob-sony-frame">
-          <img src="assets/purva_sony_camera_nostrap.png" alt="" class="ob-sony-img" />
-          <div class="ob-sony-screen">
-            <video id="portalGlimpseVideo" src="assets/intro_glimpse.mp4" muted playsinline preload="auto"></video>
-          </div>
-        </div>
-
-        <div class="ob-side-right">
-          <em class="ob-side-name ob-side-name--right">Kadav</em>
-          <div class="ob-sony-loader">
-            <div class="ob-sony-track">
-              <div class="ob-sony-fill" id="portalProgressFill"></div>
-            </div>
-            <span class="ob-sony-pct" id="portalPercent">0%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Skip / Fast Enter Action -->
     <button class="onboarding-skip-btn" id="skipOnboarding">ENTER PORTFOLIO ↗</button>
   </div>
 
   <div class="noise"></div>
-  <header class="nav">
-    <a class="brand" href="#top" aria-label="Purva Kadav home">
-      <img src="assets/logo.png" alt="Purva Kadav Logo" class="nav-logo" />
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="about.html" class="nav-item" data-text="About">About</a>
-      <a href="work.html" class="nav-item" data-text="Work">Work</a>
-      <a href="assets/Purva_Kadav_Resume.pdf" class="nav-item" data-text="Resume" target="_blank"
-        rel="noopener">Resume</a>
-      <div class="nav-eyes">
-        <div class="eye">
-          <div class="pupil"></div>
-        </div>
-        <div class="eye">
-          <div class="pupil"></div>
-        </div>
+  <header class="fn-nav" id="fnNav" data-page="HOME">
+    <div class="fn-bar">
+      <a class="fn-box fn-brand" href="#top" aria-label="Purva Kadav home">
+        <img src="assets/logo.png" alt="Purva Kadav Logo" class="fn-logo" />
+        <span>Purva Kadav</span>
+      </a>
+      <button type="button" class="fn-box fn-page-btn" id="fnPageBtn" aria-expanded="false" aria-controls="fnDropdown">
+        <span id="fnPageLabel">HOME</span>
+      </button>
+      <div class="fn-box fn-controls">
+        <button type="button" class="fn-icon-btn" id="fnThemeBtn" aria-label="Toggle Light or Dark navbar theme" title="Toggle Light / Dark theme">
+          <span id="fnThemeIcon">☾</span>
+        </button>
+        <button type="button" class="fn-icon-btn fn-menu-btn" id="fnMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="fnDropdown">
+          <span class="fn-burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
-      <a href="#contact" class="nav-item nav-item--cta" data-text="Contact">Contact <span>↗</span></a>
-    </nav>
+    </div>
+
+    <div class="fn-dropdown" id="fnDropdown" aria-hidden="true">
+      <div class="fn-drop-top">
+        <div class="fn-avail"><span class="fn-spinner" aria-hidden="true"></span>OPEN TO INTERNSHIPS &amp; COLLABORATIONS</div>
+        <a href="mailto:purvakadav4@gmail.com" class="fn-drop-cta">SCHEDULE A CALL</a>
+      </div>
+      <nav class="fn-drop-links" aria-label="Main navigation">
+        <a href="index.html" class="fn-drop-link is-current">HOME</a>
+        <a href="about.html" class="fn-drop-link">ABOUT</a>
+        <a href="work.html" class="fn-drop-link">WORK <sup>12</sup></a>
+        <a href="assets/Purva_Kadav_Resume.pdf" class="fn-drop-link" target="_blank" rel="noopener">RESUME</a>
+        <a href="#contact" class="fn-drop-link fn-close-on-click">CONTACT</a>
+      </nav>
+      <div class="fn-drop-bottom">
+        <div class="fn-drop-socials-row">
+          <div class="fn-drop-socials">
+            <a href="https://www.linkedin.com/in/purva-kadav/" target="_blank" rel="noopener">LINKEDIN</a>
+            <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener">BEHANCE</a>
+            <a href="https://github.com/purvakadav" target="_blank" rel="noopener">GITHUB</a>
+            <a href="https://substack.com/@purvakadav" target="_blank" rel="noopener">SUBSTACK</a>
+          </div>
+          <div class="fn-drop-time" id="fnPuneTime">PUNE 00:00</div>
+        </div>
+        <a href="mailto:purvakadav4@gmail.com" class="fn-drop-email">purvakadav4@gmail.com</a>
+      </div>
+    </div>
   </header>
 
   <main id="top">
@@ -137,8 +134,10 @@
         <div class="hero-text">
           <p class="hello"><span class="hover-text-line">Hello, I'm</span></p>
           <h1>
-            <span class="hover-text-line"><span class="hero-char">P</span><span class="hero-char">u</span><span class="hero-char">r</span><span class="hero-char">v</span><span class="hero-char">a</span></span><br />
-            <em class="hover-text-line"><span class="hero-char">K</span><span class="hero-char">a</span><span class="hero-char">d</span><span class="hero-char">a</span><span class="hero-char">v</span></em>
+            <span class="hover-text-line"><span class="hero-char">P</span><span class="hero-char">u</span><span
+                class="hero-char">r</span><span class="hero-char">v</span><span class="hero-char">a</span></span><br />
+            <em class="hover-text-line"><span class="hero-char">K</span><span class="hero-char">a</span><span
+                class="hero-char">d</span><span class="hero-char">a</span><span class="hero-char">v</span></em>
           </h1>
           <div class="hero-bottom">
             <p class="hero-description">Third-year UI/UX student designing thoughtful digital products through research,
@@ -175,7 +174,7 @@
           <a href="https://www.behance.net/gallery/252331817/PlantBud-A-Thoughtful-Plant-Care-Companion" target="_blank"
             rel="noopener" class="featured-card-link">
             <div class="featured-art">
-              <img src="assets/plantbud_cover.png" alt="PlantBud mobile plant-care app" loading="lazy" />
+              <img src="assets/plantbud_cover.jpg" alt="PlantBud mobile plant-care app" loading="lazy" />
               <div class="art-hover-overlay">
                 <div class="art-hover-circle">
                   <span>VIEW<br>CASE STUDY</span>
@@ -490,7 +489,7 @@
 
           <!-- 01: FleetLens (Expanded by default) -->
           <div class="exp-accordion-card is-expanded" role="button" tabindex="0" aria-expanded="true">
-            <img src="assets/fleetlens.png" alt="FleetLens — From Fleet Data to Trusted Decisions" loading="lazy" />
+            <img src="assets/fleetlens.jpg" alt="FleetLens — From Fleet Data to Trusted Decisions" loading="lazy" />
             <div class="exp-acc-scrim" aria-hidden="true"></div>
             <div class="exp-acc-overlay">
               <span class="exp-acc-num">01</span>
@@ -538,7 +537,7 @@
 
           <!-- 04: PosturX -->
           <div class="exp-accordion-card" role="button" tabindex="0" aria-expanded="false">
-            <img src="assets/cover_09_posturx.png" alt="PosturX" loading="lazy" />
+            <img src="assets/cover_09_posturx.jpg" alt="PosturX" loading="lazy" />
             <div class="exp-acc-scrim" aria-hidden="true"></div>
             <div class="exp-acc-overlay">
               <span class="exp-acc-num">04</span>
@@ -558,10 +557,14 @@
 
     <section class="current" id="now">
       <div class="current-image-wrap camera-dispenser-wrap">
-        <div class="sony-camera-device" tabindex="0">
-          <img src="assets/purva_sony_camera.png" alt="Purva Kadav - Retro Sony Compact Digital Camera"
+        <div class="sony-camera-device" id="sonyCameraDevice" tabindex="0">
+          <img src="assets/purva_sony_camera.png" alt="Purva Kadav - Retro Compact Digital Camera"
             class="sony-camera-photo" />
+          <div class="sony-screen-video-wrap" aria-hidden="true">
+            <video id="aboutCameraVideo" src="assets/intro_glimpse.mp4" muted playsinline loop preload="auto"></video>
+          </div>
         </div>
+        <p class="sony-camera-hint">Hover on the cam to know more</p>
       </div>
       <div class="current-copy">
         <p class="current-kicker reveal-text">THE PERSON BEHIND THE SCREENS</p>
@@ -624,7 +627,7 @@
         <article class="paper-slip slip-02" data-index="2" tabindex="0">
           <div class="slip-content-wrap">
             <div class="slip-col-date">
-              <span class="slip-date">AUG 2026 — PRESENT</span>
+              <span class="slip-date">AUG 2026 — DEC 2026</span>
             </div>
 
             <div class="slip-col-title">
@@ -677,6 +680,37 @@
               <div class="slip-img-container">
                 <img src="assets/iris_logo_circle.png" alt="IRIS / INNOVISION" class="slip-right-photo"
                   loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Sheet 04: UX DESIGNER (REURJA) ─── -->
+        <article class="paper-slip slip-04" data-index="4" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">DEC 2026 · 1 MO</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">UX Designer</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">REURJA · SUSTAINABILITY SOLUTIONS</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Working on real-world UX design challenges, contributing to website experience improvements and creating
+                intuitive, user-centred digital experiences.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/reurja_logo_circle.png" alt="ReUrja - Sustainability Solutions"
+                  class="slip-right-photo" loading="lazy" />
               </div>
             </div>
           </div>
@@ -758,14 +792,6 @@
 
   <footer id="contact" class="redesigned-footer">
     <div class="footer-container">
-      <!-- Section Tag & Availability Indicator -->
-      <div class="footer-header-row">
-        <div class="footer-availability">
-          <span class="status status--green"></span>
-          <span>OPEN TO INTERNSHIPS + COLLABORATIONS</span>
-        </div>
-      </div>
-
       <!-- Top Question Heading -->
       <div class="footer-heading-wrap">
         <h2 class="footer-heading">

@@ -21,27 +21,50 @@
   <div class="cursor-dot" id="cursor-dot"></div>
 
   <div class="noise"></div>
-  <header class="nav">
-    <a class="brand" href="index.html" aria-label="Purva Kadav home"><img src="assets/logo.png" alt="Purva Kadav Logo"
-        class="nav-logo" /></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="about.html" class="nav-item active" data-text="About">About</a>
-      <a href="work.html" class="nav-item" data-text="Work">Work</a>
-      <a href="assets/Purva_Kadav_Resume.pdf" class="nav-item" data-text="Resume" target="_blank" rel="noopener">Resume</a>
-      <div class="nav-eyes" aria-hidden="true">
-        <div class="eye">
-          <div class="pupil"></div>
-        </div>
-        <div class="eye">
-          <div class="pupil"></div>
-        </div>
+  <header class="fn-nav" id="fnNav" data-page="ABOUT">
+    <div class="fn-bar">
+      <a class="fn-box fn-brand" href="index.html" aria-label="Purva Kadav home">
+        <img src="assets/logo.png" alt="Purva Kadav Logo" class="fn-logo" />
+        <span>Purva Kadav</span>
+      </a>
+      <button type="button" class="fn-box fn-page-btn" id="fnPageBtn" aria-expanded="false" aria-controls="fnDropdown">
+        <span id="fnPageLabel">ABOUT</span>
+      </button>
+      <div class="fn-box fn-controls">
+        <button type="button" class="fn-icon-btn" id="fnThemeBtn" aria-label="Toggle Light or Dark navbar theme" title="Toggle Light / Dark theme">
+          <span id="fnThemeIcon">☾</span>
+        </button>
+        <button type="button" class="fn-icon-btn fn-menu-btn" id="fnMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="fnDropdown">
+          <span class="fn-burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
-      <a href="#contact" class="nav-item nav-item--cta" data-text="Contact">Contact <span>↗</span></a>
-    </nav>
+    </div>
+
+    <div class="fn-dropdown" id="fnDropdown" aria-hidden="true">
+      <div class="fn-drop-top">
+        <div class="fn-avail"><span class="fn-spinner" aria-hidden="true"></span>OPEN TO INTERNSHIPS &amp; COLLABORATIONS</div>
+        <a href="mailto:purvakadav4@gmail.com" class="fn-drop-cta">SCHEDULE A CALL</a>
+      </div>
+      <nav class="fn-drop-links" aria-label="Main navigation">
+        <a href="index.html" class="fn-drop-link">HOME</a>
+        <a href="about.html" class="fn-drop-link is-current">ABOUT</a>
+        <a href="work.html" class="fn-drop-link">WORK <sup>12</sup></a>
+        <a href="assets/Purva_Kadav_Resume.pdf" class="fn-drop-link" target="_blank" rel="noopener">RESUME</a>
+        <a href="#contact" class="fn-drop-link fn-close-on-click">CONTACT</a>
+      </nav>
+      <div class="fn-drop-bottom">
+        <div class="fn-drop-socials-row">
+          <div class="fn-drop-socials">
+            <a href="https://www.linkedin.com/in/purva-kadav/" target="_blank" rel="noopener">LINKEDIN</a>
+            <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener">BEHANCE</a>
+            <a href="https://github.com/purvakadav" target="_blank" rel="noopener">GITHUB</a>
+            <a href="https://substack.com/@purvakadav" target="_blank" rel="noopener">SUBSTACK</a>
+          </div>
+          <div class="fn-drop-time" id="fnPuneTime">PUNE 00:00</div>
+        </div>
+        <a href="mailto:purvakadav4@gmail.com" class="fn-drop-email">purvakadav4@gmail.com</a>
+      </div>
+    </div>
   </header>
   <main class="page-main">
     <!-- First Impression Editorial Poster (Reference Design) -->
@@ -111,12 +134,6 @@
       </div>
 
       <div class="poster-title-bottom" aria-hidden="true"><em>PURVA?</em></div>
-
-      <div class="poster-bottom-bar">
-        <span>PURVAKADAV.DESIGN</span>
-        <a href="assets/Purva_Kadav_Resume.pdf" target="_blank" rel="noopener" download="Purva_Kadav_Resume.pdf" class="resume-bar-link">DOWNLOAD RESUME ↗</a>
-        <span>OPEN FOR INTERNSHIPS · 2026</span>
-      </div>
     </section>
 
     <!-- ─── Compact Editorial Personal Interlude ("A Little More Than Design") ─── -->
@@ -226,7 +243,7 @@
         <article class="paper-slip slip-02" data-index="2" tabindex="0">
           <div class="slip-content-wrap">
             <div class="slip-col-date">
-              <span class="slip-date">AUG 2026 — PRESENT</span>
+              <span class="slip-date">AUG 2026 — DEC 2026</span>
             </div>
 
             <div class="slip-col-title">
@@ -279,6 +296,37 @@
               <div class="slip-img-container">
                 <img src="assets/iris_logo_circle.png" alt="IRIS / INNOVISION" class="slip-right-photo"
                   loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─── Sheet 04: UX DESIGNER (REURJA) ─── -->
+        <article class="paper-slip slip-04" data-index="4" tabindex="0">
+          <div class="slip-content-wrap">
+            <div class="slip-col-date">
+              <span class="slip-date">DEC 2026 · 1 MO</span>
+            </div>
+
+            <div class="slip-col-title">
+              <h3 class="slip-role-serif">UX Designer</h3>
+            </div>
+
+            <div class="slip-col-org">
+              <span class="slip-org-tag">REURJA · SUSTAINABILITY SOLUTIONS</span>
+            </div>
+
+            <div class="slip-col-desc">
+              <p class="slip-desc-text">
+                Working on real-world UX design challenges, contributing to website experience improvements and creating
+                intuitive, user-centred digital experiences.
+              </p>
+            </div>
+
+            <div class="slip-col-img">
+              <div class="slip-img-container">
+                <img src="assets/reurja_logo_circle.png" alt="ReUrja - Sustainability Solutions"
+                  class="slip-right-photo" loading="lazy" />
               </div>
             </div>
           </div>
@@ -350,8 +398,8 @@
             <div class="folder-expanded-content">
               <span class="edu-year">— 2022</span>
               <h3 class="edu-institution">PAWAR PUBLIC SCHOOL</h3>
-              <p class="edu-qualification">Secondary School</p>
-              <p class="edu-description">Pune, India</p>
+              <p class="edu-qualification">Secondary School · ICSE</p>
+              <p class="edu-description">95% · Grade 10 (ICSE)<br />Pune, India</p>
             </div>
           </div>
         </article>
@@ -438,14 +486,6 @@
 
   <footer id="contact" class="redesigned-footer">
     <div class="footer-container">
-      <!-- Section Tag & Availability Indicator -->
-      <div class="footer-header-row">
-        <div class="footer-availability">
-          <span class="status status--green"></span>
-          <span>OPEN TO INTERNSHIPS + COLLABORATIONS</span>
-        </div>
-      </div>
-
       <!-- Top Question Heading -->
       <div class="footer-heading-wrap">
         <h2 class="footer-heading">
