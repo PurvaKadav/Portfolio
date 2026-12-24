@@ -823,8 +823,7 @@ function initWorkCreativeHero() {
   });
 
   function syncPreviewWithScroll() {
-    if (isHoveringList) return;
-    const focusY = window.innerHeight * 0.36;
+    const focusY = window.innerHeight * 0.38;
     let bestIdx = -1;
     let bestDist = Infinity;
     rows.forEach((row, idx) => {
@@ -837,7 +836,10 @@ function initWorkCreativeHero() {
         bestIdx = idx;
       }
     });
-    if (bestIdx !== -1) setActiveProject(bestIdx);
+    if (bestIdx !== -1) {
+      listEl.classList.add('has-hover');
+      setActiveProject(bestIdx);
+    }
   }
 
   window.addEventListener('scroll', syncPreviewWithScroll, { passive: true });
