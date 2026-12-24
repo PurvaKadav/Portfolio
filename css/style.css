@@ -406,8 +406,18 @@ body.cursor-label .cursor-dot {
 }
 
 @media (max-width: 540px) {
+  .fn-nav {
+    width: calc(100vw - 16px);
+    top: 10px;
+  }
+  .fn-bar { height: 46px; }
   .fn-brand span { display: none; }
-  .fn-brand { padding: 0 12px; }
+  .fn-brand { padding: 0 11px; }
+  .fn-page-btn { padding: 0 10px; gap: 6px; font-size: 10.5px; }
+  .fn-eyes .eye { width: 17px; height: 17px; }
+  .fn-eyes .pupil { width: 6px; height: 6px; left: 4px; top: 4px; }
+  .fn-controls { padding: 0 4px; }
+  .fn-dropdown { max-height: calc(100dvh - 76px); overflow-y: auto; }
   .fn-drop-top { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 .nav.scrolled {
