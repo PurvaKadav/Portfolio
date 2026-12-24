@@ -341,16 +341,18 @@ if (mosaicTiles.length > 0) {
   });
 }
 
-/* ─── Footer Signature Scroll Reveal Animation ─── */
+/* ─── Footer Signature Scroll Reveal Animation (Replays on Enter) ─── */
 const footerSig = document.getElementById('footerSignatureWrap');
 if (footerSig) {
   const sigObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         footerSig.classList.add('is-visible');
+      } else {
+        footerSig.classList.remove('is-visible');
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
 
   sigObserver.observe(footerSig);
 }
@@ -606,7 +608,7 @@ function initAboutCameraVideo() {
   const startVideo = () => {
     video.currentTime = 0;
     video.playbackRate = 1.8;
-    video.play().catch(() => {});
+    video.play().catch(() => { });
   };
   const stopVideo = () => {
     video.pause();
@@ -739,18 +741,17 @@ function initWorkCreativeHero() {
   if (!section || !listEl) return;
 
   const projects = [
-    { title: 'PMPL Bus Navigator', category: 'PRODUCT', year: '2025', desc: 'Public transit navigation & live arrival clarity', img: 'assets/cover_01_pmpl.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Cyber Fraud', category: 'RESEARCH', year: '2025', desc: 'Systems thinking study on digital trust & scams', img: 'assets/cover_02_cyber_fraud.png', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Notion Emotional Audit', category: 'RESEARCH', year: '2025', desc: 'If Notion Was a Person — emotional UX study', img: 'assets/cover_03_notion_audit.png', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Nestly', category: 'PRODUCT', year: '2025', desc: 'Sustainable home decor & artisan commerce', img: 'assets/cover_04_nestly.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Robotics + AI', category: 'RESEARCH', year: '2025', desc: 'Human & robotics collaboration interaction study', img: 'assets/cover_05_future_of_ai.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Cryptography', category: 'VISUAL', year: '2024', desc: 'Visualizing secret communication & ciphers', img: 'assets/cover_06_cryptography.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Innovision', category: 'VISUAL', year: '2025', desc: 'Creative direction & editorial identity', img: 'assets/cover_07_innovision.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Fintech', category: 'PRODUCT', year: '2026', desc: 'Travel insurance website redesign case study', img: 'assets/fintech.jpg', url: 'https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign' },
-    { title: 'Moovit', category: 'PRODUCT', year: '2025', desc: 'Urban commute & multi-modal route clarity', img: 'assets/moovit.jpg', url: 'https://www.behance.net/5c5c5eb4' },
     { title: 'Belan', category: 'PRODUCT', year: '2025', desc: 'Smart roti vending & home kitchen product', img: 'assets/belan.png', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Fintech', category: 'PRODUCT', year: '2026', desc: 'Travel insurance website redesign case study', img: 'assets/fintech.jpg', url: 'https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign' },
+    { title: 'Nestly', category: 'PRODUCT', year: '2025', desc: 'Sustainable home decor & artisan commerce', img: 'assets/cover_04_nestly.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Cryptography', category: 'VISUAL', year: '2024', desc: 'Visualizing secret communication & ciphers', img: 'assets/cover_06_cryptography.jpg', url: 'https://www.behance.net/5c5c5eb4' },
     { title: 'Public Service Access', category: 'RESEARCH', year: '2025', desc: 'Reframing civic service touchpoints in India', img: 'assets/strip_03_public_service.png', url: 'https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India' },
-    { title: 'Beyond ID Cards', category: 'RESEARCH', year: '2025', desc: 'Designing for compliance & campus identity', img: 'assets/strip_04_compliance.png', url: 'https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access' }
+    { title: 'Beyond ID Cards', category: 'RESEARCH', year: '2025', desc: 'Designing for compliance & campus identity', img: 'assets/strip_04_compliance.png', url: 'https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access' },
+    { title: 'Robotics + AI', category: 'RESEARCH', year: '2025', desc: 'Human & robotics collaboration interaction study', img: 'assets/cover_05_future_of_ai.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Notion Audit', category: 'RESEARCH', year: '2025', desc: 'If Notion Was a Person — emotional UX study', img: 'assets/cover_03_notion_audit.png', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Cyber Fraud', category: 'RESEARCH', year: '2025', desc: 'Systems thinking study on digital trust & scams', img: 'assets/cover_02_cyber_fraud.png', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'PMPL Bus Navigator', category: 'PRODUCT', year: '2025', desc: 'Public transit navigation & live arrival clarity', img: 'assets/cover_01_pmpl.jpg', url: 'https://www.behance.net/5c5c5eb4' },
+    { title: 'Innovision', category: 'VISUAL', year: '2025', desc: 'Creative direction & editorial identity', img: 'assets/cover_07_innovision.jpg', url: 'https://www.behance.net/5c5c5eb4' }
   ];
 
   const countLabel = document.getElementById('wfCountLabel');
@@ -848,7 +849,7 @@ function initWorkCreativeHero() {
       const fnIcon = document.getElementById('fnThemeIcon');
       if (fnNav) fnNav.classList.toggle('is-dark', isDark);
       if (fnIcon) fnIcon.textContent = isDark ? '☀' : '☾';
-      try { localStorage.setItem('pk-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      try { localStorage.setItem('pk-theme', isDark ? 'dark' : 'light'); } catch (e) { }
     });
   }
 }
@@ -874,23 +875,62 @@ function initFolioirNavbar() {
     if (wfIcon) wfIcon.textContent = isDark ? '☀' : '☾';
   }
 
+  function isSectionBehindNavDark() {
+    const x = Math.round(window.innerWidth / 2);
+    const y = 40;
+    const els = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+    for (const el of els) {
+      if (nav.contains(el)) continue;
+      const hero = el.closest('section.hero');
+      if (hero) {
+        return !hero.matches(':hover');
+      }
+      if (el.closest('.projects-band, .tools-keyboard-tray, footer.redesigned-footer, .work-folioir.is-dark')) {
+        return true;
+      }
+      if (el.closest('section, main')) {
+        return false;
+      }
+    }
+    const wf = document.getElementById('workFolioir');
+    if (wf) return wf.classList.contains('is-dark');
+    return false;
+  }
+
+  let manualOverride = false;
+  function syncNavbarContrast() {
+    if (manualOverride) return;
+    const behindDark = isSectionBehindNavDark();
+    // Dark background -> white navbar (is-dark=false); White/light background -> black navbar (is-dark=true)
+    nav.classList.toggle('is-dark', !behindDark);
+    if (themeIcon) themeIcon.textContent = !behindDark ? '☀' : '☾';
+  }
+
   const heroEl = document.querySelector('section.hero');
   if (heroEl) {
-    // Home hero starts black -> navbar starts white; hovering hero turns it white -> navbar turns black
-    applyTheme(false);
-    heroEl.addEventListener('mouseenter', () => applyTheme(true));
-    heroEl.addEventListener('mouseleave', () => applyTheme(false));
-  } else {
-    let savedTheme = 'light';
-    try { savedTheme = localStorage.getItem('pk-theme') || 'light'; } catch (e) {}
-    applyTheme(savedTheme === 'dark');
+    heroEl.addEventListener('mouseenter', () => { manualOverride = false; syncNavbarContrast(); });
+    heroEl.addEventListener('mouseleave', () => { manualOverride = false; syncNavbarContrast(); });
   }
+
+  window.addEventListener('scroll', () => { manualOverride = false; syncNavbarContrast(); }, { passive: true });
+  window.addEventListener('resize', syncNavbarContrast, { passive: true });
+  syncNavbarContrast();
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
+      const wf = document.getElementById('workFolioir');
+      if (wf) {
+        const nextWorkDark = !wf.classList.contains('is-dark');
+        wf.classList.toggle('is-dark', nextWorkDark);
+        const wfIcon = document.getElementById('wfThemeIcon');
+        if (wfIcon) wfIcon.textContent = nextWorkDark ? '☀' : '☾';
+        manualOverride = false;
+        syncNavbarContrast();
+        return;
+      }
+      manualOverride = true;
       const nextDark = !nav.classList.contains('is-dark');
       applyTheme(nextDark);
-      try { localStorage.setItem('pk-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
     });
   }
 
@@ -919,12 +959,14 @@ function initFolioirNavbar() {
   });
 
   function updatePuneTime() {
-    if (!timeEl) return;
     const now = new Date();
     const utc = now.getTime() + now.getTimezoneOffset() * 60000;
     const ist = new Date(utc + 5.5 * 3600000);
     const pad = (n) => String(n).padStart(2, '0');
-    timeEl.textContent = `PUNE ${pad(ist.getHours())}:${pad(ist.getMinutes())}`;
+    const hhmm = `${pad(ist.getHours())}:${pad(ist.getMinutes())}`;
+    if (timeEl) timeEl.textContent = `PUNE ${hhmm}`;
+    const ffTimeEl = document.getElementById('ffPuneTime');
+    if (ffTimeEl) ffTimeEl.textContent = `Pune ${hhmm}`;
   }
   updatePuneTime();
   setInterval(updatePuneTime, 15000);

@@ -28,7 +28,11 @@
         <span>Purva Kadav</span>
       </a>
       <button type="button" class="fn-box fn-page-btn" id="fnPageBtn" aria-expanded="false" aria-controls="fnDropdown">
-        <span id="fnPageLabel">WORK</span>
+        <span id="fnPageLabel">OTHER WORK</span>
+        <span class="nav-eyes fn-eyes" aria-hidden="true">
+          <span class="eye"><span class="pupil"></span></span>
+          <span class="eye"><span class="pupil"></span></span>
+        </span>
       </button>
       <div class="fn-box fn-controls">
         <button type="button" class="fn-icon-btn" id="fnThemeBtn" aria-label="Toggle Light or Dark navbar theme" title="Toggle Light / Dark theme">
@@ -48,7 +52,7 @@
       <nav class="fn-drop-links" aria-label="Main navigation">
         <a href="index.html" class="fn-drop-link">HOME</a>
         <a href="about.html" class="fn-drop-link">ABOUT</a>
-        <a href="work.html" class="fn-drop-link is-current">WORK <sup>12</sup></a>
+        <a href="work.html" class="fn-drop-link is-current">OTHER WORK <sup>11</sup></a>
         <a href="assets/Purva_Kadav_Resume.pdf" class="fn-drop-link" target="_blank" rel="noopener">RESUME</a>
         <a href="#contact" class="fn-drop-link fn-close-on-click">CONTACT</a>
       </nav>
@@ -84,12 +88,12 @@
 
         <!-- Count + Filter Bar -->
         <div class="wf-bar">
-          <div class="wf-count-label" id="wfCountLabel">12 PROJECTS</div>
+          <div class="wf-count-label" id="wfCountLabel">11 PROJECTS</div>
           <div class="wf-filters" id="wfFilters" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="wf-filter-btn is-active" data-filter="all">ALL <span id="wfCntAll">12</span></button>
-            <button type="button" class="wf-filter-btn" data-filter="PRODUCT">PRODUCT <span id="wfCntProduct">7</span></button>
+            <button type="button" class="wf-filter-btn is-active" data-filter="all">ALL <span id="wfCntAll">11</span></button>
+            <button type="button" class="wf-filter-btn" data-filter="PRODUCT">PRODUCT <span id="wfCntProduct">4</span></button>
             <button type="button" class="wf-filter-btn" data-filter="RESEARCH">RESEARCH <span id="wfCntResearch">5</span></button>
-            <button type="button" class="wf-filter-btn" data-filter="VISUAL">VISUAL <span id="wfCntVisual">4</span></button>
+            <button type="button" class="wf-filter-btn" data-filter="VISUAL">VISUAL <span id="wfCntVisual">2</span></button>
           </div>
         </div>
 
@@ -101,9 +105,9 @@
             <div class="wf-preview-sticky">
               <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener noreferrer"
                 class="wf-preview-media" id="wfPreviewMedia" data-cursor="view">
-                <img src="assets/cover_01_pmpl.jpg" alt="PMPL Bus Navigator" id="wfPreviewImg" />
+                <img src="assets/belan.png" alt="Belan" id="wfPreviewImg" />
               </a>
-              <h2 class="wf-preview-title" id="wfPreviewDesc">Public transit navigation · UX/UI</h2>
+              <h2 class="wf-preview-title" id="wfPreviewDesc">Smart roti vending &amp; home kitchen product</h2>
               <div class="wf-preview-meta">
                 <span id="wfPreviewCat">Product</span>
                 <span id="wfPreviewYear">2025</span>
@@ -119,29 +123,18 @@
 
   <footer id="contact" class="redesigned-footer">
     <div class="footer-container">
-      <!-- Top Question Heading -->
-      <div class="footer-heading-wrap">
-        <h2 class="footer-heading">
-          Have a project, an internship, or just a <em>thought?</em>
-        </h2>
-      </div>
-
-      <!-- Confident CTA & Quick Contact Details -->
-      <div class="footer-cta-wrap">
-        <a class="footer-cta" href="mailto:purvakadav4@gmail.com">
-          Let's make something meaningful <span class="cta-arrow">↗</span>
-          <span class="cta-line"></span>
-        </a>
-        <div class="footer-contact-details">
-          <a href="tel:+918390013828" class="footer-meta-link">+91 8390013828</a>
-          <span class="footer-meta-sep">•</span>
-          <a href="mailto:purvakadav4@gmail.com" class="footer-meta-link">purvakadav4@gmail.com</a>
+      <!-- Top Kicker Row -->
+      <div class="ff-kicker-row">
+        <div class="ff-kicker">(CONTACT)</div>
+        <div class="ff-kicker-contact">
+          <a href="mailto:purvakadav4@gmail.com">purvakadav4@gmail.com</a>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+918390013828">+91 8390013828</a>
         </div>
       </div>
 
-      <!-- Large Oversized Animated Typographic Signature (Hero Visual Element) -->
-      <div class="footer-signature-wrap" id="footerSignatureWrap">
-        <!-- Interactive Physics Falling Contact Pills Overlaying Purva Kadav -->
+      <!-- Dot-Matrix PURVA KADAV + Falling Pink & White Pills -->
+      <div class="footer-signature-wrap ff-sig-hero" id="footerSignatureWrap">
         <div class="sig-pills-stack">
           <a href="mailto:purvakadav4@gmail.com" class="sig-pill sig-pill--email" target="_blank" rel="noopener">
             <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -185,17 +178,56 @@
         <div class="footer-signature-inner">
           <div class="sig-word sig-word--purva">
             <span class="sig-char" data-char="P">P</span>
-            <span class="sig-char" data-char="u">u</span>
-            <span class="sig-char" data-char="r">r</span>
-            <span class="sig-char" data-char="v">v</span>
-            <span class="sig-char" data-char="a">a</span>
+            <span class="sig-char" data-char="U">U</span>
+            <span class="sig-char" data-char="R">R</span>
+            <span class="sig-char" data-char="V">V</span>
+            <span class="sig-char" data-char="A">A</span>
           </div>
           <div class="sig-word sig-word--kadav">
             <span class="sig-char" data-char="K">K</span>
-            <span class="sig-char" data-char="a">a</span>
-            <span class="sig-char" data-char="d">d</span>
-            <span class="sig-char" data-char="a">a</span>
-            <span class="sig-char" data-char="v">v</span>
+            <span class="sig-char" data-char="A">A</span>
+            <span class="sig-char" data-char="D">D</span>
+            <span class="sig-char" data-char="A">A</span>
+            <span class="sig-char" data-char="V">V</span>
+          </div>
+          <span class="ff-pink-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="ff-tick-ruler" aria-hidden="true"></div>
+
+      <div class="ff-meta-grid">
+        <div class="ff-meta-col">
+          <div class="ff-col-label">AVAILABILITY</div>
+          <div class="ff-avail-row">
+            <span class="ff-spinner" aria-hidden="true"></span>
+            <div>
+              <strong>Open for internships</strong>
+              <span>Collaborations · 2026</span>
+            </div>
+          </div>
+        </div>
+        <div class="ff-meta-col">
+          <div class="ff-col-label">TIME</div>
+          <strong class="ff-time-val" id="ffPuneTime">Pune 00:00</strong>
+          <span class="ff-time-sub">Available Mon–Fri, IST</span>
+        </div>
+        <div class="ff-meta-col">
+          <div class="ff-col-label">PAGES</div>
+          <nav class="ff-links-list" aria-label="Footer pages">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="work.html">Other Work</a>
+            <a href="assets/Purva_Kadav_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </nav>
+        </div>
+        <div class="ff-meta-col">
+          <div class="ff-col-label">SOCIAL</div>
+          <div class="ff-links-list">
+            <a href="https://www.linkedin.com/in/purva-kadav/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.behance.net/5c5c5eb4" target="_blank" rel="noopener">Behance</a>
+            <a href="https://github.com/purvakadav" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://substack.com/@purvakadav" target="_blank" rel="noopener">Substack</a>
           </div>
         </div>
       </div>
