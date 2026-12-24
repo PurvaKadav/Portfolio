@@ -8791,15 +8791,15 @@ html, body {
 
 .ff-tick-ruler {
   width: 100%;
-  height: 7px;
-  margin: 16px 0 clamp(28px, 4vw, 44px);
+  height: 8px;
+  margin: 18px 0 clamp(28px, 4vw, 44px);
+  padding: 0;
+  border: none;
   background: repeating-linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.42) 0 1px,
     transparent 1px 6px
   );
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  padding-bottom: 22px;
 }
 
 .ff-meta-grid {
@@ -8900,14 +8900,14 @@ html, body {
 .ff-sig-hero .footer-signature-inner {
   justify-content: center;
   align-items: center;
-  gap: clamp(28px, 4.8vw, 82px);
+  gap: clamp(20px, 3.8vw, 64px);
   flex-wrap: nowrap;
 }
 
 .ff-sig-hero .sig-word {
-  font-size: clamp(44px, 10.6vw, 170px);
+  font-size: clamp(32px, 8.2vw, 126px);
   line-height: 0.92;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -8935,10 +8935,10 @@ html, body {
   .ff-sig-hero .footer-signature-inner {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px 18px;
+    gap: 8px 18px;
   }
   .ff-sig-hero .sig-word {
-    font-size: clamp(40px, 12vw, 72px);
+    font-size: clamp(34px, 10.5vw, 64px);
   }
   .ff-sig-hero .sig-pills-stack {
     position: relative;
@@ -8946,7 +8946,11 @@ html, body {
     left: auto;
     transform: none;
     justify-content: center;
+    gap: 10px;
     margin-bottom: 18px;
+  }
+  .ff-pink-sparks {
+    display: none;
   }
 }
 
