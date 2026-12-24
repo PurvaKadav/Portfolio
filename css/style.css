@@ -5588,11 +5588,12 @@ body.work-page {
 /* Right Sticky Preview */
 .wf-preview-col {
   position: relative;
+  align-self: stretch;
 }
 
 .wf-preview-sticky {
   position: sticky;
-  top: 106px;
+  top: 96px;
 }
 
 .wf-preview-media {

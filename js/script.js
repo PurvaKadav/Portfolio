@@ -741,17 +741,21 @@ function initWorkCreativeHero() {
   if (!section || !listEl) return;
 
   const projects = [
+    { title: 'PlantBud', category: 'PRODUCT', year: '2025', desc: 'A people-first plant-care app rooted in learning, guidance, and community', img: 'assets/plantbud_cover.jpg', url: 'https://www.behance.net/gallery/252331817/PlantBud-A-Thoughtful-Plant-Care-Companion' },
+    { title: 'Nivaara', category: 'RESEARCH', year: '2026', desc: 'Designing anemia care for women through preventive health tracking and insights', img: 'assets/nivaara_cover.png', url: 'https://www.behance.net/gallery/243197947/Nivaara-Designing-Anemia-Care-For-Women' },
+    { title: 'Saakav', category: 'PRODUCT', year: '2026', desc: "Unlocking the value of Konkan's agricultural resources through a multichannel platform", img: 'assets/saakav_cover.jpg', url: 'https://www.behance.net/gallery/259073553/Saakav-Turning-Hidden-Resources-into-Possibilities' },
+    { title: 'Tambat Ali', category: 'RESEARCH', year: '2026', desc: "Bridging Pune's traditional copper craft heritage with modern trade", img: 'assets/tambat_ali_cover.png', url: 'https://www.behance.net/gallery/250634023/Tambat-Ali-Bridging-Tradition-and-Trade' },
+    { title: 'FleetLens', category: 'PRODUCT', year: '2026', desc: 'From raw fleet data to trusted decisions — real-time video telematics UX', img: 'assets/fleetlens.jpg', url: 'https://www.behance.net/gallery/255315781/FleetLens-From-Fleet-Data-to-Trusted-Decisions' },
+    { title: 'PlantBud — AI Evolution', category: 'PRODUCT', year: '2026', desc: 'Designing for AI and reimagining intelligent, empathetic plant care', img: 'assets/plantbud_ai_cover.jpg', url: 'https://www.behance.net/gallery/258170721/Designing-for-AI-Reimagining-Plant-Care' },
+    { title: 'Robo Arm (NexGrip)', category: 'VISUAL', year: '2026', desc: "Your hand, the robot's movement — intuitive robotic arm & HMI design", img: 'assets/nexgrip_cover.jpg', url: 'https://www.behance.net/gallery/259350507/NexGrip-Your-Hand-The-Robots-Movement' },
+    { title: 'PosturX', category: 'VISUAL', year: '2026', desc: 'Small inputs, a healthier you — tangible posture awareness hardware UI', img: 'assets/cover_09_posturx.jpg', url: 'https://www.behance.net/5c5c5eb4' },
     { title: 'Belan', category: 'PRODUCT', year: '2025', desc: 'Smart roti vending & home kitchen product', img: 'assets/belan.png', url: 'https://www.behance.net/5c5c5eb4' },
     { title: 'Fintech', category: 'PRODUCT', year: '2026', desc: 'Travel insurance website redesign case study', img: 'assets/fintech.jpg', url: 'https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign' },
     { title: 'Nestly', category: 'PRODUCT', year: '2025', desc: 'Sustainable home decor & artisan commerce', img: 'assets/cover_04_nestly.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Cryptography', category: 'VISUAL', year: '2024', desc: 'Visualizing secret communication & ciphers', img: 'assets/cover_06_cryptography.jpg', url: 'https://www.behance.net/5c5c5eb4' },
     { title: 'Public Service Access', category: 'RESEARCH', year: '2025', desc: 'Reframing civic service touchpoints in India', img: 'assets/strip_03_public_service.png', url: 'https://www.behance.net/gallery/249836531/Reframing-Public-Service-Access-in-India' },
     { title: 'Beyond ID Cards', category: 'RESEARCH', year: '2025', desc: 'Designing for compliance & campus identity', img: 'assets/strip_04_compliance.png', url: 'https://www.behance.net/gallery/250634993/Beyond-ID-Cards-Frictionless-Campus-Access' },
-    { title: 'Robotics + AI', category: 'RESEARCH', year: '2025', desc: 'Human & robotics collaboration interaction study', img: 'assets/cover_05_future_of_ai.jpg', url: 'https://www.behance.net/5c5c5eb4' },
     { title: 'Notion Audit', category: 'RESEARCH', year: '2025', desc: 'If Notion Was a Person — emotional UX study', img: 'assets/cover_03_notion_audit.png', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Cyber Fraud', category: 'RESEARCH', year: '2025', desc: 'Systems thinking study on digital trust & scams', img: 'assets/cover_02_cyber_fraud.png', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'PMPL Bus Navigator', category: 'PRODUCT', year: '2025', desc: 'Public transit navigation & live arrival clarity', img: 'assets/cover_01_pmpl.jpg', url: 'https://www.behance.net/5c5c5eb4' },
-    { title: 'Innovision', category: 'VISUAL', year: '2025', desc: 'Creative direction & editorial identity', img: 'assets/cover_07_innovision.jpg', url: 'https://www.behance.net/5c5c5eb4' }
+    { title: 'PMPL Bus Navigator', category: 'PRODUCT', year: '2025', desc: 'Public transit navigation & live arrival clarity', img: 'assets/cover_01_pmpl.jpg', url: 'https://www.behance.net/5c5c5eb4' }
   ];
 
   const countLabel = document.getElementById('wfCountLabel');
@@ -788,6 +792,8 @@ function initWorkCreativeHero() {
     if (previewLink) previewLink.href = p.url;
   }
 
+  let isHoveringList = false;
+
   projects.forEach((proj, i) => {
     const row = document.createElement('a');
     row.className = 'wf-row';
@@ -798,6 +804,7 @@ function initWorkCreativeHero() {
     row.innerHTML = `<span class="wf-row-title">${proj.title}</span><span class="wf-row-meta">${proj.category} &nbsp;${proj.year}</span>`;
 
     row.addEventListener('mouseenter', () => {
+      isHoveringList = true;
       listEl.classList.add('has-hover');
       setActiveProject(i);
     });
@@ -811,9 +818,29 @@ function initWorkCreativeHero() {
   });
 
   listEl.addEventListener('mouseleave', () => {
+    isHoveringList = false;
     listEl.classList.remove('has-hover');
   });
 
+  function syncPreviewWithScroll() {
+    if (isHoveringList) return;
+    const focusY = window.innerHeight * 0.36;
+    let bestIdx = -1;
+    let bestDist = Infinity;
+    rows.forEach((row, idx) => {
+      if (row.classList.contains('is-hidden')) return;
+      const rect = row.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - focusY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    if (bestIdx !== -1) setActiveProject(bestIdx);
+  }
+
+  window.addEventListener('scroll', syncPreviewWithScroll, { passive: true });
   setActiveProject(0);
 
   // Filter buttons
